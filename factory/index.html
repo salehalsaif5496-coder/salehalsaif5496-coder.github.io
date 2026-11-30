@@ -38,7 +38,11 @@ textarea{min-height:60px;resize:vertical}
 .orbwrap{display:flex;justify-content:center;margin:2px 0}
 #orbCv{width:min(300px,78vw);height:min(300px,78vw);display:block}
 .orbpct{text-align:center;margin:-6px 0 10px}
-.orbpct b{font-size:28px;display:block;direction:ltr}
+.orbpct b{font-size:26px;display:block}
+.range{display:flex;justify-content:center;gap:0;margin:0 auto 12px;max-width:320px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.range div{flex:1;text-align:center;padding:8px 4px}.range div+div{border-inline-start:1px solid var(--line)}
+.range span{display:block;font-size:11px;color:var(--mut)}.range b{font-size:17px;direction:ltr;display:block}
+.tg .cc small{display:block;text-align:center;color:var(--mut);font-size:11px;margin-top:3px;direction:ltr}
 .btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;background:var(--or);color:#1A0089;font-weight:700;font-size:16px;margin-top:10px}
 .btn:disabled{opacity:.5}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--tx);font-weight:600}
@@ -47,12 +51,11 @@ textarea{min-height:60px;resize:vertical}
 .c-mut{background:rgba(239,231,211,.08);color:var(--mut)}
 .it{padding:11px 0;border-bottom:1px solid var(--line)}.it:last-child{border:0}
 .it .a{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tg{display:grid;grid-template-columns:62px 1fr 104px 46px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tg{display:grid;grid-template-columns:62px 1fr 84px 56px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .tg:last-child{border:0}.tg input{padding:9px 4px;font-size:14px}
 .tg .nm{font-size:13px;line-height:1.35}.tg .nm small{display:block;color:var(--mut);font-size:11px}
 .tg button{background:var(--card2);border:0;border-radius:10px;padding:9px 0;font-weight:700;color:var(--tx)}
 .tg.hd{color:var(--mut);font-size:11px;border:0;padding-bottom:0}
-.tg .rng{display:block;font-size:10px;color:var(--mut);text-align:center;direction:ltr;margin-top:3px;white-space:nowrap}
 .tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0D0240;border-top:1px solid var(--line);padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);z-index:5}
 .tabs button{flex:1;background:none;border:0;padding:8px 4px;border-radius:12px;color:var(--mut);font-weight:600;font-size:14px}
 .tabs button.on{background:var(--card2);color:var(--tx)}
@@ -85,12 +88,13 @@ body.orbmode .tabs button.on{background:#1a1a1a}
     </div>
 
     <div class="orbwrap"><canvas id="orbCv"></canvas></div>
-    <div class="orbpct"><b id="orbPct">—</b><span class="hint" id="orbSub"></span><div class="hint" id="orbRange" style="margin-top:4px"></div></div>
+    <div class="orbpct"><b id="orbVerdict">—</b><span class="hint" id="orbSub"></span></div>
+    <div class="range"><div><span data-i="lTarget"></span><b id="rTarget">—</b></div><div><span data-i="lMin"></span><b id="rMin">—</b></div><div><span data-i="lMax"></span><b id="rMax">—</b></div></div>
 
     <div class="card">
       <div class="row">
-        <div><label class="f" data-i="color"></label><input id="bColor" class="num" type="number" inputmode="decimal" step="0.1" /></div>
-        <div><label class="f" data-i="weight"></label><input id="bW" class="num" type="number" inputmode="decimal" step="0.1" /></div>
+        <div><label class="f" data-i="color"></label><input id="bColor" class="num" type="text" inputmode="decimal" autocomplete="off" /></div>
+        <div><label class="f" data-i="weight"></label><input id="bW" class="num" type="text" inputmode="decimal" autocomplete="off" /></div>
       </div>
       <label class="f" style="margin-top:10px" data-i="note"></label>
       <textarea id="bNote"></textarea>
@@ -108,18 +112,18 @@ body.orbmode .tabs button.on{background:#1a1a1a}
   <!-- Approved (Saleh + Naufal) -->
   <section id="t-set" class="hide">
     <div class="card">
-      <h2 data-i="tolTitle"></h2>
-      <div class="row" style="align-items:flex-end">
-        <div><input id="tolIn" class="num" type="number" inputmode="decimal" step="0.1" min="0.1" /></div>
-        <div style="flex:0 0 90px"><button class="btn" id="tolSave" style="margin-top:0;padding:11px" data-i="saveBtn"></button></div>
-      </div>
-      <div class="hint" style="margin-top:6px" id="tolHint"></div>
-    </div>
-    <div class="card">
       <h2 data-i="setTitle"></h2>
-      <div class="hint" style="margin-bottom:8px" data-i="setHint"></div>
+      <div class="hint" style="margin-bottom:8px" id="setHint"></div>
       <div class="tg hd"><span data-i="hCode"></span><span data-i="hCrop"></span><span data-i="hTarget"></span><span></span></div>
       <div id="targets"></div>
+    </div>
+    <div class="card hide" id="tolCard">
+      <h2 data-i="tolTitle"></h2>
+      <div class="hint" style="margin-bottom:8px" data-i="tolHint"></div>
+      <div class="row" style="align-items:center">
+        <input id="tolIn" class="num" type="text" inputmode="decimal" autocomplete="off" />
+        <button class="btn" id="tolSave" style="margin-top:0" data-i="saveBtn"></button>
+      </div>
     </div>
   </section>
 </div>
@@ -167,6 +171,7 @@ async function api(path, opt) {
   var h = {apikey:KEY, Authorization:'Bearer ' + await token(), 'Content-Type':'application/json'};
   if (opt.prefer) h.Prefer = opt.prefer;
   var r = await fetch(URL_ + path, {method:opt.method || 'GET', headers:h, body:opt.body ? JSON.stringify(opt.body) : undefined});
+  if (r.status === 401 && !opt._retry) { try { await refresh(); } catch (e) { throw new Error(T.sessionExp); } opt._retry = true; return api(path, opt); }
   if (!r.ok) { var t = await r.text(), m = t; try { m = JSON.parse(t).message || t; } catch (e) {} throw new Error(m); }
   var tx = await r.text(); return tx ? JSON.parse(tx) : null;
 }
@@ -179,24 +184,27 @@ var T = {
     batchNo:'رقم الباتش', cropCode:'كود المحصول', color:'اللون اللي تحمّص عليه', weight:'وزن الباتش (كجم)', note:'ملاحظة (اختياري)',
     save:'سجّل الباتش', saveHint:'الباتش المعتمد يروح طلب خصم لصالح، والستوك ما يتغيّر إلا بعد تأكيده.',
     logTitle:'آخر الباتشات', setTitle:'اللون المعتمد لكل محصول',
-    setHint:'لكل كود: اللون المعتمد بس. المقبول يتحسب تلقائياً من هامش التسامح. داخل المقبول = معتمد 🟢، برّاه = غير معتمد 🔴.',
-    hCode:'الكود', hCrop:'المحصول', hTarget:'اللون المعتمد', saveBtn:'حفظ',
-    tolTitle:'هامش التسامح', tolFounder:'يطبّق على كل المحاصيل. صالح بس يقدر يعدّله.', tolRO:'يطبّق على كل المحاصيل. يعدّله صالح بس.',
-    accepted:'المقبول', minL:'الأدنى', maxL:'الأعلى',
+    setHint:function (t) { return 'لكل كود لون معتمد واحد. المسموح للكل ± ' + t + ' (الحدّين داخلين): داخله = معتمد 🟢، برّاه = غير معتمد 🔴.'; },
+    hCode:'الكود', hCrop:'المحصول', hTarget:'المعتمد', saveBtn:'حفظ',
+    tolTitle:'المسموح العام (±)', tolHint:'رقم واحد ينطبق على كل المحاصيل. صالح بس يقدر يغيّره.', tolSaved:'انحفظ المسموح ✓',
     tOrb:'الكرة', tLog:'السجل', tSet:'المعتمد',
     typeCode:'اكتب الكود ثم اللون', noTarget:'ما فيه لون معتمد لهالمحصول', typeColor:'اكتب اللون اللي تحمّص عليه',
-    higher:'أعلى', lower:'أقل', pass:'✓ معتمد', fail:'✗ غير معتمد', exact:'مطابق للمعتمد',
-    passGap:function (d, g) { return d + ' من المعتمد بـ ' + g; },
-    belowMin:function (x) { return 'أقل من الحد الأدنى بـ ' + x; }, aboveMax:function (x) { return 'أعلى من الحد الأعلى بـ ' + x; },
+    vOk:'✓ معتمد', vNo:'✗ غير معتمد', inRange:'داخل المدى المسموح', checking:'جاري التحقق…', evalErr:'ما قدرت أتحقق من اللون',
+    lTarget:'المعتمد', lMin:'الأدنى', lMax:'الأعلى', accepted:'المقبول: ',
+    exact:'معتمد · مطابق للمعتمد',
+    passIn:function (lo, hi) { return 'معتمد · داخل ' + lo + '–' + hi; },
+    fail:function (dir, g, lo, hi) { return 'غير معتمد · ' + (dir === 'above' ? 'أعلى من الحد الأعلى' : 'أقل من الحد الأدنى') + ' بـ ' + g + ' (المسموح ' + lo + '–' + hi + ')'; },
+    devW:function (dir, g) { return dir === 'above' ? 'أعلى من الحد الأعلى بـ ' + g : 'أقل من الحد الأدنى بـ ' + g; },
     noCrop:'ما فيه محصول بهالكود', stock:'الستوك', kg:'كجم', targetLbl:'المعتمد', noTargetChip:'بدون معتمد',
     eNo:'اكتب رقم الباتش', eCode:'اكتب كود محصول صحيح', eTarget:'ما فيه لون معتمد لهالمحصول، كلّم صالح أو نوفل',
-    eColor:'اكتب اللون', eW:'اكتب وزن الباتش بالكيلو',
+    eColor:'اكتب اللون (رقم أكبر من صفر)', eW:'اكتب وزن الباتش بالكيلو', eWmax:'الوزن لازم ما يتعدّى 1000 كجم',
+    eColorBad:'اللون المعتمد لازم رقم أكبر من صفر', noPerm:'ما عندك صلاحية', sessionExp:'انتهت الجلسة، ادخل التطبيق من جديد',
     confirmFail:'اللون غير معتمد. تبي تسجّل الباتش كذا؟ (ما ينرسل طلب خصم)',
     okSent:'انسجّل ✓ وانرسل طلب الخصم لصالح', okSaved:'انسجّل الباتش', notSaved:'ما انسجّل: ',
     batch:'باتش', colorW:'لون', none:'ما فيه باتشات للحين.', logErr:'ما قدرت أحمّل السجل: ', nowKg:function (k) { return ' (صار ' + k + ' كجم)'; },
-    res:{pass:'معتمد ✓', near:'غير معتمد', far:'غير معتمد'},
+    res:{approved:'معتمد ✓', rejected:'غير معتمد'},
     ded:{pending:'⏳ ينتظر تأكيد صالح', confirmed:'✅ انخصم', rejected:'❌ رفض صالح الخصم', insufficient:'⚠️ الكمية ما كفت'},
-    eCodeFmt:'الكود لازم حروف إنجليزية وأرقام', eTol:'الهامش لازم أكبر من صفر',
+    eCodeFmt:'الكود لازم حروف إنجليزية وأرقام', eTol:'المسموح لازم أكبر من صفر',
     codeUsed:'الكود مستخدم لـ ', saved:'انحفظ ✓', notSavedT:'ما انحفظ: ',
     locked:'🔒<br>هذا القسم خاص.', backApp:'ارجع للتطبيق', loadErr:'صار خطأ في التحميل.',
     locale:'ar-SA-u-nu-latn'
@@ -206,22 +214,25 @@ var T = {
     batchNo:'Batch no.', cropCode:'Crop code', color:'Roast color', weight:'Batch weight (kg)', note:'Note (optional)',
     save:'Log batch', saveHint:'An approved batch sends a stock deduction request to Saleh. Stock only changes after he confirms.',
     logTitle:'Latest batches', setTitle:'Approved color per crop',
-    setHint:'For each code: the approved color only. The accepted range is calculated from the tolerance. Inside = approved 🟢, outside = not approved 🔴.',
-    hCode:'Code', hCrop:'Crop', hTarget:'Approved color', saveBtn:'Save',
-    tolTitle:'Tolerance', tolFounder:'Applies to every crop. Only Saleh can change it.', tolRO:'Applies to every crop. Only Saleh can change it.',
-    accepted:'Accepted', minL:'Min', maxL:'Max',
+    setHint:function (t) { return 'One approved color per code. Tolerance for all crops is ± ' + t + ' (limits included): inside = approved 🟢, outside = not approved 🔴.'; },
+    hCode:'Code', hCrop:'Crop', hTarget:'Target', saveBtn:'Save',
+    tolTitle:'Global tolerance (±)', tolHint:'One number for every crop. Only Saleh can change it.', tolSaved:'Tolerance saved ✓',
     tOrb:'Orb', tLog:'Log', tSet:'Approved',
     typeCode:'Enter the code, then the color', noTarget:'No approved color for this crop', typeColor:'Enter the roast color',
-    higher:'higher', lower:'lower', pass:'✓ Approved', fail:'✗ Not approved', exact:'Exact match',
-    passGap:function (d, g) { return g + ' ' + d + ' than target'; },
-    belowMin:function (x) { return x + ' below the minimum'; }, aboveMax:function (x) { return x + ' above the maximum'; },
+    vOk:'✓ Approved', vNo:'✗ Not approved', inRange:'Within the allowed range', checking:'Checking…', evalErr:'Could not check the color',
+    lTarget:'Target', lMin:'Min', lMax:'Max', accepted:'Accepted: ',
+    exact:'Approved · exact match',
+    passIn:function (lo, hi) { return 'Approved · within ' + lo + '–' + hi; },
+    fail:function (dir, g, lo, hi) { return 'Not approved · ' + g + (dir === 'above' ? ' above the max' : ' below the min') + ' (allowed ' + lo + '–' + hi + ')'; },
+    devW:function (dir, g) { return dir === 'above' ? g + ' above the max' : g + ' below the min'; },
     noCrop:'No crop with this code', stock:'Stock', kg:'kg', targetLbl:'Target', noTargetChip:'No target',
     eNo:'Enter the batch number', eCode:'Enter a valid crop code', eTarget:'No approved color for this crop. Ask Saleh or Naufal.',
-    eColor:'Enter the color', eW:'Enter the batch weight in kg',
+    eColor:'Enter the color (a number above zero)', eW:'Enter the batch weight in kg', eWmax:'Weight can’t be more than 1000 kg',
+    eColorBad:'Target color must be a number above zero', noPerm:'You don’t have permission', sessionExp:'Session expired, sign in to the app again',
     confirmFail:'This color is not approved. Log the batch anyway? (No deduction request will be sent)',
     okSent:'Logged ✓ Deduction request sent to Saleh', okSaved:'Batch logged', notSaved:'Not logged: ',
     batch:'Batch', colorW:'color', none:'No batches yet.', logErr:'Could not load the log: ', nowKg:function (k) { return ' (now ' + k + ' kg)'; },
-    res:{pass:'Approved ✓', near:'Not approved', far:'Not approved'},
+    res:{approved:'Approved ✓', rejected:'Not approved'},
     ded:{pending:'⏳ Waiting for Saleh', confirmed:'✅ Deducted', rejected:'❌ Saleh rejected', insufficient:'⚠️ Not enough stock'},
     eCodeFmt:'Code must be English letters and numbers', eTol:'Tolerance must be above zero',
     codeUsed:'Code already used for ', saved:'Saved ✓', notSavedT:'Not saved: ',
@@ -241,7 +252,13 @@ function applyLang() {
 /* ===== أدوات ===== */
 var $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function num(v) { if (v === '' || v == null) return null; var n = parseFloat(String(v).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace('٫','.').replace(',','.')); return isFinite(n) ? n : null; }
+function num(v) {
+  if (v == null) return null;
+  var t = String(v).trim().replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/[٫,]/g, '.');
+  if (!/^-?\d+(\.\d+)?$|^-?\.\d+$/.test(t)) return null;
+  var n = Number(t); return isFinite(n) ? n : null;
+}
+function fmt(v) { return String(Math.round(v * 100) / 100); }
 function r1(v) { return Math.round(v * 10) / 10; }
 function normCode(c) { c = String(c || '').toUpperCase().replace(/[\s_]/g, '').replace(/[‐-―−]/g, '-'); var m = c.match(/^R-?(\d+)$/); return m ? 'R-' + (m[1].length < 2 ? '0' + m[1] : m[1]) : c; }
 function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1900); }
@@ -250,60 +267,61 @@ var RES = T.res;
 var DED = T.ded;
 
 /* ===== البيانات ===== */
-var items = [], targets = {}, TOL = null, isAdmin = false, isFounder = false, cur = null, myName = null;
+var items = [], targets = {}, isAdmin = false, isFounder = false, cur = null, myName = null, TOL = 2;
 function byCode(c) { c = normCode(c); for (var i = 0; i < items.length; i++) if ((items[i].code || '').toUpperCase() === c) return items[i]; return null; }
 async function loadItems() {
   items = await api('/rest/v1/stock_items?select=id,name,code,kg&order=code');
   var t = await api('/rest/v1/roast_targets?select=stock_item_id,color_target');
-  targets = {}; t.forEach(function (x) { targets[x.stock_item_id] = {stock_item_id:x.stock_item_id, color:Number(x.color_target)}; });
-  var s = await api('/rest/v1/factory_settings?select=value&key=eq.roast_color_tolerance');
-  TOL = s && s[0] && s[0].value != null ? Number(s[0].value) : null;
+  targets = {}; t.forEach(function (x) { targets[x.stock_item_id] = {color:x.color_target}; });
+  var st = await api('/rest/v1/factory_settings?select=value&key=eq.roast_color_tolerance');
+  if (st && st[0] && st[0].value != null) TOL = Number(st[0].value);
 }
-// المقبول = المعتمد ± هامش التسامح العام (للعرض؛ الحكم من evaluate_roast_color)
-function range(target) { return TOL == null || target == null ? null : {min:r1(target - TOL), max:r1(target + TOL)}; }
-function evalRow(r) { return Array.isArray(r) ? r[0] : r; }
-async function evaluate(code, reading) { return evalRow(await api('/rest/v1/rpc/evaluate_roast_color', {method:'POST', body:{crop_code:code, reading:reading}})); }
 
-/* ===== الكرة ===== */
+/* ===== الكرة: الحكم من evaluate_roast_color في القاعدة ===== */
 var orbState = {red:0, green:.25, flash:false, has:false};
-var ev = null, evKey = '', evSeq = 0, evTimer = null;
+var ev = null, evKey = '', evSeq = 0, evTimer = null, evErr = '';
+function evalKey() { var c = num($('bColor').value); return cur && targets[cur.id] && c != null ? cur.code + '|' + c : ''; }
+async function fetchEval(code, c) {
+  var r = await api('/rest/v1/rpc/evaluate_roast_color', {method:'POST', body:{crop_code:code, reading:c}});
+  return Array.isArray(r) ? r[0] : r;
+}
 function update() {
-  var tg = cur && targets[cur.id], c = num($('bColor').value), key = cur && c != null ? cur.id + '|' + c : '';
-  if (!tg || c == null) { ev = null; evKey = ''; clearTimeout(evTimer); evSeq++; render(); return; }
-  if (key === evKey) { render(); return; }
-  var my = ++evSeq, code = cur.code; clearTimeout(evTimer);
-  evTimer = setTimeout(async function () {
-    var r; try { r = await evaluate(code, c); } catch (e) { r = {error:e.message}; }
-    if (my !== evSeq) return;
-    ev = r || {error:'—'}; ev.reading = c; evKey = key; render();
-  }, 120);
+  var k = evalKey();
+  if (k !== evKey) {
+    evKey = k; ev = null; evErr = '';
+    clearTimeout(evTimer);
+    if (k) {
+      var my = ++evSeq, code = cur.code, c = num($('bColor').value);
+      evTimer = setTimeout(function () {
+        fetchEval(code, c).then(function (r) { if (my === evSeq) { ev = r || null; render(); } })
+          .catch(function (e) { if (my === evSeq) { evErr = e.message; render(); } });
+      }, 200);
+    } else evSeq++;
+  }
   render();
 }
 function render() {
-  var tg = cur && targets[cur.id], c = num($('bColor').value);
-  var rg = tg ? range(tg.color) : null;
-  var e = ev && !ev.error && tg && c != null ? ev : null;
-  if (e && e.target != null) rg = {min:r1(Number(e.min)), max:r1(Number(e.max))};
-  $('orbRange').textContent = tg && rg ? T.targetLbl + ' ' + r1(e ? Number(e.target) : tg.color) + '  |  ' + T.minL + ' ' + rg.min + '  |  ' + T.maxL + ' ' + rg.max : '';
-  if (!e) {
-    orbState.has = false; orbState.red = 0; orbState.green = .25; orbState.flash = false;
-    $('orbPct').textContent = '—'; $('orbPct').style.color = '';
-    $('orbSub').textContent = ev && ev.error && tg && c != null ? ev.error : !cur ? T.typeCode : !tg ? T.noTarget : T.typeColor;
-    return;
-  }
-  var target = Number(e.target), reading = Number(e.reading);
-  if (e.status === 'approved') {
-    var half = Number(e.max) - target, d = reading - target;
+  var tg = cur && targets[cur.id];
+  // المعتمد | الأدنى | الأعلى (من القاعدة إذا جا الحكم، وإلا من المعتمد والمسموح)
+  var tgt = ev ? ev.target : tg ? tg.color : null, lo = ev ? ev.min : tg ? tg.color - TOL : null, hi = ev ? ev.max : tg ? tg.color + TOL : null;
+  $('rTarget').textContent = tgt != null ? fmt(tgt) : '—';
+  $('rMin').textContent = lo != null ? fmt(lo) : '—';
+  $('rMax').textContent = hi != null ? fmt(hi) : '—';
+  var v = $('orbVerdict');
+  if (ev && ev.status === 'approved') {
+    var half = Number(ev.max) - Number(ev.target), dd = Math.abs(num($('bColor').value) - Number(ev.target));
     orbState.has = true; orbState.red = 0; orbState.flash = false;
-    orbState.green = half > 0 ? Math.max(0, 1 - Math.abs(d) / half) : 1;   // أقرب للمعتمد = أخضر أقوى
-    $('orbPct').textContent = T.pass; $('orbPct').style.color = 'var(--ok)';
-    var gap = r1(Math.abs(d));
-    $('orbSub').textContent = gap ? T.passGap(d > 0 ? T.higher : T.lower, gap) : T.exact;
+    orbState.green = half > 0 ? Math.max(0, Math.min(1, 1 - dd / half)) : 1;  // أقرب للمعتمد = أخضر أقوى
+    v.textContent = T.vOk; v.style.color = 'var(--ok)';
+    $('orbSub').textContent = T.inRange;
+  } else if (ev && ev.status === 'rejected') {
+    orbState.has = true; orbState.red = 1; orbState.green = 0; orbState.flash = false;
+    v.textContent = T.vNo; v.style.color = 'var(--hi)';
+    $('orbSub').textContent = T.devW(ev.direction, fmt(ev.deviation));
   } else {
-    orbState.has = true; orbState.red = 1; orbState.green = 0; orbState.flash = true;   // أحمر كامل
-    $('orbPct').textContent = T.fail; $('orbPct').style.color = 'var(--hi)';
-    var x = r1(Number(e.deviation));
-    $('orbSub').textContent = e.direction === 'below' ? T.belowMin(x) : T.aboveMax(x);
+    orbState.has = false; orbState.red = 0; orbState.green = .25; orbState.flash = false;
+    v.textContent = '—'; v.style.color = '';
+    $('orbSub').textContent = evErr ? evErr : !cur ? T.typeCode : !tg ? T.noTarget : num($('bColor').value) == null ? T.typeColor : T.checking;
   }
 }
 function paintCrop() {
@@ -312,9 +330,9 @@ function paintCrop() {
   if (!c) { el.classList.add('hide'); update(); return; }
   el.classList.remove('hide');
   if (!cur) { el.innerHTML = '<span class="hint">' + T.noCrop + '</span>'; update(); return; }
-  var tg = targets[cur.id], rg = tg ? range(tg.color) : null;
+  var tg = targets[cur.id];
   el.innerHTML = '<div><b>' + esc(cur.name) + '</b><div class="hint">' + T.stock + ': ' + (cur.kg != null ? esc(cur.kg) + ' ' + T.kg : '—') + '</div></div>' +
-    (tg ? '<div class="t">' + T.targetLbl + ' ' + esc(tg.color) + (rg ? ' · ' + T.accepted + ' ' + rg.min + ' – ' + rg.max : '') + '</div>' : '<span class="chip c-far">' + T.noTargetChip + '</span>');
+    (tg ? '<div class="t">' + T.targetLbl + ' ' + esc(tg.color) + ' (' + fmt(tg.color - TOL) + '–' + fmt(tg.color + TOL) + ')</div>' : '<span class="chip c-far">' + T.noTargetChip + '</span>');
   update();
 }
 async function save() {
@@ -323,16 +341,18 @@ async function save() {
   if (!no) return err.textContent = T.eNo;
   if (!cur) return err.textContent = T.eCode;
   if (!targets[cur.id]) return err.textContent = T.eTarget;
-  if (c == null) return err.textContent = T.eColor;
+  if (c == null || c <= 0) return err.textContent = T.eColor;
   if (w == null || w <= 0) return err.textContent = T.eW;
+  if (w > 1000) return err.textContent = T.eWmax;
   $('bSave').disabled = true;
   try {
-    var e = await evaluate(cur.code, c);
-    if (!e || (e.status !== 'approved' && !confirm(T.confirmFail))) { $('bSave').disabled = false; return; }
+    var e1 = await fetchEval(cur.code, c);
+    if (!e1) throw new Error(T.evalErr);
+    if (e1.status !== 'approved' && !confirm(T.confirmFail)) { $('bSave').disabled = false; return; }
     var row = await api('/rest/v1/roast_batches', {method:'POST', prefer:'return=representation',
       body:{batch_no:no, stock_item_id:cur.id, color:c, weight_kg:w, note:$('bNote').value.trim() || null}});
     row = row && row[0];
-    toast(row && row.result === 'pass' ? T.okSent : T.okSaved);
+    toast(row && row.status === 'approved' ? T.okSent : T.okSaved);
     $('bNo').value = ''; $('bColor').value = ''; $('bW').value = ''; $('bNote').value = '';
     update(); loadLog();
   } catch (e) { err.textContent = T.notSaved + e.message; }
@@ -344,53 +364,35 @@ async function loadLog() {
   try {
     var rows = await api('/rest/v1/roast_batches?select=*&order=created_at.desc&limit=60');
     $('log').innerHTML = rows.length ? rows.map(function (b) {
-      return '<div class="it"><div class="a"><b>' + T.batch + ' ' + esc(b.batch_no) + '</b><span class="chip c-' + b.result + '">' + RES[b.result] + '</span></div>' +
-        '<div class="hint">' + esc(b.code) + ' · ' + esc(b.crop_name) + ' · ' + T.colorW + ' ' + esc(b.color) + ' (' + T.targetLbl + ' ' + esc(b.target_color) + ' ± ' + esc(b.target_tol) + ') · ' + esc(b.weight_kg) + ' ' + T.kg + '</div>' +
+      return '<div class="it"><div class="a"><b>' + T.batch + ' ' + esc(b.batch_no) + '</b><span class="chip ' + (b.status === 'approved' ? 'c-pass' : 'c-far') + '">' + RES[b.status] + '</span></div>' +
+        '<div class="hint">' + esc(b.code) + ' · ' + esc(b.crop_name) + ' · ' + T.colorW + ' ' + esc(b.color) + ' (' + T.targetLbl + ' ' + esc(b.target_color) + ' ± ' + esc(b.target_tol) + (b.status === 'rejected' && b.deviation ? ' · ' + T.devW(b.direction, esc(b.deviation)) : '') + ') · ' + esc(b.weight_kg) + ' ' + T.kg + '</div>' +
         '<div class="hint">' + esc(b.created_by_name || '') + ' · ' + when(b.created_at) + (b.deduction ? ' · ' + DED[b.deduction] + (b.deduction === 'confirmed' && b.kg_after != null ? T.nowKg(esc(b.kg_after)) : '') : '') + '</div>' +
         (b.note ? '<div class="hint">📝 ' + esc(b.note) + '</div>' : '') + '</div>';
     }).join('') : T.none;
   } catch (e) { $('log').textContent = T.logErr + e.message; }
 }
 
-/* ===== المعتمد (صالح ونوفل) + هامش التسامح (صالح بس) ===== */
-function rngText(v) { var rg = range(v); return rg ? T.accepted + ': ' + rg.min + ' – ' + rg.max : ''; }
-function paintTol() {
-  $('tolIn').value = TOL != null ? TOL : '';
-  $('tolIn').disabled = !isFounder;
-  $('tolSave').classList.toggle('hide', !isFounder);
-  $('tolHint').textContent = isFounder ? T.tolFounder : T.tolRO;
-}
-async function saveTol() {
-  var v = num($('tolIn').value);
-  if (v == null || v <= 0) return toast(T.eTol);
-  $('tolSave').disabled = true;
-  try {
-    var r = await api('/rest/v1/factory_settings?key=eq.roast_color_tolerance', {method:'PATCH', prefer:'return=representation',
-      body:{value:v, updated_at:new Date().toISOString(), updated_by_name:myName}});
-    if (!r || !r.length) throw new Error('—');
-    TOL = Number(r[0].value); evKey = '';
-    toast(T.saved); paintTol(); renderTargets(); paintCrop();
-  } catch (e) { toast(T.notSavedT + e.message); }
-  $('tolSave').disabled = false;
-}
+/* ===== المعتمد (صالح) ===== */
+function rangeTxt(c) { return c != null && c > 0 ? T.accepted + fmt(c - TOL) + ' – ' + fmt(c + TOL) : '—'; }
 function renderTargets() {
   $('targets').innerHTML = items.map(function (it) {
     var t = targets[it.id] || {};
     return '<div class="tg" data-id="' + esc(it.id) + '"><input class="code" value="' + esc(it.code || '') + '" data-k="code" />' +
       '<div class="nm">' + esc(it.name) + '<small>' + (it.kg != null ? esc(it.kg) + ' ' + T.kg : '') + '</small></div>' +
-      '<div><input class="num" type="number" inputmode="decimal" step="0.1" value="' + (t.color != null ? esc(t.color) : '') + '" data-k="color" />' +
-      '<span class="rng">' + (t.color != null ? esc(rngText(t.color)) : '') + '</span></div>' +
+      '<div class="cc"><input class="num" type="text" inputmode="decimal" autocomplete="off" value="' + (t.color != null ? esc(t.color) : '') + '" data-k="color" /><small data-k="rng">' + rangeTxt(t.color) + '</small></div>' +
       '<button>' + T.saveBtn + '</button></div>';
   }).join('');
   Array.prototype.forEach.call(document.querySelectorAll('.tg[data-id] [data-k=color]'), function (inp) {
-    inp.addEventListener('input', function () { var v = num(inp.value); inp.parentNode.querySelector('.rng').textContent = v != null ? rngText(v) : ''; });
+    inp.addEventListener('input', function () { inp.parentNode.querySelector('[data-k=rng]').textContent = rangeTxt(num(inp.value)); });
   });
-  Array.prototype.forEach.call(document.querySelectorAll('.tg[data-id] > button'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('.tg[data-id] button'), function (b) {
     b.onclick = async function () {
       var row = b.parentNode, id = row.getAttribute('data-id'), it = null;
       items.forEach(function (x) { if (x.id === id) it = x; });
       var code = normCode(row.querySelector('[data-k=code]').value), color = num(row.querySelector('[data-k=color]').value);
       if (!/^[A-Z0-9-]{2,12}$/.test(code)) return toast(T.eCodeFmt);
+      var raw = row.querySelector('[data-k=color]').value.trim();
+      if (raw && (color == null || color <= 0)) return toast(T.eColorBad);
       b.disabled = true;
       try {
         if (code !== (it.code || '')) {
@@ -401,16 +403,33 @@ function renderTargets() {
         if (color != null) {
           await api('/rest/v1/roast_targets?on_conflict=stock_item_id', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal',
             body:{stock_item_id:id, color_target:color, updated_at:new Date().toISOString(), updated_by_name:myName}});
-          targets[id] = {stock_item_id:id, color:color};
+          targets[id] = {color:color};
         } else if (targets[id]) {
-          await api('/rest/v1/roast_targets?stock_item_id=eq.' + id, {method:'DELETE', prefer:'return=minimal'});
+          var del = await api('/rest/v1/roast_targets?stock_item_id=eq.' + id, {method:'DELETE', prefer:'return=representation'});
+          if (!del || !del.length) throw new Error(T.noPerm);
           delete targets[id];
         }
+        row.querySelector('[data-k=code]').value = code;
         evKey = ''; toast(T.saved); paintCrop();
       } catch (e) { toast(T.notSavedT + e.message); }
       b.disabled = false;
     };
   });
+}
+
+/* ===== المسموح العام (صالح) ===== */
+function paintTol() { $('setHint').textContent = T.setHint(TOL); $('tolIn').value = TOL; }
+async function saveTol() {
+  var v = num($('tolIn').value);
+  if (v == null || v <= 0) return toast(T.eTol);
+  $('tolSave').disabled = true;
+  try {
+    var up = await api('/rest/v1/factory_settings?key=eq.roast_color_tolerance', {method:'PATCH', prefer:'return=representation',
+      body:{value:v, updated_at:new Date().toISOString(), updated_by_name:myName}});
+    if (!up || !up.length) throw new Error(T.noPerm);
+    TOL = v; evKey = ''; paintTol(); paintCrop(); renderTargets(); toast(T.tolSaved);
+  } catch (e) { toast(T.notSavedT + e.message); }
+  $('tolSave').disabled = false;
 }
 
 /* ===== رسم الكرة (نفس كرة مختبر الوصفات) ===== */
@@ -428,8 +447,8 @@ var orbActive = true;
     var w = cv.clientWidth; if (!w) return;
     if (w !== S) { S = w; cv.width = w * D; cv.height = w * D; g.setTransform(D, 0, 0, D, 0, 0); }
     var dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
-    red += (orbState.red - red) * Math.min(1, dt * 3); grn += (orbState.green - grn) * Math.min(1, dt * 3);
-    var flash = orbState.flash ? .5 + .5 * Math.sin(t / 140) : (red > .01 ? .75 + .25 * Math.sin(t / 380) : 1);
+    red = orbState.red; grn += (orbState.green - grn) * Math.min(1, dt * 3);  // برّا المدى = أحمر كامل فورًا
+    var flash = 1;
     var green = orbState.has ? mix([75, 110, 60], GRN, .3 + .7 * grn) : IDLE;
     var glow = mix(green, RED, Math.min(1, red * 1.1));
     var energy = orbState.flash ? .9 : .3 + red * .4 + (orbState.has ? grn * .55 : 0);
@@ -493,14 +512,16 @@ async function init() {
   if (!ok) { $('gate').innerHTML = locked; return; }
   // تبويب المعتمد: صالح (admin) + نوفل (factory_admin)
   try { isAdmin = (await api('/rest/v1/rpc/can_factory_admin', {method:'POST', body:{}})) === true; } catch (e) {}
+  // المسموح العام: صالح بس
   try { isFounder = (await api('/rest/v1/rpc/is_admin', {method:'POST', body:{}})) === true; } catch (e) {}
   try {
-    var me = await api('/rest/v1/rpc/current_employee', {method:'POST', body:{}});
-    if (me) { var er = await api('/rest/v1/employees?select=full_name&id=eq.' + encodeURIComponent(me)); if (er && er[0]) myName = er[0].full_name; }
+    var uid = sess.user && sess.user.id;
+    if (uid) { var pr = await api('/rest/v1/profiles?select=full_name&id=eq.' + encodeURIComponent(uid)); if (pr && pr[0]) myName = pr[0].full_name || null; }
   } catch (e) {}
   await loadItems();
   $('gate').classList.add('hide'); $('app').classList.remove('hide'); $('tabs').classList.remove('hide');
-  if (isAdmin) { $('tabSet').classList.remove('hide'); paintTol(); renderTargets(); $('tolSave').onclick = saveTol; }
+  if (isAdmin) { $('tabSet').classList.remove('hide'); renderTargets(); paintTol(); }
+  if (isFounder) { $('tolCard').classList.remove('hide'); $('tolSave').onclick = saveTol; }
   $('bCode').addEventListener('input', paintCrop);
   $('bCode').addEventListener('blur', function () { if (this.value.trim()) { this.value = normCode(this.value); paintCrop(); } });
   $('bColor').addEventListener('input', update);
