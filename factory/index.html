@@ -66,56 +66,59 @@ body.orbmode .tabs button.on{background:#1a1a1a}
 
 <div id="app" class="hide">
   <div class="top">
-    <div><h1>مختبر المصنع</h1><div class="hint">اللون المعتمد لكل باتش</div></div>
-    <a class="back" href="/">رجوع</a>
+    <div><h1 data-i="title"></h1><div class="hint" data-i="sub"></div></div>
+    <div style="display:flex;gap:6px">
+      <button class="back" id="langBtn" type="button"></button>
+      <a class="back" href="/" data-i="back"></a>
+    </div>
   </div>
 
-  <!-- الكرة -->
+  <!-- Orb -->
   <section id="t-orb">
     <div class="card">
       <div class="row">
-        <div><label class="f">رقم الباتش</label><input id="bNo" class="num" inputmode="numeric" autocomplete="off" /></div>
-        <div><label class="f">كود المحصول</label><input id="bCode" class="code" autocomplete="off" autocapitalize="characters" placeholder="R-01" /></div>
+        <div><label class="f" data-i="batchNo"></label><input id="bNo" class="num" inputmode="numeric" autocomplete="off" /></div>
+        <div><label class="f" data-i="cropCode"></label><input id="bCode" class="code" autocomplete="off" autocapitalize="characters" placeholder="R-01" /></div>
       </div>
       <div id="crop" class="crop hide"></div>
     </div>
 
     <div class="orbwrap"><canvas id="orbCv"></canvas></div>
-    <div class="orbpct"><b id="orbPct">—</b><span class="hint" id="orbSub">اكتب الكود ثم اللون</span></div>
+    <div class="orbpct"><b id="orbPct">—</b><span class="hint" id="orbSub"></span></div>
 
     <div class="card">
       <div class="row">
-        <div><label class="f">اللون اللي تحمّص عليه</label><input id="bColor" class="num" type="number" inputmode="decimal" step="0.1" /></div>
-        <div><label class="f">وزن الباتش (كجم)</label><input id="bW" class="num" type="number" inputmode="decimal" step="0.1" /></div>
+        <div><label class="f" data-i="color"></label><input id="bColor" class="num" type="number" inputmode="decimal" step="0.1" /></div>
+        <div><label class="f" data-i="weight"></label><input id="bW" class="num" type="number" inputmode="decimal" step="0.1" /></div>
       </div>
-      <label class="f" style="margin-top:10px">ملاحظة (اختياري)</label>
+      <label class="f" style="margin-top:10px" data-i="note"></label>
       <textarea id="bNote"></textarea>
       <div class="err" id="bErr"></div>
-      <button class="btn" id="bSave">سجّل الباتش</button>
-      <div class="hint" style="margin-top:8px">الباتش المعتمد يروح طلب خصم لصالح، والستوك ما يتغيّر إلا بعد تأكيده.</div>
+      <button class="btn" id="bSave" data-i="save"></button>
+      <div class="hint" style="margin-top:8px" data-i="saveHint"></div>
     </div>
   </section>
 
-  <!-- السجل -->
+  <!-- Log -->
   <section id="t-log" class="hide">
-    <div class="card"><h2>آخر الباتشات</h2><div id="log" class="hint">...</div></div>
+    <div class="card"><h2 data-i="logTitle"></h2><div id="log" class="hint">...</div></div>
   </section>
 
-  <!-- المعتمد (صالح فقط) -->
+  <!-- Approved (Saleh + Naufal) -->
   <section id="t-set" class="hide">
     <div class="card">
-      <h2>اللون المعتمد لكل محصول</h2>
-      <div class="hint" style="margin-bottom:8px">لكل كود: اللون المعتمد و± المسموح. داخل المسموح = معتمد 🟢، برّاه = غير معتمد 🔴.</div>
-      <div class="tg hd"><span>الكود</span><span>المحصول</span><span>المعتمد</span><span>± المسموح</span><span></span></div>
+      <h2 data-i="setTitle"></h2>
+      <div class="hint" style="margin-bottom:8px" data-i="setHint"></div>
+      <div class="tg hd"><span data-i="hCode"></span><span data-i="hCrop"></span><span data-i="hTarget"></span><span data-i="hTol"></span><span></span></div>
       <div id="targets"></div>
     </div>
   </section>
 </div>
 
 <div class="tabs hide" id="tabs">
-  <button data-t="orb" class="on">الكرة</button>
-  <button data-t="log">السجل</button>
-  <button data-t="set" id="tabSet" class="hide">المعتمد</button>
+  <button data-t="orb" class="on" data-i="tOrb"></button>
+  <button data-t="log" data-i="tLog"></button>
+  <button data-t="set" id="tabSet" class="hide" data-i="tSet"></button>
 </div>
 
 <script>
@@ -159,6 +162,69 @@ async function api(path, opt) {
   var tx = await r.text(); return tx ? JSON.parse(tx) : null;
 }
 
+/* ===== اللغة: نفس اختيار تطبيق ريز (المزيد ← الحساب ← اللغة) ===== */
+var LANG = 'ar'; try { LANG = localStorage.getItem('rays-lang') === 'en' ? 'en' : 'ar'; } catch (e) {}
+var T = {
+  ar: {
+    title:'مختبر المصنع', sub:'اللون المعتمد لكل باتش', back:'رجوع', other:'English',
+    batchNo:'رقم الباتش', cropCode:'كود المحصول', color:'اللون اللي تحمّص عليه', weight:'وزن الباتش (كجم)', note:'ملاحظة (اختياري)',
+    save:'سجّل الباتش', saveHint:'الباتش المعتمد يروح طلب خصم لصالح، والستوك ما يتغيّر إلا بعد تأكيده.',
+    logTitle:'آخر الباتشات', setTitle:'اللون المعتمد لكل محصول',
+    setHint:'لكل كود: اللون المعتمد و± المسموح. داخل المسموح = معتمد 🟢، برّاه = غير معتمد 🔴.',
+    hCode:'الكود', hCrop:'المحصول', hTarget:'المعتمد', hTol:'± المسموح', saveBtn:'حفظ',
+    tOrb:'الكرة', tLog:'السجل', tSet:'المعتمد',
+    typeCode:'اكتب الكود ثم اللون', noTarget:'ما فيه لون معتمد لهالمحصول', typeColor:'اكتب اللون اللي تحمّص عليه',
+    higher:'أعلى', lower:'أقل', pass:'معتمد', fail:'غير معتمد', exact:'معتمد · مطابق للمعتمد',
+    passGap:function (d, g) { return 'معتمد · ' + d + ' من المعتمد بـ ' + g; },
+    failGap:function (d, g, t) { return 'غير معتمد · ' + d + ' من المعتمد بـ ' + g + ' (المسموح ± ' + t + ')'; },
+    noCrop:'ما فيه محصول بهالكود', stock:'الستوك', kg:'كجم', targetLbl:'المعتمد', noTargetChip:'بدون معتمد',
+    eNo:'اكتب رقم الباتش', eCode:'اكتب كود محصول صحيح', eTarget:'ما فيه لون معتمد لهالمحصول، كلّم صالح أو نوفل',
+    eColor:'اكتب اللون', eW:'اكتب وزن الباتش بالكيلو',
+    confirmFail:'اللون غير معتمد. تبي تسجّل الباتش كذا؟ (ما ينرسل طلب خصم)',
+    okSent:'انسجّل ✓ وانرسل طلب الخصم لصالح', okSaved:'انسجّل الباتش', notSaved:'ما انسجّل: ',
+    batch:'باتش', colorW:'لون', none:'ما فيه باتشات للحين.', logErr:'ما قدرت أحمّل السجل: ', nowKg:function (k) { return ' (صار ' + k + ' كجم)'; },
+    res:{pass:'معتمد ✓', near:'غير معتمد', far:'غير معتمد'},
+    ded:{pending:'⏳ ينتظر تأكيد صالح', confirmed:'✅ انخصم', rejected:'❌ رفض صالح الخصم', insufficient:'⚠️ الكمية ما كفت'},
+    eCodeFmt:'الكود لازم حروف إنجليزية وأرقام', eBoth:'اكتب المعتمد والمسموح مع بعض', eTol:'المسموح لازم أكبر من صفر',
+    codeUsed:'الكود مستخدم لـ ', saved:'انحفظ ✓', notSavedT:'ما انحفظ: ',
+    locked:'🔒<br>هذا القسم خاص.', backApp:'ارجع للتطبيق', loadErr:'صار خطأ في التحميل.',
+    locale:'ar-SA-u-nu-latn'
+  },
+  en: {
+    title:'Factory Lab', sub:'Approved color for every batch', back:'Back', other:'العربية',
+    batchNo:'Batch no.', cropCode:'Crop code', color:'Roast color', weight:'Batch weight (kg)', note:'Note (optional)',
+    save:'Log batch', saveHint:'An approved batch sends a stock deduction request to Saleh. Stock only changes after he confirms.',
+    logTitle:'Latest batches', setTitle:'Approved color per crop',
+    setHint:'For each code: the approved color and ± tolerance. Inside tolerance = approved 🟢, outside = not approved 🔴.',
+    hCode:'Code', hCrop:'Crop', hTarget:'Target', hTol:'± Tol.', saveBtn:'Save',
+    tOrb:'Orb', tLog:'Log', tSet:'Approved',
+    typeCode:'Enter the code, then the color', noTarget:'No approved color for this crop', typeColor:'Enter the roast color',
+    higher:'higher', lower:'lower', pass:'Approved', fail:'Not approved', exact:'Approved · exact match',
+    passGap:function (d, g) { return 'Approved · ' + g + ' ' + d + ' than target'; },
+    failGap:function (d, g, t) { return 'Not approved · ' + g + ' ' + d + ' than target (tolerance ± ' + t + ')'; },
+    noCrop:'No crop with this code', stock:'Stock', kg:'kg', targetLbl:'Target', noTargetChip:'No target',
+    eNo:'Enter the batch number', eCode:'Enter a valid crop code', eTarget:'No approved color for this crop. Ask Saleh or Naufal.',
+    eColor:'Enter the color', eW:'Enter the batch weight in kg',
+    confirmFail:'This color is not approved. Log the batch anyway? (No deduction request will be sent)',
+    okSent:'Logged ✓ Deduction request sent to Saleh', okSaved:'Batch logged', notSaved:'Not logged: ',
+    batch:'Batch', colorW:'color', none:'No batches yet.', logErr:'Could not load the log: ', nowKg:function (k) { return ' (now ' + k + ' kg)'; },
+    res:{pass:'Approved ✓', near:'Not approved', far:'Not approved'},
+    ded:{pending:'⏳ Waiting for Saleh', confirmed:'✅ Deducted', rejected:'❌ Saleh rejected', insufficient:'⚠️ Not enough stock'},
+    eCodeFmt:'Code must be English letters and numbers', eBoth:'Enter target and tolerance together', eTol:'Tolerance must be above zero',
+    codeUsed:'Code already used for ', saved:'Saved ✓', notSavedT:'Not saved: ',
+    locked:'🔒<br>This section is private.', backApp:'Back to the app', loadErr:'Something went wrong while loading.',
+    locale:'en-GB'
+  }
+}[LANG];
+document.documentElement.lang = LANG;
+document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+document.title = T.title + (LANG === 'en' ? ' · Rays' : ' · ريز');
+function applyLang() {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i]'), function (el) { el.textContent = T[el.getAttribute('data-i')]; });
+  var lb = document.getElementById('langBtn'); lb.textContent = T.other;
+  lb.onclick = function () { try { localStorage.setItem('rays-lang', LANG === 'en' ? 'ar' : 'en'); } catch (e) {} location.reload(); };
+}
+
 /* ===== أدوات ===== */
 var $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -166,12 +232,12 @@ function num(v) { if (v === '' || v == null) return null; var n = parseFloat(Str
 function r1(v) { return Math.round(v * 10) / 10; }
 function normCode(c) { c = String(c || '').toUpperCase().replace(/[\s_]/g, '').replace(/[‐-―−]/g, '-'); var m = c.match(/^R-?(\d+)$/); return m ? 'R-' + (m[1].length < 2 ? '0' + m[1] : m[1]) : c; }
 function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1900); }
-function when(iso) { var d = new Date(iso); return d.toLocaleDateString('ar-SA-u-nu-latn', {day:'numeric', month:'short'}) + ' · ' + d.toLocaleTimeString('ar-SA-u-nu-latn', {hour:'numeric', minute:'2-digit'}); }
-var RES = {pass:'معتمد ✓', near:'غير معتمد', far:'غير معتمد'};
-var DED = {pending:'⏳ ينتظر تأكيد صالح', confirmed:'✅ انخصم', rejected:'❌ رفض صالح الخصم', insufficient:'⚠️ الكمية ما كفت'};
+function when(iso) { var d = new Date(iso); return d.toLocaleDateString(T.locale, {day:'numeric', month:'short'}) + ' · ' + d.toLocaleTimeString(T.locale, {hour:'numeric', minute:'2-digit'}); }
+var RES = T.res;
+var DED = T.ded;
 
 /* ===== البيانات ===== */
-var items = [], targets = {}, isAdmin = false, cur = null;
+var items = [], targets = {}, isAdmin = false, cur = null, myName = null;
 function byCode(c) { c = normCode(c); for (var i = 0; i < items.length; i++) if ((items[i].code || '').toUpperCase() === c) return items[i]; return null; }
 async function loadItems() {
   items = await api('/rest/v1/stock_items?select=id,name,code,kg&order=code');
@@ -195,14 +261,14 @@ function update() {
   orbState.has = sc.has; orbState.red = sc.has ? sc.red : 0; orbState.green = sc.has ? sc.green : .25; orbState.flash = !!sc.flash;
   if (!sc.has) {
     $('orbPct').textContent = '—'; $('orbPct').style.color = '';
-    $('orbSub').textContent = !cur ? 'اكتب الكود ثم اللون' : !targets[cur.id] ? 'ما فيه لون معتمد لهالمحصول' : 'اكتب اللون اللي تحمّص عليه';
+    $('orbSub').textContent = !cur ? T.typeCode : !targets[cur.id] ? T.noTarget : T.typeColor;
     return sc;
   }
   $('orbPct').textContent = sc.pct + '%';
   $('orbPct').style.color = sc.res === 'pass' ? 'var(--ok)' : 'var(--hi)';
-  var dir = sc.d > 0 ? 'أعلى' : 'أقل', gap = r1(Math.abs(sc.d));
-  $('orbSub').textContent = sc.res === 'pass' ? (gap ? 'معتمد · ' + dir + ' من المعتمد بـ ' + gap : 'معتمد · مطابق للمعتمد')
-    : 'غير معتمد · ' + dir + ' من المعتمد بـ ' + gap + ' (المسموح ± ' + sc.tg.tol + ')';
+  var dir = sc.d > 0 ? T.higher : T.lower, gap = r1(Math.abs(sc.d));
+  $('orbSub').textContent = sc.res === 'pass' ? (gap ? T.passGap(dir, gap) : T.exact)
+    : T.failGap(dir, gap, sc.tg.tol);
   return sc;
 }
 function paintCrop() {
@@ -210,31 +276,31 @@ function paintCrop() {
   cur = c ? byCode(c) : null;
   if (!c) { el.classList.add('hide'); update(); return; }
   el.classList.remove('hide');
-  if (!cur) { el.innerHTML = '<span class="hint">ما فيه محصول بهالكود</span>'; update(); return; }
+  if (!cur) { el.innerHTML = '<span class="hint">' + T.noCrop + '</span>'; update(); return; }
   var tg = targets[cur.id];
-  el.innerHTML = '<div><b>' + esc(cur.name) + '</b><div class="hint">الستوك: ' + (cur.kg != null ? esc(cur.kg) + ' كجم' : '—') + '</div></div>' +
-    (tg ? '<div class="t">المعتمد ' + esc(tg.color) + ' ± ' + esc(tg.tol) + '</div>' : '<span class="chip c-far">بدون معتمد</span>');
+  el.innerHTML = '<div><b>' + esc(cur.name) + '</b><div class="hint">' + T.stock + ': ' + (cur.kg != null ? esc(cur.kg) + ' ' + T.kg : '—') + '</div></div>' +
+    (tg ? '<div class="t">' + T.targetLbl + ' ' + esc(tg.color) + ' ± ' + esc(tg.tol) + '</div>' : '<span class="chip c-far">' + T.noTargetChip + '</span>');
   update();
 }
 async function save() {
   var err = $('bErr'); err.textContent = '';
   var no = $('bNo').value.trim(), w = num($('bW').value), c = num($('bColor').value);
-  if (!no) return err.textContent = 'اكتب رقم الباتش';
-  if (!cur) return err.textContent = 'اكتب كود محصول صحيح';
-  if (!targets[cur.id]) return err.textContent = 'ما فيه لون معتمد لهالمحصول، كلّم صالح';
-  if (c == null) return err.textContent = 'اكتب اللون';
-  if (w == null || w <= 0) return err.textContent = 'اكتب وزن الباتش بالكيلو';
+  if (!no) return err.textContent = T.eNo;
+  if (!cur) return err.textContent = T.eCode;
+  if (!targets[cur.id]) return err.textContent = T.eTarget;
+  if (c == null) return err.textContent = T.eColor;
+  if (w == null || w <= 0) return err.textContent = T.eW;
   var sc = score();
-  if (sc.res !== 'pass' && !confirm('اللون غير معتمد. تبي تسجّل الباتش كذا؟ (ما ينرسل طلب خصم)')) return;
+  if (sc.res !== 'pass' && !confirm(T.confirmFail)) return;
   $('bSave').disabled = true;
   try {
     var row = await api('/rest/v1/roast_batches', {method:'POST', prefer:'return=representation',
       body:{batch_no:no, stock_item_id:cur.id, color:c, weight_kg:w, note:$('bNote').value.trim() || null}});
     row = row && row[0];
-    toast(row && row.result === 'pass' ? 'انسجّل ✓ وانرسل طلب الخصم لصالح' : 'انسجّل الباتش');
+    toast(row && row.result === 'pass' ? T.okSent : T.okSaved);
     $('bNo').value = ''; $('bColor').value = ''; $('bW').value = ''; $('bNote').value = '';
     update(); loadLog();
-  } catch (e) { err.textContent = 'ما انسجّل: ' + e.message; }
+  } catch (e) { err.textContent = T.notSaved + e.message; }
   $('bSave').disabled = false;
 }
 
@@ -243,12 +309,12 @@ async function loadLog() {
   try {
     var rows = await api('/rest/v1/roast_batches?select=*&order=created_at.desc&limit=60');
     $('log').innerHTML = rows.length ? rows.map(function (b) {
-      return '<div class="it"><div class="a"><b>باتش ' + esc(b.batch_no) + '</b><span class="chip c-' + b.result + '">' + RES[b.result] + '</span></div>' +
-        '<div class="hint">' + esc(b.code) + ' · ' + esc(b.crop_name) + ' · لون ' + esc(b.color) + ' (المعتمد ' + esc(b.target_color) + ' ± ' + esc(b.target_tol) + ') · ' + esc(b.weight_kg) + ' كجم</div>' +
-        '<div class="hint">' + esc(b.created_by_name || '') + ' · ' + when(b.created_at) + (b.deduction ? ' · ' + DED[b.deduction] + (b.deduction === 'confirmed' && b.kg_after != null ? ' (صار ' + esc(b.kg_after) + ' كجم)' : '') : '') + '</div>' +
+      return '<div class="it"><div class="a"><b>' + T.batch + ' ' + esc(b.batch_no) + '</b><span class="chip c-' + b.result + '">' + RES[b.result] + '</span></div>' +
+        '<div class="hint">' + esc(b.code) + ' · ' + esc(b.crop_name) + ' · ' + T.colorW + ' ' + esc(b.color) + ' (' + T.targetLbl + ' ' + esc(b.target_color) + ' ± ' + esc(b.target_tol) + ') · ' + esc(b.weight_kg) + ' ' + T.kg + '</div>' +
+        '<div class="hint">' + esc(b.created_by_name || '') + ' · ' + when(b.created_at) + (b.deduction ? ' · ' + DED[b.deduction] + (b.deduction === 'confirmed' && b.kg_after != null ? T.nowKg(esc(b.kg_after)) : '') : '') + '</div>' +
         (b.note ? '<div class="hint">📝 ' + esc(b.note) + '</div>' : '') + '</div>';
-    }).join('') : 'ما فيه باتشات للحين.';
-  } catch (e) { $('log').textContent = 'ما قدرت أحمّل السجل: ' + e.message; }
+    }).join('') : T.none;
+  } catch (e) { $('log').textContent = T.logErr + e.message; }
 }
 
 /* ===== المعتمد (صالح) ===== */
@@ -256,36 +322,36 @@ function renderTargets() {
   $('targets').innerHTML = items.map(function (it) {
     var t = targets[it.id] || {};
     return '<div class="tg" data-id="' + esc(it.id) + '"><input class="code" value="' + esc(it.code || '') + '" data-k="code" />' +
-      '<div class="nm">' + esc(it.name) + '<small>' + (it.kg != null ? esc(it.kg) + ' كجم' : '') + '</small></div>' +
+      '<div class="nm">' + esc(it.name) + '<small>' + (it.kg != null ? esc(it.kg) + ' ' + T.kg : '') + '</small></div>' +
       '<input class="num" type="number" inputmode="decimal" step="0.1" value="' + (t.color != null ? esc(t.color) : '') + '" data-k="color" />' +
       '<input class="num" type="number" inputmode="decimal" step="0.1" value="' + (t.tol != null ? esc(t.tol) : '') + '" data-k="tol" />' +
-      '<button>حفظ</button></div>';
+      '<button>' + T.saveBtn + '</button></div>';
   }).join('');
   Array.prototype.forEach.call(document.querySelectorAll('.tg[data-id] button'), function (b) {
     b.onclick = async function () {
       var row = b.parentNode, id = row.getAttribute('data-id'), it = null;
       items.forEach(function (x) { if (x.id === id) it = x; });
       var code = normCode(row.querySelector('[data-k=code]').value), color = num(row.querySelector('[data-k=color]').value), tol = num(row.querySelector('[data-k=tol]').value);
-      if (!/^[A-Z0-9-]{2,12}$/.test(code)) return toast('الكود لازم حروف إنجليزية وأرقام');
-      if ((color == null) !== (tol == null)) return toast('اكتب المعتمد والمسموح مع بعض');
-      if (tol != null && tol <= 0) return toast('المسموح لازم أكبر من صفر');
+      if (!/^[A-Z0-9-]{2,12}$/.test(code)) return toast(T.eCodeFmt);
+      if ((color == null) !== (tol == null)) return toast(T.eBoth);
+      if (tol != null && tol <= 0) return toast(T.eTol);
       b.disabled = true;
       try {
         if (code !== (it.code || '')) {
-          var dup = byCode(code); if (dup && dup.id !== id) throw new Error('الكود مستخدم لـ ' + dup.name);
-          await api('/rest/v1/stock_items?id=eq.' + id, {method:'PATCH', prefer:'return=minimal', body:{code:code}});
+          var dup = byCode(code); if (dup && dup.id !== id) throw new Error(T.codeUsed + dup.name);
+          await api('/rest/v1/rpc/set_stock_code', {method:'POST', body:{p_id:id, p_code:code}});
           it.code = code;
         }
         if (color != null) {
           await api('/rest/v1/roast_targets?on_conflict=stock_item_id', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal',
-            body:{stock_item_id:id, color:color, tol:Math.abs(tol), updated_at:new Date().toISOString(), updated_by_name:'صالح'}});
+            body:{stock_item_id:id, color:color, tol:Math.abs(tol), updated_at:new Date().toISOString(), updated_by_name:myName}});
           targets[id] = {stock_item_id:id, color:color, tol:Math.abs(tol)};
         } else if (targets[id]) {
           await api('/rest/v1/roast_targets?stock_item_id=eq.' + id, {method:'DELETE', prefer:'return=minimal'});
           delete targets[id];
         }
-        toast('انحفظ ✓'); paintCrop();
-      } catch (e) { toast('ما انحفظ: ' + e.message); }
+        toast(T.saved); paintCrop();
+      } catch (e) { toast(T.notSavedT + e.message); }
       b.disabled = false;
     };
   });
@@ -363,12 +429,18 @@ function show(t) {
 }
 
 async function init() {
-  var locked = '🔒<br>هذا القسم خاص.<br><a class="back" href="/" style="margin-top:10px">ارجع للتطبيق</a>';
+  applyLang();
+  var locked = T.locked + '<br><a class="back" href="/" style="margin-top:10px">' + T.backApp + '</a>';
   if (!readSession()) { $('gate').innerHTML = locked; return; }
   var ok = false;
   try { ok = (await api('/rest/v1/rpc/can_factory', {method:'POST', body:{}})) === true; } catch (e) {}
   if (!ok) { $('gate').innerHTML = locked; return; }
-  try { isAdmin = (await api('/rest/v1/rpc/is_admin', {method:'POST', body:{}})) === true; } catch (e) {}
+  // تبويب المعتمد: صالح (admin) + نوفل (factory_admin)
+  try { isAdmin = (await api('/rest/v1/rpc/can_factory_admin', {method:'POST', body:{}})) === true; } catch (e) {}
+  try {
+    var me = await api('/rest/v1/rpc/current_employee', {method:'POST', body:{}});
+    if (me) { var er = await api('/rest/v1/employees?select=full_name&id=eq.' + encodeURIComponent(me)); if (er && er[0]) myName = er[0].full_name; }
+  } catch (e) {}
   await loadItems();
   $('gate').classList.add('hide'); $('app').classList.remove('hide'); $('tabs').classList.remove('hide');
   if (isAdmin) { $('tabSet').classList.remove('hide'); renderTargets(); }
@@ -379,7 +451,7 @@ async function init() {
   Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.onclick = function () { show(b.getAttribute('data-t')); }; });
   update();
 }
-init().catch(function (e) { $('gate').innerHTML = 'صار خطأ في التحميل.<br><span class="hint">' + esc(e.message) + '</span>'; });
+init().catch(function (e) { $('gate').innerHTML = T.loadErr + '<br><span class="hint">' + esc(e.message) + '</span>'; });
 })();
 </script>
 </body>
