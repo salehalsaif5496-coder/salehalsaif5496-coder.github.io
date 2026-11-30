@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#000000" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>مختبر المصنع · ريز</title>
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(/assets/node_modules/@expo-google-fonts/ibm-plex-sans-arabic/400Regular/IBMPlexSansArabic_400Regular.ba73b8c18f3ecabea995bfe7535607e1.ttf)}
+@font-face{font-family:Plex;font-weight:600;src:url(/assets/node_modules/@expo-google-fonts/ibm-plex-sans-arabic/600SemiBold/IBMPlexSansArabic_600SemiBold.719a0ad23789571b3e5f40f95e50c791.ttf)}
+@font-face{font-family:Plex;font-weight:700;src:url(/assets/node_modules/@expo-google-fonts/ibm-plex-sans-arabic/700Bold/IBMPlexSansArabic_700Bold.db14cbdd87f0e4ad48c703f5313038f3.ttf)}
+:root{--bg:#18046B;--card:#120353;--card2:#1F0A7A;--line:rgba(239,231,211,.14);--tx:#EFE7D3;--mut:rgba(239,231,211,.62);--or:#F15227;--ok:#8BC34A;--near:#F59A6F;--hi:#F15227}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Plex,-apple-system,system-ui,sans-serif;font-size:15px}
+body{padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 90px)}
+body.orbmode,html:has(body.orbmode){background:#000}
+body.orbmode .card{background:#0B0B0B;border-color:rgba(255,255,255,.10)}
+body.orbmode .tabs{background:#000;border-top-color:rgba(255,255,255,.10)}
+body.orbmode input,body.orbmode textarea{background:#111}
+button,input,textarea{font-family:inherit;font-size:15px;color:var(--tx)}
+h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.back{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-decoration:none;color:var(--tx);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+label.f{display:block;font-size:12px;color:var(--mut);margin:0 0 4px}
+input,textarea{width:100%;background:#0D0240;border:1px solid var(--line);border-radius:10px;padding:11px 10px}
+input.num,input.code{direction:ltr;text-align:center}
+input.code{text-transform:uppercase;letter-spacing:1px;font-weight:700}
+textarea{min-height:60px;resize:vertical}
+.hint{font-size:12px;color:var(--mut);line-height:1.6}
+.err{font-size:13px;color:var(--or);min-height:18px;margin-top:6px}
+.crop{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(239,231,211,.06);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.crop b{font-size:15px}.crop .t{direction:ltr;font-size:13px;color:var(--mut)}
+.orbwrap{display:flex;justify-content:center;margin:2px 0}
+#orbCv{width:min(300px,78vw);height:min(300px,78vw);display:block}
+.orbpct{text-align:center;margin:-6px 0 10px}
+.orbpct b{font-size:28px;display:block;direction:ltr}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;background:var(--or);color:#1A0089;font-weight:700;font-size:16px;margin-top:10px}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--tx);font-weight:600}
+.chip{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.c-pass{background:rgba(139,195,74,.18);color:var(--ok)}.c-near{background:rgba(241,82,39,.2);color:var(--hi)}.c-far{background:rgba(241,82,39,.2);color:var(--hi)}
+.c-mut{background:rgba(239,231,211,.08);color:var(--mut)}
+.it{padding:11px 0;border-bottom:1px solid var(--line)}.it:last-child{border:0}
+.it .a{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tg{display:grid;grid-template-columns:62px 1fr 74px 60px 46px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tg:last-child{border:0}.tg input{padding:9px 4px;font-size:14px}
+.tg .nm{font-size:13px;line-height:1.35}.tg .nm small{display:block;color:var(--mut);font-size:11px}
+.tg button{background:var(--card2);border:0;border-radius:10px;padding:9px 0;font-weight:700;color:var(--tx)}
+.tg.hd{color:var(--mut);font-size:11px;border:0;padding-bottom:0}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0D0240;border-top:1px solid var(--line);padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);z-index:5}
+.tabs button{flex:1;background:none;border:0;padding:8px 4px;border-radius:12px;color:var(--mut);font-weight:600;font-size:14px}
+.tabs button.on{background:var(--card2);color:var(--tx)}
+body.orbmode .tabs button.on{background:#1a1a1a}
+.center{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;color:var(--mut)}
+.hide{display:none!important}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);background:var(--ok);color:#0D0240;font-weight:700;padding:10px 16px;border-radius:12px;z-index:9;font-size:14px}
+</style>
+</head>
+<body class="orbmode">
+<div id="gate" class="center">...</div>
+
+<div id="app" class="hide">
+  <div class="top">
+    <div><h1>مختبر المصنع</h1><div class="hint">اللون المعتمد لكل باتش</div></div>
+    <a class="back" href="/">رجوع</a>
+  </div>
+
+  <!-- الكرة -->
+  <section id="t-orb">
+    <div class="card">
+      <div class="row">
+        <div><label class="f">رقم الباتش</label><input id="bNo" class="num" inputmode="numeric" autocomplete="off" /></div>
+        <div><label class="f">كود المحصول</label><input id="bCode" class="code" autocomplete="off" autocapitalize="characters" placeholder="R-01" /></div>
+      </div>
+      <div id="crop" class="crop hide"></div>
+    </div>
+
+    <div class="orbwrap"><canvas id="orbCv"></canvas></div>
+    <div class="orbpct"><b id="orbPct">—</b><span class="hint" id="orbSub">اكتب الكود ثم اللون</span></div>
+
+    <div class="card">
+      <div class="row">
+        <div><label class="f">اللون اللي تحمّص عليه</label><input id="bColor" class="num" type="number" inputmode="decimal" step="0.1" /></div>
+        <div><label class="f">وزن الباتش (كجم)</label><input id="bW" class="num" type="number" inputmode="decimal" step="0.1" /></div>
+      </div>
+      <label class="f" style="margin-top:10px">ملاحظة (اختياري)</label>
+      <textarea id="bNote"></textarea>
+      <div class="err" id="bErr"></div>
+      <button class="btn" id="bSave">سجّل الباتش</button>
+      <div class="hint" style="margin-top:8px">الباتش المعتمد يروح طلب خصم لصالح، والستوك ما يتغيّر إلا بعد تأكيده.</div>
+    </div>
+  </section>
+
+  <!-- السجل -->
+  <section id="t-log" class="hide">
+    <div class="card"><h2>آخر الباتشات</h2><div id="log" class="hint">...</div></div>
+  </section>
+
+  <!-- المعتمد (صالح فقط) -->
+  <section id="t-set" class="hide">
+    <div class="card">
+      <h2>اللون المعتمد لكل محصول</h2>
+      <div class="hint" style="margin-bottom:8px">لكل كود: اللون المعتمد و± المسموح. داخل المسموح = معتمد 🟢، برّاه = غير معتمد 🔴.</div>
+      <div class="tg hd"><span>الكود</span><span>المحصول</span><span>المعتمد</span><span>± المسموح</span><span></span></div>
+      <div id="targets"></div>
+    </div>
+  </section>
+</div>
+
+<div class="tabs hide" id="tabs">
+  <button data-t="orb" class="on">الكرة</button>
+  <button data-t="log">السجل</button>
+  <button data-t="set" id="tabSet" class="hide">المعتمد</button>
+</div>
+
+<script>
+(function () {
+'use strict';
+var URL_ = 'https://tjfgoymcjwatlcwovlhf.supabase.co';
+var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRqZmdveW1jandhdGxjd292bGhmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MTgwNjksImV4cCI6MjEwOTk5NDA2OX0.89cqRUVgTJ2NB4frhmYIHiGZFI-Ypatp7jIpx4wmzJQ';
+
+/* ===== الجلسة (نفس دخول تطبيق ريز) ===== */
+var skey = null, sess = null;
+function readSession() {
+  for (var i = 0; i < localStorage.length; i++) {
+    var k = localStorage.key(i);
+    if (/^sb-.*-auth-token$/.test(k)) {
+      try {
+        var v = localStorage.getItem(k); if (v.indexOf('base64-') === 0) v = atob(v.slice(7));
+        var s = JSON.parse(v); if (s && s.currentSession) s = s.currentSession;
+        if (s && s.access_token) { skey = k; sess = s; return true; }
+      } catch (e) {}
+    }
+  }
+  return false;
+}
+async function refresh() {
+  var r = await fetch(URL_ + '/auth/v1/token?grant_type=refresh_token', {method:'POST', headers:{apikey:KEY,'Content-Type':'application/json'}, body:JSON.stringify({refresh_token:sess.refresh_token})});
+  if (!r.ok) throw new Error('refresh');
+  var s = await r.json();
+  if (!s.expires_at) s.expires_at = Math.floor(Date.now()/1000) + (s.expires_in || 3600);
+  sess = s; try { localStorage.setItem(skey, JSON.stringify(s)); } catch (e) {}
+}
+async function token() {
+  if (sess.expires_at && sess.expires_at - 60 < Date.now()/1000) await refresh();
+  return sess.access_token;
+}
+async function api(path, opt) {
+  opt = opt || {};
+  var h = {apikey:KEY, Authorization:'Bearer ' + await token(), 'Content-Type':'application/json'};
+  if (opt.prefer) h.Prefer = opt.prefer;
+  var r = await fetch(URL_ + path, {method:opt.method || 'GET', headers:h, body:opt.body ? JSON.stringify(opt.body) : undefined});
+  if (!r.ok) { var t = await r.text(), m = t; try { m = JSON.parse(t).message || t; } catch (e) {} throw new Error(m); }
+  var tx = await r.text(); return tx ? JSON.parse(tx) : null;
+}
+
+/* ===== أدوات ===== */
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function num(v) { if (v === '' || v == null) return null; var n = parseFloat(String(v).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace('٫','.').replace(',','.')); return isFinite(n) ? n : null; }
+function r1(v) { return Math.round(v * 10) / 10; }
+function normCode(c) { c = String(c || '').toUpperCase().replace(/[\s_]/g, '').replace(/[‐-―−]/g, '-'); var m = c.match(/^R-?(\d+)$/); return m ? 'R-' + (m[1].length < 2 ? '0' + m[1] : m[1]) : c; }
+function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1900); }
+function when(iso) { var d = new Date(iso); return d.toLocaleDateString('ar-SA-u-nu-latn', {day:'numeric', month:'short'}) + ' · ' + d.toLocaleTimeString('ar-SA-u-nu-latn', {hour:'numeric', minute:'2-digit'}); }
+var RES = {pass:'معتمد ✓', near:'غير معتمد', far:'غير معتمد'};
+var DED = {pending:'⏳ ينتظر تأكيد صالح', confirmed:'✅ انخصم', rejected:'❌ رفض صالح الخصم', insufficient:'⚠️ الكمية ما كفت'};
+
+/* ===== البيانات ===== */
+var items = [], targets = {}, isAdmin = false, cur = null;
+function byCode(c) { c = normCode(c); for (var i = 0; i < items.length; i++) if ((items[i].code || '').toUpperCase() === c) return items[i]; return null; }
+async function loadItems() {
+  items = await api('/rest/v1/stock_items?select=id,name,code,kg&order=code');
+  var t = await api('/rest/v1/roast_targets?select=stock_item_id,color,tol');
+  targets = {}; t.forEach(function (x) { targets[x.stock_item_id] = x; });
+}
+
+/* ===== الكرة ===== */
+var orbState = {red:0, green:.25, flash:false, has:false};
+function score() {
+  var it = cur, tg = it && targets[it.id], c = num($('bColor').value);
+  if (!tg || c == null) return {has:false};
+  var d = c - tg.color, z = Math.abs(d) / tg.tol;
+  var res = z <= 1 ? 'pass' : 'far';
+  return {has:true, d:d, z:z, res:res, tg:tg, c:c,
+    red: res === 'pass' ? 0 : z > 2 ? 1 : Math.min(.9, .3 + .6 * (z - 1)),
+    green: res === 'pass' ? 1 - z : 0, flash: z > 2, pct: Math.round(Math.max(0, 1 - z / 3) * 100)};
+}
+function update() {
+  var sc = score();
+  orbState.has = sc.has; orbState.red = sc.has ? sc.red : 0; orbState.green = sc.has ? sc.green : .25; orbState.flash = !!sc.flash;
+  if (!sc.has) {
+    $('orbPct').textContent = '—'; $('orbPct').style.color = '';
+    $('orbSub').textContent = !cur ? 'اكتب الكود ثم اللون' : !targets[cur.id] ? 'ما فيه لون معتمد لهالمحصول' : 'اكتب اللون اللي تحمّص عليه';
+    return sc;
+  }
+  $('orbPct').textContent = sc.pct + '%';
+  $('orbPct').style.color = sc.res === 'pass' ? 'var(--ok)' : 'var(--hi)';
+  var dir = sc.d > 0 ? 'أعلى' : 'أقل', gap = r1(Math.abs(sc.d));
+  $('orbSub').textContent = sc.res === 'pass' ? (gap ? 'معتمد · ' + dir + ' من المعتمد بـ ' + gap : 'معتمد · مطابق للمعتمد')
+    : 'غير معتمد · ' + dir + ' من المعتمد بـ ' + gap + ' (المسموح ± ' + sc.tg.tol + ')';
+  return sc;
+}
+function paintCrop() {
+  var c = $('bCode').value.trim(), el = $('crop');
+  cur = c ? byCode(c) : null;
+  if (!c) { el.classList.add('hide'); update(); return; }
+  el.classList.remove('hide');
+  if (!cur) { el.innerHTML = '<span class="hint">ما فيه محصول بهالكود</span>'; update(); return; }
+  var tg = targets[cur.id];
+  el.innerHTML = '<div><b>' + esc(cur.name) + '</b><div class="hint">الستوك: ' + (cur.kg != null ? esc(cur.kg) + ' كجم' : '—') + '</div></div>' +
+    (tg ? '<div class="t">المعتمد ' + esc(tg.color) + ' ± ' + esc(tg.tol) + '</div>' : '<span class="chip c-far">بدون معتمد</span>');
+  update();
+}
+async function save() {
+  var err = $('bErr'); err.textContent = '';
+  var no = $('bNo').value.trim(), w = num($('bW').value), c = num($('bColor').value);
+  if (!no) return err.textContent = 'اكتب رقم الباتش';
+  if (!cur) return err.textContent = 'اكتب كود محصول صحيح';
+  if (!targets[cur.id]) return err.textContent = 'ما فيه لون معتمد لهالمحصول، كلّم صالح';
+  if (c == null) return err.textContent = 'اكتب اللون';
+  if (w == null || w <= 0) return err.textContent = 'اكتب وزن الباتش بالكيلو';
+  var sc = score();
+  if (sc.res !== 'pass' && !confirm('اللون غير معتمد. تبي تسجّل الباتش كذا؟ (ما ينرسل طلب خصم)')) return;
+  $('bSave').disabled = true;
+  try {
+    var row = await api('/rest/v1/roast_batches', {method:'POST', prefer:'return=representation',
+      body:{batch_no:no, stock_item_id:cur.id, color:c, weight_kg:w, note:$('bNote').value.trim() || null}});
+    row = row && row[0];
+    toast(row && row.result === 'pass' ? 'انسجّل ✓ وانرسل طلب الخصم لصالح' : 'انسجّل الباتش');
+    $('bNo').value = ''; $('bColor').value = ''; $('bW').value = ''; $('bNote').value = '';
+    update(); loadLog();
+  } catch (e) { err.textContent = 'ما انسجّل: ' + e.message; }
+  $('bSave').disabled = false;
+}
+
+/* ===== السجل ===== */
+async function loadLog() {
+  try {
+    var rows = await api('/rest/v1/roast_batches?select=*&order=created_at.desc&limit=60');
+    $('log').innerHTML = rows.length ? rows.map(function (b) {
+      return '<div class="it"><div class="a"><b>باتش ' + esc(b.batch_no) + '</b><span class="chip c-' + b.result + '">' + RES[b.result] + '</span></div>' +
+        '<div class="hint">' + esc(b.code) + ' · ' + esc(b.crop_name) + ' · لون ' + esc(b.color) + ' (المعتمد ' + esc(b.target_color) + ' ± ' + esc(b.target_tol) + ') · ' + esc(b.weight_kg) + ' كجم</div>' +
+        '<div class="hint">' + esc(b.created_by_name || '') + ' · ' + when(b.created_at) + (b.deduction ? ' · ' + DED[b.deduction] + (b.deduction === 'confirmed' && b.kg_after != null ? ' (صار ' + esc(b.kg_after) + ' كجم)' : '') : '') + '</div>' +
+        (b.note ? '<div class="hint">📝 ' + esc(b.note) + '</div>' : '') + '</div>';
+    }).join('') : 'ما فيه باتشات للحين.';
+  } catch (e) { $('log').textContent = 'ما قدرت أحمّل السجل: ' + e.message; }
+}
+
+/* ===== المعتمد (صالح) ===== */
+function renderTargets() {
+  $('targets').innerHTML = items.map(function (it) {
+    var t = targets[it.id] || {};
+    return '<div class="tg" data-id="' + esc(it.id) + '"><input class="code" value="' + esc(it.code || '') + '" data-k="code" />' +
+      '<div class="nm">' + esc(it.name) + '<small>' + (it.kg != null ? esc(it.kg) + ' كجم' : '') + '</small></div>' +
+      '<input class="num" type="number" inputmode="decimal" step="0.1" value="' + (t.color != null ? esc(t.color) : '') + '" data-k="color" />' +
+      '<input class="num" type="number" inputmode="decimal" step="0.1" value="' + (t.tol != null ? esc(t.tol) : '') + '" data-k="tol" />' +
+      '<button>حفظ</button></div>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('.tg[data-id] button'), function (b) {
+    b.onclick = async function () {
+      var row = b.parentNode, id = row.getAttribute('data-id'), it = null;
+      items.forEach(function (x) { if (x.id === id) it = x; });
+      var code = normCode(row.querySelector('[data-k=code]').value), color = num(row.querySelector('[data-k=color]').value), tol = num(row.querySelector('[data-k=tol]').value);
+      if (!/^[A-Z0-9-]{2,12}$/.test(code)) return toast('الكود لازم حروف إنجليزية وأرقام');
+      if ((color == null) !== (tol == null)) return toast('اكتب المعتمد والمسموح مع بعض');
+      if (tol != null && tol <= 0) return toast('المسموح لازم أكبر من صفر');
+      b.disabled = true;
+      try {
+        if (code !== (it.code || '')) {
+          var dup = byCode(code); if (dup && dup.id !== id) throw new Error('الكود مستخدم لـ ' + dup.name);
+          await api('/rest/v1/stock_items?id=eq.' + id, {method:'PATCH', prefer:'return=minimal', body:{code:code}});
+          it.code = code;
+        }
+        if (color != null) {
+          await api('/rest/v1/roast_targets?on_conflict=stock_item_id', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal',
+            body:{stock_item_id:id, color:color, tol:Math.abs(tol), updated_at:new Date().toISOString(), updated_by_name:'صالح'}});
+          targets[id] = {stock_item_id:id, color:color, tol:Math.abs(tol)};
+        } else if (targets[id]) {
+          await api('/rest/v1/roast_targets?stock_item_id=eq.' + id, {method:'DELETE', prefer:'return=minimal'});
+          delete targets[id];
+        }
+        toast('انحفظ ✓'); paintCrop();
+      } catch (e) { toast('ما انحفظ: ' + e.message); }
+      b.disabled = false;
+    };
+  });
+}
+
+/* ===== رسم الكرة (نفس كرة مختبر الوصفات) ===== */
+var orbActive = true;
+(function () {
+  var cv = $('orbCv'), g = cv.getContext('2d'), D = Math.min(2, window.devicePixelRatio || 1), S = 0;
+  var N = 900, P = [];
+  for (var i = 0; i < N; i++) { var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996; P.push({x:Math.cos(a) * r, y:y, z:Math.sin(a) * r}); }
+  var red = 0, grn = .25, rot = 0, last = 0;
+  var RED = [232, 48, 36], GRN = [110, 235, 70], IDLE = [200, 205, 215];
+  function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function draw(t) {
+    requestAnimationFrame(draw);
+    if (!orbActive) { last = t; return; }
+    var w = cv.clientWidth; if (!w) return;
+    if (w !== S) { S = w; cv.width = w * D; cv.height = w * D; g.setTransform(D, 0, 0, D, 0, 0); }
+    var dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+    red += (orbState.red - red) * Math.min(1, dt * 3); grn += (orbState.green - grn) * Math.min(1, dt * 3);
+    var flash = orbState.flash ? .5 + .5 * Math.sin(t / 140) : (red > .01 ? .75 + .25 * Math.sin(t / 380) : 1);
+    var green = orbState.has ? mix([75, 110, 60], GRN, .3 + .7 * grn) : IDLE;
+    var glow = mix(green, RED, Math.min(1, red * 1.1));
+    var energy = orbState.flash ? .9 : .3 + red * .4 + (orbState.has ? grn * .55 : 0);
+    rot += dt * (.12 + energy * .6);
+    var R = S * .34, cx = S / 2, cy = S / 2;
+    g.clearRect(0, 0, S, S);
+    var c = glow.map(Math.round).join(','), ha = orbState.flash ? (.12 + .35 * flash) : (.1 + energy * .18);
+    var halo = g.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.45);
+    halo.addColorStop(0, 'rgba(' + c + ',' + ha + ')'); halo.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, R * 1.45, 0, 6.2832); g.fill();
+    var body = g.createRadialGradient(cx - R * .35, cy - R * .4, R * .05, cx, cy, R);
+    body.addColorStop(0, '#1a1a1c'); body.addColorStop(.45, '#050506'); body.addColorStop(1, '#000');
+    g.fillStyle = body; g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.fill();
+    var redLine = -1 + 2 * red;
+    var cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(.38), stl = Math.sin(.38);
+    var gc = green.map(Math.round).join(','), rc = RED.join(',');
+    for (var j = 0; j < N; j++) {
+      var p = P[j], x = p.x * cr - p.z * sr, z = p.x * sr + p.z * cr, y2 = p.y * ct - z * stl, z2 = p.y * stl + z * ct;
+      if (z2 < -.15) continue;
+      var k = (z2 + .15) / 1.15, isRed = red > .005 && y2 < redLine;
+      var al = (.08 + k * .5) * (isRed ? flash : (.55 + energy * .5));
+      g.fillStyle = 'rgba(' + (isRed ? rc : gc) + ',' + al + ')';
+      var sz = .6 + k * 1.4; g.fillRect(cx + x * R * .985, cy + y2 * R * .985, sz, sz);
+    }
+    if (red > .005) {
+      var ry = cy + redLine * R;
+      g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.clip();
+      var fill = g.createLinearGradient(0, cy - R, 0, ry);
+      fill.addColorStop(0, 'rgba(' + rc + ',' + (.30 * flash) + ')'); fill.addColorStop(1, 'rgba(' + rc + ',' + (.12 * flash) + ')');
+      g.fillStyle = fill; g.fillRect(cx - R, cy - R, R * 2, ry - (cy - R)); g.restore();
+    }
+    var core = g.createRadialGradient(cx, cy, 0, cx, cy, R * .55);
+    core.addColorStop(0, 'rgba(' + c + ',' + (.05 + energy * .22) + ')'); core.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = core; g.beginPath(); g.arc(cx, cy, R * .6, 0, 6.2832); g.fill();
+    var rim = g.createRadialGradient(cx, cy, R * .82, cx, cy, R * 1.02);
+    rim.addColorStop(0, 'rgba(0,0,0,0)'); rim.addColorStop(.85, 'rgba(' + c + ',' + (.18 + energy * .4) * (orbState.flash ? flash : 1) + ')'); rim.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rim; g.beginPath(); g.arc(cx, cy, R * 1.02, 0, 6.2832); g.fill();
+    var hl = g.createRadialGradient(cx - R * .38, cy - R * .45, 0, cx - R * .38, cy - R * .45, R * .45);
+    hl.addColorStop(0, 'rgba(255,255,255,.10)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = hl; g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.fill();
+  }
+  requestAnimationFrame(draw);
+})();
+
+function show(t) {
+  ['orb','log','set'].forEach(function (x) { $('t-' + x).classList.toggle('hide', x !== t); });
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.classList.toggle('on', b.getAttribute('data-t') === t); });
+  window.scrollTo(0, 0);
+  orbActive = t === 'orb';
+  document.body.classList.toggle('orbmode', orbActive);
+  var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', orbActive ? '#000000' : '#18046B');
+  if (t === 'log') loadLog();
+}
+
+async function init() {
+  var locked = '🔒<br>هذا القسم خاص.<br><a class="back" href="/" style="margin-top:10px">ارجع للتطبيق</a>';
+  if (!readSession()) { $('gate').innerHTML = locked; return; }
+  var ok = false;
+  try { ok = (await api('/rest/v1/rpc/can_factory', {method:'POST', body:{}})) === true; } catch (e) {}
+  if (!ok) { $('gate').innerHTML = locked; return; }
+  try { isAdmin = (await api('/rest/v1/rpc/is_admin', {method:'POST', body:{}})) === true; } catch (e) {}
+  await loadItems();
+  $('gate').classList.add('hide'); $('app').classList.remove('hide'); $('tabs').classList.remove('hide');
+  if (isAdmin) { $('tabSet').classList.remove('hide'); renderTargets(); }
+  $('bCode').addEventListener('input', paintCrop);
+  $('bCode').addEventListener('blur', function () { if (this.value.trim()) { this.value = normCode(this.value); paintCrop(); } });
+  $('bColor').addEventListener('input', update);
+  $('bSave').onclick = save;
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.onclick = function () { show(b.getAttribute('data-t')); }; });
+  update();
+}
+init().catch(function (e) { $('gate').innerHTML = 'صار خطأ في التحميل.<br><span class="hint">' + esc(e.message) + '</span>'; });
+})();
+</script>
+</body>
+</html>

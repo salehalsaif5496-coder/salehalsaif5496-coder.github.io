@@ -9,6 +9,9 @@ const CORS = {
 const json = (b: unknown, status = 200) =>
   new Response(JSON.stringify(b), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const RAYS_URL = "https://tjfgoymcjwatlcwovlhf.supabase.co";
+// مفتاح anon العام لتطبيق ريز (نفسه اللي في التطبيق). القرار محمي بالمفتاح المشترك team_secret
+const RAYS_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRqZmdveW1jandhdGxjd292bGhmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MTgwNjksImV4cCI6MjEwOTk5NDA2OX0.89cqRUVgTJ2NB4frhmYIHiGZFI-Ypatp7jIpx4wmzJQ";
 const CADENCES = ["daily", "every2", "weekly", "monthly", "on_demand"];
 
 async function sha256(s: string) {
@@ -36,6 +39,32 @@ Deno.serve(async (req) => {
     return json({ ok: true });
   }
 
+  // ---- من تطبيق ريز: باتش معتمد في مختبر المصنع → فهد يطلب تأكيد خصم الستوك ----
+  if (body.action === "stock_request") {
+    const { data: cfg } = await db.from("khazna_config").select("value").eq("key", "team_secret").maybeSingle();
+    if (!cfg?.value || req.headers.get("x-team-secret") !== cfg.value) return json({ error: "forbidden" }, 403);
+    const batch_id = str(body.batch_id, 40);
+    if (!/^[0-9a-f-]{36}$/i.test(batch_id)) return json({ error: "bad batch" }, 400);
+    const w = Number(body.weight_kg), kg = body.kg_now == null ? null : Number(body.kg_now);
+    if (!isFinite(w) || w <= 0) return json({ error: "bad weight" }, 400);
+    const p = { batch_id, batch_no: str(body.batch_no, 40), code: str(body.code, 20), crop: str(body.crop, 80),
+                weight_kg: w, kg_now: kg, color: Number(body.color), by: str(body.by, 60) };
+    const after = kg == null ? null : Math.round((kg - w) * 100) / 100;
+    const lines = [
+      "فهد — أمين الجرد",
+      `باتش ${p.batch_no} معتمد (لونه ${isFinite(p.color) ? p.color : "—"}) — ${p.code} ${p.crop}.`,
+      `أبي أخصم ${w} كجم من الستوك${kg == null ? "" : `: ${kg} ← ${after} كجم`}.`,
+      p.by ? `حمّصه: ${p.by}` : "",
+      "ما أحدّث الستوك إلا إذا أكّدت.",
+    ].filter(Boolean);
+    const { error } = await db.from("team_mail").insert({ member_id: "fahd", from_name: "فهد", kind: "stock", payload: p,
+      action_status: "pending", subject: `خصم ${w} كجم — ${p.code} ${p.crop}`, body: lines.join("\n") });
+    if (error) return json({ error: error.code === "23505" ? "duplicate" : error.message }, error.code === "23505" ? 409 : 500);
+    await db.from("team_status").upsert({ member_id: "fahd", working: false, doing: null, last_done: new Date().toISOString(), updated_at: new Date().toISOString() });
+    await db.from("team_push").insert({ title: `📦 تأكيد خصم ${w} كجم`, body: `${p.code} ${p.crop} · باتش ${p.batch_no}`, url: "/khazna/#team-mail", tag: "stock-" + batch_id });
+    return json({ ok: true });
+  }
+
   // ---- من الجوال: لازم يكون جهاز مسجّل في الخزنة (فعّل الإشعارات) ----
   const secret = String(body.secret || "");
   if (secret.length < 32 || secret.length > 128) return json({ error: "bad secret" }, 400);
@@ -52,6 +81,33 @@ Deno.serve(async (req) => {
     ]);
     if (m.error || s.error || mail.error) return json({ error: (m.error || s.error || mail.error)!.message }, 500);
     return json({ members: m.data, status: s.data, mail: mail.data, now: new Date().toISOString() });
+  }
+
+  // ---- قرار صالح على طلب فهد: يخصم من ستوك ريز أو يرفض ----
+  if (body.action === "stock_decide") {
+    const id = str(body.id, 40), decision = body.decision === "confirm" ? "confirm" : body.decision === "reject" ? "reject" : "";
+    if (!decision) return json({ error: "bad decision" }, 400);
+    const { data: m } = await db.from("team_mail").select("*").eq("id", id).eq("kind", "stock").maybeSingle();
+    if (!m) return json({ error: "not_found" }, 404);
+    if (m.action_status !== "pending") return json({ error: "already", action_status: m.action_status }, 409);
+    const { data: cfg } = await db.from("khazna_config").select("value").eq("key", "team_secret").maybeSingle();
+    if (!cfg?.value) return json({ error: "no secret" }, 500);
+    const r = await fetch(RAYS_URL + "/rest/v1/rpc/factory_decide", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: RAYS_ANON, Authorization: "Bearer " + RAYS_ANON },
+      body: JSON.stringify({ p_batch: m.payload.batch_id, p_decision: decision, p_secret: cfg.value }),
+    });
+    const out: any = await r.json().catch(() => ({}));
+    if (!r.ok || out.error === "forbidden" || out.error === "not_found" || out.error === "bad_decision") {
+      return json({ error: "rays: " + (out.error || out.message || r.status) }, 502);
+    }
+    const st = out.deduction || (out.error === "already" ? out.deduction : "error");
+    const note = st === "confirmed" ? `\n\n✅ انخصم. الستوك صار ${out.kg_after ?? "—"} كجم.`
+      : st === "rejected" ? "\n\n❌ رفضت الخصم. الستوك ما تغيّر."
+      : st === "insufficient" ? `\n\n⚠️ ما خصمت: الكمية الحالية ${out.kg_now ?? "—"} كجم أقل من وزن الباتش. حدّث الستوك أول.`
+      : "\n\nصار خطأ، ما تغيّر شي.";
+    await db.from("team_mail").update({ action_status: st, body: m.body + note, read_at: m.read_at || new Date().toISOString() }).eq("id", id);
+    return json({ ok: true, action_status: st, kg_after: out.kg_after ?? null, kg_now: out.kg_now ?? null });
   }
 
   if (body.action === "read") {

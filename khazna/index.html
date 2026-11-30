@@ -857,7 +857,15 @@ function renderMail(seg){const mail=Team.sortMail(TEAM.data.mail),now=new Date(T
   $('#main').innerHTML=seg+(n?`<div style="display:flex;justify-content:flex-end;margin:4px 0"><button class="chip" onclick="readMail('all')">قراءة الكل</button></div>`:'')
   +(mail.map(m=>`<div class="letter${m.read_at?'':' unread'}"><button class="hd" onclick="openLetter('${esc(m.id)}')"><i class="seal"></i><div class="info">
     <div class="from"><span>${esc(m.from_name)}</span><span>${esc(Team.ago(m.created_at,now))}</span></div><div class="sub">${esc(m.subject)}</div></div></button>
-    ${TEAM.open===m.id?`<div class="body">${esc(m.body)}</div>`:''}</div>`).join('')||'<div class="empty">ما فيه رسايل للحين — أول ما يخلص موظف شغله توصلك رسالته هنا</div>')}
+    ${TEAM.open===m.id?`<div class="body">${esc(m.body)}</div>${stockBar(m)}`:''}</div>`).join('')||'<div class="empty">ما فيه رسايل للحين — أول ما يخلص موظف شغله توصلك رسالته هنا</div>')}
+const STK={busy:'…',pending:'⏳ ينتظر تأكيدك',confirmed:'✅ انخصم من الستوك',rejected:'❌ مرفوض',insufficient:'⚠️ الكمية ما تكفي',error:'صار خطأ'};
+function stockBar(m){if(m.kind!=='stock')return'';const st=m.action_status||'pending';
+  return `<div style="margin-top:10px">${st==='pending'?`<div style="display:flex;gap:8px"><button class="chip" style="flex:1;padding:10px" onclick="stockDecide('${esc(m.id)}','confirm')">أكّد الخصم</button><button class="chip" style="flex:1;padding:10px;opacity:.75" onclick="stockDecide('${esc(m.id)}','reject')">رفض</button></div>`:`<div class="chip" style="display:inline-block">${STK[st]||esc(st)}</div>`}</div>`}
+async function stockDecide(id,d){const m=TEAM.data.mail.find(x=>x.id===id);if(!m||m.action_status!=='pending')return;
+  if(d==='confirm'&&!confirm(`تأكيد خصم ${m.payload&&m.payload.weight_kg} كجم من ${m.payload&&m.payload.code} ${m.payload&&m.payload.crop}؟`))return;
+  m.action_status='busy';render();
+  try{const r=await teamCall('stock_decide',{id,decision:d});toast(STK[r.action_status]||'تم');loadTeam(true)}
+  catch(e){m.action_status='pending';render();toast(e.message==='already'?'انحسم قبل':'ما تم — '+e.message)}}
 function openLetter(id){TEAM.open=TEAM.open===id?null:id;const m=TEAM.data.mail.find(x=>x.id===id);if(m&&!m.read_at){m.read_at=new Date().toISOString();teamCall('read',{id}).catch(()=>{})}render()}
 function readMail(id){TEAM.data.mail.forEach(m=>{if(!m.read_at)m.read_at=new Date().toISOString()});render();teamCall('read',{id}).catch(()=>toast('ما انحفظت القراءة — جرّب بعدين'))}
 function showMember(id){const m=TEAM.data.members.find(x=>x.id===id);if(!m)return;const st=teamStatus(id),now=new Date(TEAM.data.now),on=Team.isWorking(st,now)&&!Team.isPaused(m,today());
