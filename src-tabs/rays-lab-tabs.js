@@ -17,16 +17,30 @@
   css.textContent = 'html.rays-tabs-ok #rays-factory-btn,html.rays-tabs-ok #rays-lab-btn{display:none!important}';
   document.head.appendChild(css);
 
-  function tok() {
-    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k)) { var v = localStorage.getItem(k); if (v.indexOf('base64-') === 0) v = atob(v.slice(7)); var s = JSON.parse(v); s = s.currentSession || s; if (s.access_token && (!s.expires_at || s.expires_at > Date.now() / 1000)) return s.access_token; } } } catch (e) {}
+  // الجلسة المحفوظة: التوكن + رقم المستخدم (حتى لو انتهى التوكن، نعرف مين صاحب الجوال)
+  function sess() {
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k)) { var v = localStorage.getItem(k); if (v.indexOf('base64-') === 0) v = atob(v.slice(7)); var s = JSON.parse(v); s = s.currentSession || s; if (!s.access_token) continue;
+      var uid = (s.user && s.user.id) || ''; if (!uid) try { uid = JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub; } catch (e) {}
+      return { token: s.access_token, uid: uid, valid: !s.expires_at || s.expires_at > Date.now() / 1000 + 10 }; } } } catch (e) {}
     return null;
   }
+  // الصلاحيات تنحفظ في الجوال، فالتبويبين يطلعون من أول ما ينفتح التطبيق، والتأكد يصير بالخلفية
+  var CK = 'rays_tabs_allow_v1';
+  (function () { try { var c = JSON.parse(localStorage.getItem(CK) || 'null'), s = sess(); if (c && s && c.uid === s.uid) { allow.factory = !!c.factory; allow.lab = !!c.lab; } } catch (e) {} })();
+  var tries = 0, verified = false;
   function check() {
-    var t = tok();
-    if (!t) { allow.factory = allow.lab = false; sync(); return; }
+    var s = sess();
+    if (!s) { allow.factory = allow.lab = false; sync(); return; }
+    if (!s.valid) { if (!verified && tries++ < 60) setTimeout(check, 1000); return; }
+    var got = {}, n = 0;
     TABS.forEach(function (tb) {
-      fetch(U + '/rest/v1/rpc/' + tb.rpc, { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: '{}' })
-        .then(function (r) { return r.ok ? r.json() : false; }).then(function (v) { allow[tb.id] = v === true; sync(); }).catch(function () {});
+      fetch(U + '/rest/v1/rpc/' + tb.rpc, { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + s.token, 'Content-Type': 'application/json' }, body: '{}' })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (v) {
+          got[tb.id] = v === true; allow[tb.id] = got[tb.id]; sync();
+          if (++n === TABS.length) { verified = true; try { localStorage.setItem(CK, JSON.stringify({ uid: s.uid, factory: !!got.factory, lab: !!got.lab })); } catch (e) {} }
+        })
+        .catch(function () { if (!verified && tries++ < 60) setTimeout(check, 1500); });
     });
   }
   function leaf(words) {
@@ -104,6 +118,7 @@
   function sync() {
     var locked = (document.getElementById('lock') || {}).style, lp = (document.getElementById('langpick') || {}).style;
     var hidden = (locked && locked.display === 'flex') || (lp && lp.display === 'flex');
+    if (!sess()) hidden = true;
     var f = hidden ? null : findBar();
     if (!f) { document.documentElement.classList.remove('rays-tabs-ok'); return; }
     var after = f.stock, col = idleColor(f.bar);
@@ -118,6 +133,11 @@
     });
     document.documentElement.classList.add('rays-tabs-ok');
   }
-  setTimeout(check, 2400); setInterval(check, 30000); setInterval(sync, 700);
+  check(); setInterval(check, 60000); setInterval(sync, 250);
+  var queued = false;
+  try { new MutationObserver(function () {
+    if (queued || !(allow.factory || allow.lab) || document.querySelector('[data-rays-tab]')) return;
+    queued = true; requestAnimationFrame(function () { queued = false; sync(); });
+  }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
 })();
