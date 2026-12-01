@@ -54,18 +54,30 @@
   }
   function isGlyph(e) { return (e.textContent || '').trim().length <= 2; }
   function glyphOf(item) { var l = leaves(item); for (var i = 0; i < l.length; i++) if (isGlyph(l[i])) return l[i]; return null; }
+  function iconColor(item) {
+    var sv = item.querySelector('svg');
+    if (sv) {
+      var els = [sv].concat(Array.prototype.slice.call(sv.querySelectorAll('*')));
+      for (var i = 0; i < els.length; i++) { var cs = getComputedStyle(els[i]); if (cs.stroke && cs.stroke !== 'none' && els[i] !== sv) return cs.stroke; }
+      for (var j = 0; j < els.length; j++) { var cf = getComputedStyle(els[j]); if (cf.fill && cf.fill !== 'none' && cf.fill !== 'rgb(0, 0, 0)' && els[j] !== sv) return cf.fill; }
+      return getComputedStyle(sv).color;
+    }
+    var g = glyphOf(item) || leaves(item)[0];
+    return g ? getComputedStyle(g).color : null;
+  }
   function tabs(bar) {
-    return Array.prototype.filter.call(bar.children, function (c) { return !c.hasAttribute('data-rays-tab') && leaves(c).length; });
+    return Array.prototype.filter.call(bar.children, function (c) { return !c.hasAttribute('data-rays-tab') && (leaves(c).length || c.querySelector('svg')); });
   }
   function idleColor(bar) {
     var count = {}, pick = null, best = 0;
-    tabs(bar).forEach(function (c) { var g = glyphOf(c) || leaves(c)[0]; var col = getComputedStyle(g).color; count[col] = (count[col] || 0) + 1; });
+    tabs(bar).forEach(function (c) { var col = iconColor(c); if (col) count[col] = (count[col] || 0) + 1; });
     for (var col in count) if (count[col] > best) { best = count[col]; pick = col; }
+    if (best < 2) { var lo = 1e9; for (var c2 in count) { var m = c2.match(/\d+(\.\d+)?/g) || [0, 0, 0]; var sat = Math.max(m[0], m[1], m[2]) - Math.min(m[0], m[1], m[2]); if (sat < lo) { lo = sat; pick = c2; } } }
     return pick;
   }
   function template(bar, col) {
     var k = tabs(bar);
-    for (var i = 0; i < k.length; i++) { var g = glyphOf(k[i]) || leaves(k[i])[0]; if (getComputedStyle(g).color === col) return k[i]; }
+    for (var i = 0; i < k.length; i++) if (iconColor(k[i]) === col) return k[i];
     return k[0];
   }
   function build(tpl, tb, col) {
@@ -79,12 +91,13 @@
       if (isGlyph(src[i]) && !done) {
         var fs = Math.round(parseFloat(getComputedStyle(src[i]).fontSize)) || 24;
         var w = document.createElement('span');
-        w.innerHTML = '<svg width="' + fs + '" height="' + fs + '" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block">' + tb.icon + '</svg>';
+        w.innerHTML = '<svg data-rays-ic="1" width="' + fs + '" height="' + fs + '" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block">' + tb.icon + '</svg>';
         dst[i].textContent = ''; dst[i].appendChild(w.firstChild); done = true;
       } else if (!isGlyph(src[i])) dst[i].textContent = name;
     }
-    var olds = n.querySelectorAll('svg:not([viewBox="0 0 24 24"]), img');
-    if (!done && olds[0]) { var w2 = document.createElement('span'); w2.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + tb.icon + '</svg>'; olds[0].parentNode.replaceChild(w2.firstChild, olds[0]); }
+    var olds = n.querySelectorAll('svg:not([data-rays-ic]), img'), ref = tpl.querySelector('svg, img');
+    var osz = ref ? Math.round(ref.getBoundingClientRect().width) || 24 : 24;
+    if (!done && olds[0]) { var w2 = document.createElement('span'); w2.innerHTML = '<svg data-rays-ic="1" width="' + osz + '" height="' + osz + '" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + tb.icon + '</svg>'; olds[0].parentNode.replaceChild(w2.firstChild, olds[0]); }
     n.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); location.href = tb.href; }, true);
     return n;
   }
@@ -98,6 +111,8 @@
       var cur = f.bar.querySelector(':scope > [data-rays-tab="' + tb.id + '"]');
       if (!allow[tb.id]) { if (cur) cur.remove(); return; }
       if (!cur) cur = build(template(f.bar, col), tb, col);
+      var ic = cur.querySelector('svg[data-rays-ic]');
+      if (ic && col && ic.getAttribute('stroke') !== col) ic.setAttribute('stroke', col);
       if (after.nextSibling !== cur) f.bar.insertBefore(cur, after.nextSibling);
       after = cur;
     });
