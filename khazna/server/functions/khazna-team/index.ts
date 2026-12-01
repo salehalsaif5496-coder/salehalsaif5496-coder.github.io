@@ -65,6 +65,38 @@ Deno.serve(async (req) => {
     return json({ ok: true });
   }
 
+  // ---- من تطبيق ريز: إقفال اليوم (8 مساءً) → فهد يطلب تأكيد واحد لخصم كل باتشات اليوم ----
+  if (body.action === "stock_day") {
+    const { data: cfg } = await db.from("khazna_config").select("value").eq("key", "team_secret").maybeSingle();
+    if (!cfg?.value || req.headers.get("x-team-secret") !== cfg.value) return json({ error: "forbidden" }, 403);
+    const day_id = str(body.day_id, 40);
+    if (!/^[0-9a-f-]{36}$/i.test(day_id)) return json({ error: "bad day" }, 400);
+    const day = str(body.day, 10), count = Number(body.count) || 0, roasted = Number(body.roasted_kg) || 0;
+    const lines: any[] = Array.isArray(body.lines) ? body.lines.slice(0, 60) : [];
+    const batches: any[] = Array.isArray(body.batches) ? body.batches.slice(0, 80) : [];
+    const n = (v: unknown) => Math.round(Number(v) * 100) / 100;
+    const green = n(lines.reduce((a, l) => a + (Number(l.kg) || 0), 0));
+    const text = [
+      "فهد — أمين الجرد",
+      `إقفال يوم ${day}: ${count} باتش معتمد (${n(roasted)} كجم محمّص).`,
+      "",
+      "الباتشات:",
+      ...batches.map((b) => `• ${str(b.no, 40)} — ${str(b.crop, 80)} — ${n(b.kg)} كجم — ${str(b.at, 20)}`),
+      "",
+      `الخصم من البن الأخضر (${green} كجم):`,
+      ...lines.map((l) => `• ${str(l.crop, 80)}: ${n(l.kg)} كجم — ${l.before == null ? "—" : n(l.before)} ← ${l.after == null ? "—" : n(l.after)}`),
+      "",
+      "ما أحدّث الستوك إلا إذا أكّدت.",
+    ].join("\n");
+    const p = { batch_id: day_id, day, batch_no: "إقفال " + day, code: "", crop: `جرد يوم ${day} (${count} باتش)`, weight_kg: green, kg_now: null };
+    const { error } = await db.from("team_mail").insert({ member_id: "fahd", from_name: "فهد", kind: "stock", payload: p,
+      action_status: "pending", subject: `إقفال يوم ${day} — ${count} باتش · ${green} كجم أخضر`, body: text });
+    if (error) return json({ error: error.code === "23505" ? "duplicate" : error.message }, error.code === "23505" ? 409 : 500);
+    await db.from("team_status").upsert({ member_id: "fahd", working: false, doing: null, last_done: new Date().toISOString(), updated_at: new Date().toISOString() });
+    await db.from("team_push").insert({ title: `📦 إقفال يوم ${day}`, body: `${count} باتش · خصم ${green} كجم أخضر — ينتظر تأكيدك`, url: "/khazna/#team-mail", tag: "stock-day-" + day_id });
+    return json({ ok: true });
+  }
+
   // ---- من الجوال: لازم يكون جهاز مسجّل في الخزنة (فعّل الإشعارات) ----
   const secret = String(body.secret || "");
   if (secret.length < 32 || secret.length > 128) return json({ error: "bad secret" }, 400);
@@ -89,7 +121,7 @@ Deno.serve(async (req) => {
     if (!decision) return json({ error: "bad decision" }, 400);
     const { data: m } = await db.from("team_mail").select("*").eq("id", id).eq("kind", "stock").maybeSingle();
     if (!m) return json({ error: "not_found" }, 404);
-    if (m.action_status !== "pending") return json({ error: "already", action_status: m.action_status }, 409);
+    if (m.action_status !== "pending" && !(m.action_status === "insufficient" && m.payload?.day)) return json({ error: "already", action_status: m.action_status }, 409);
     const { data: cfg } = await db.from("khazna_config").select("value").eq("key", "team_secret").maybeSingle();
     if (!cfg?.value) return json({ error: "no secret" }, 500);
     const r = await fetch(RAYS_URL + "/rest/v1/rpc/factory_decide", {
@@ -102,7 +134,12 @@ Deno.serve(async (req) => {
       return json({ error: "rays: " + (out.error || out.message || r.status) }, 502);
     }
     const st = out.deduction || (out.error === "already" ? out.deduction : "error");
-    const note = st === "confirmed" ? `\n\n✅ انخصم. الستوك صار ${out.kg_after ?? "—"} كجم.`
+    const r2 = (v: unknown) => Math.round(Number(v) * 100) / 100;
+    const det = Array.isArray(out.detail) ? out.detail : null, short = Array.isArray(out.short) ? out.short : null;
+    const note = st === "confirmed" && det ? `\n\n✅ انخصم. الستوك صار:\n${det.map((l: any) => `• ${l.crop}: ${r2(l.after)} كجم`).join("\n") || "—"}`
+      : st === "insufficient" && short ? `\n\n⚠️ ما خصمت شي: الكمية ما تكفي في:\n${short.map((l: any) => `• ${l.crop}: يحتاج ${r2(l.need)} والموجود ${l.kg_now ?? 0} كجم`).join("\n")}\nحدّث الستوك وأكّد مرة ثانية.`
+      : st === "superseded" ? "\n\n↪️ هذا الإقفال انضم لإقفال أحدث — أكّد آخر رسالة إقفال."
+      : st === "confirmed" ? `\n\n✅ انخصم. الستوك صار ${out.kg_after ?? "—"} كجم.`
       : st === "rejected" ? "\n\n❌ رفضت الخصم. الستوك ما تغيّر."
       : st === "insufficient" ? `\n\n⚠️ ما خصمت: الكمية الحالية ${out.kg_now ?? "—"} كجم أقل من وزن الباتش. حدّث الستوك أول.`
       : "\n\nصار خطأ، ما تغيّر شي.";

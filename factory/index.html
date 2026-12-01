@@ -49,7 +49,7 @@ textarea{min-height:60px;resize:vertical}
 .chip{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
 .c-pass{background:rgba(139,195,74,.18);color:var(--ok)}.c-near{background:rgba(241,82,39,.2);color:var(--hi)}.c-far{background:rgba(241,82,39,.2);color:var(--hi)}
 .c-mut{background:rgba(239,231,211,.08);color:var(--mut)}
-.it{padding:11px 0;border-bottom:1px solid var(--line)}.it:last-child{border:0}
+.it .when{font-weight:400;font-size:12px;color:var(--mut)}.it{padding:11px 0;border-bottom:1px solid var(--line)}.it:last-child{border:0}
 .it .a{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tg{display:grid;grid-template-columns:62px 1fr 84px 56px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .tg:last-child{border:0}.tg input{padding:9px 4px;font-size:14px}
@@ -203,11 +203,11 @@ var T = {
     okSent:'انسجّل ✓ وانرسل طلب الخصم لصالح', okSaved:'انسجّل الباتش', notSaved:'ما انسجّل: ',
     batch:'باتش', colorW:'لون', none:'ما فيه باتشات للحين.', logErr:'ما قدرت أحمّل السجل: ', nowKg:function (k) { return ' (صار ' + k + ' كجم)'; },
     res:{approved:'معتمد ✓', rejected:'غير معتمد'},
-    ded:{pending:'⏳ ينتظر تأكيد صالح', confirmed:'✅ انخصم', rejected:'❌ رفض صالح الخصم', insufficient:'⚠️ الكمية ما كفت'},
+    ded:{pending:'⏳ ينتظر إقفال اليوم (8 م)', confirmed:'✅ انخصم', rejected:'❌ رفض صالح الخصم', insufficient:'⚠️ الكمية ما كفت'},
     eCodeFmt:'الكود لازم حروف إنجليزية وأرقام', eTol:'المسموح لازم أكبر من صفر',
     codeUsed:'الكود مستخدم لـ ', saved:'انحفظ ✓', notSavedT:'ما انحفظ: ',
     locked:'🔒<br>هذا القسم خاص.', backApp:'ارجع للتطبيق', loadErr:'صار خطأ في التحميل.',
-    locale:'ar-SA-u-nu-latn'
+    locale:'ar-SA-u-ca-gregory-nu-latn'
   },
   en: {
     title:'Factory Lab', sub:'Approved color for every batch', back:'Back', other:'العربية',
@@ -233,7 +233,7 @@ var T = {
     okSent:'Logged ✓ Deduction request sent to Saleh', okSaved:'Batch logged', notSaved:'Not logged: ',
     batch:'Batch', colorW:'color', none:'No batches yet.', logErr:'Could not load the log: ', nowKg:function (k) { return ' (now ' + k + ' kg)'; },
     res:{approved:'Approved ✓', rejected:'Not approved'},
-    ded:{pending:'⏳ Waiting for Saleh', confirmed:'✅ Deducted', rejected:'❌ Saleh rejected', insufficient:'⚠️ Not enough stock'},
+    ded:{pending:'⏳ Waiting for daily close (8 PM)', confirmed:'✅ Deducted', rejected:'❌ Saleh rejected', insufficient:'⚠️ Not enough stock'},
     eCodeFmt:'Code must be English letters and numbers', eTol:'Tolerance must be above zero',
     codeUsed:'Code already used for ', saved:'Saved ✓', notSavedT:'Not saved: ',
     locked:'🔒<br>This section is private.', backApp:'Back to the app', loadErr:'Something went wrong while loading.',
@@ -364,9 +364,9 @@ async function loadLog() {
   try {
     var rows = await api('/rest/v1/roast_batches?select=*&order=created_at.desc&limit=60');
     $('log').innerHTML = rows.length ? rows.map(function (b) {
-      return '<div class="it"><div class="a"><b>' + T.batch + ' ' + esc(b.batch_no) + '</b><span class="chip ' + (b.status === 'approved' ? 'c-pass' : 'c-far') + '">' + RES[b.status] + '</span></div>' +
+      return '<div class="it"><div class="a"><b>' + T.batch + ' ' + esc(b.batch_no) + ' <span class="when">· ' + when(b.created_at) + '</span></b><span class="chip ' + (b.status === 'approved' ? 'c-pass' : 'c-far') + '">' + RES[b.status] + '</span></div>' +
         '<div class="hint">' + esc(b.code) + ' · ' + esc(b.crop_name) + ' · ' + T.colorW + ' ' + esc(b.color) + ' (' + T.targetLbl + ' ' + esc(b.target_color) + ' ± ' + esc(b.target_tol) + (b.status === 'rejected' && b.deviation ? ' · ' + T.devW(b.direction, esc(b.deviation)) : '') + ') · ' + esc(b.weight_kg) + ' ' + T.kg + '</div>' +
-        '<div class="hint">' + esc(b.created_by_name || '') + ' · ' + when(b.created_at) + (b.deduction ? ' · ' + DED[b.deduction] + (b.deduction === 'confirmed' && b.kg_after != null ? T.nowKg(esc(b.kg_after)) : '') : '') + '</div>' +
+        '<div class="hint">' + esc(b.created_by_name || '') + (b.deduction ? ' · ' + DED[b.deduction] + (b.deduction === 'confirmed' && b.kg_after != null ? T.nowKg(esc(b.kg_after)) : '') : '') + '</div>' +
         (b.note ? '<div class="hint">📝 ' + esc(b.note) + '</div>' : '') + '</div>';
     }).join('') : T.none;
   } catch (e) { $('log').textContent = T.logErr + e.message; }
