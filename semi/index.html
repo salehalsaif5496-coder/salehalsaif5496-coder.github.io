@@ -130,6 +130,17 @@ nav.tabs button.labt svg{width:30px;height:30px}nav.tabs button.labt.on{backgrou
 <body>
 <div id="app"><p class="empty">…</p></div>
 <div id="printArea" class="hide"></div>
+<script>
+/* إذا صار خطأ أو التطبيق ما اشتغل خلال 10 ثواني، يطلع السبب بدال شاشة فاضية */
+(function(){
+  var shown=false;
+  function show(msg){var a=document.getElementById("app");if(shown||!a||a.querySelector("nav.tabs,form,.lang,.card"))return;shown=true;
+    a.innerHTML='<div style="max-width:420px;margin:14vh auto 0;background:#5d1d12;color:#fff;border-radius:20px;padding:18px;font:15px/1.6 system-ui,sans-serif"><b style="font-size:18px">التطبيق ما اشتغل</b><p style="margin:8px 0">صوّر هالشاشة وأرسلها لصالح.</p><pre dir="ltr" style="white-space:pre-wrap;font-size:12px;background:rgba(0,0,0,.25);padding:10px;border-radius:10px;margin:0">'+String(msg).replace(/[<&]/g,function(c){return c=="<"?"&lt;":"&amp;"})+'</pre><button onclick="location.reload()" style="margin-top:12px;width:100%;min-height:48px;border:0;border-radius:14px;background:#f7ecde;color:#9c4a35;font:700 17px system-ui">حاول مرة ثانية</button></div>';}
+  addEventListener("error",function(e){show((e.message||"Script error")+(e.filename?"\n"+e.filename+":"+e.lineno:"")+(e.target&&e.target.src?"\nload failed: "+e.target.src:""))},true);
+  addEventListener("unhandledrejection",function(e){var r=e.reason;show("Promise: "+(r&&(r.code||r.message)||r))});
+  setTimeout(function(){show("Timeout 10s: Firebase ما رد ("+navigator.userAgent.slice(0,90)+")")},10000);
+})();
+</script>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
