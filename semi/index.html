@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c4654b">
+<title>سيمي · الجودة والمخزون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: دافي وبسيط مثل محل سيمي، أداة تشغيل يومية
+   IDEA: ملصق شحنة بهوية سيمي، الكود هو البطل
+   PICTURE: دائرة سيمي التيراكوتا + بطاقة الكود + قائمة الشحنات
+   COLOUR: تيراكوتا سيمي، رملي وخشبي، كريمي، إسبريسو للنص؛ الأحمر الغامق للتنبيه فقط
+   TYPE: شعار بخط مدوّر عريض، والعربي IBM Plex Sans Arabic */
+:root{color-scheme:light dark;--bg:light-dark(#f5ede3,#1e1511);--card:light-dark(#fffaf4,#2a1d17);--ink:light-dark(#2b1d16,#f5ede3);--mute:light-dark(#8a6f5e,#c2a894);--line:light-dark(#e8d8c4,#43302a);--brand:#c4654b;--sand:#e9d6bf;--wood:#c68a55;--crema:#c4654b;--ok:#3f7d52;--bad:#9e2a1e}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo i{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;font:800 15px/1 "Baloo 2",sans-serif;font-style:normal}
+.logo b{font:800 26px/1 "Baloo 2",sans-serif;letter-spacing:-.01em}
+.logo small{display:block;font:600 11px/1 "Baloo 2",sans-serif;opacity:.85;margin-top:2px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--brand);color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:20px}header .who{margin-inline-start:auto;font-size:14px;opacity:.85}
+main{max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{font-size:20px;margin:0 0 12px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--crema);outline-offset:1px}
+button{font:inherit;min-height:44px;padding:10px 18px;border:0;border-radius:99px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border:1px solid currentColor;font-weight:500}
+button:disabled{opacity:.5}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.msg{padding:10px 12px;border-radius:10px;margin-top:12px;font-size:15px}
+.msg.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.msg.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.alert{background:var(--bad);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:700}
+.label{border:2px dashed var(--ink);border-radius:14px;padding:20px;text-align:center;margin-top:14px}
+.label .code{font-size:clamp(34px,8vw,52px);font-weight:700;letter-spacing:.12em;direction:ltr}
+.label small{display:block;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td.n{direction:ltr;text-align:end;white-space:nowrap}
+.code-s{direction:ltr;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;white-space:nowrap}
+.p-sent{background:color-mix(in srgb,var(--wood) 28%,transparent)}
+.label .seal{width:64px;height:64px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;margin:0 auto 8px;font:800 20px/1 "Baloo 2",sans-serif}
+.p-ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.p-bad{background:var(--bad);color:#fff}
+.empty{color:var(--mute);text-align:center;padding:18px}
+.center{max-width:420px;margin:8vh auto}
+.hide{display:none!important}
+.scroll{overflow-x:auto}
+@media print{header,.tabs,.no-print,#app>*:not(#printArea){display:none!important}#printArea{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><span class="logo" dir="ltr"><i>Semi</i><span><b>Semi</b><small>specialty cafe</small></span></span><span style="opacity:.85">الجودة والمخزون</span><span class="who" id="who"></span><button class="ghost hide" id="out">خروج</button></header>
+<main id="app"><p class="empty">جاري التحميل…</p></main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,addDoc,collection,onSnapshot,query,orderBy,limit,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const fb=initializeApp({apiKey:"AIzaSyA6XRGkG6NZVR-54vUOWnGtCMV8XkR0gYw",authDomain:"semi-coffee.firebaseapp.com",projectId:"semi-coffee",storageBucket:"semi-coffee.firebasestorage.app",messagingSenderId:"139863445155",appId:"1:139863445155:web:c0d41f1d8d4d94f94f7916"});
+const auth=getAuth(fb),db=getFirestore(fb);
+const DOMAIN="@semi-coffee.app",ADMIN="saleh"+DOMAIN;
+const toEmail=u=>u.trim().toLowerCase()+DOMAIN,uname=e=>String(e||"").replace(DOMAIN,"");
+const ROLES={pending:"بانتظار التفعيل",barista:"باريستا",supervisor:"مشرف",owner:"المالك"};
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>Number(v).toLocaleString("ar-SA",{maximumFractionDigits:2});
+let unsubs=[];const clear=()=>{unsubs.forEach(u=>u());unsubs=[]};
+let branches=[];
+
+$("#out").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async u=>{
+  clear();
+  if(!u){$("#who").textContent="";$("#out").classList.add("hide");return authView()}
+  $("#out").classList.remove("hide");
+  if(u.email===ADMIN){$("#who").textContent="صالح · مسؤول الجودة";return adminView()}
+  const snap=await getDoc(doc(db,"users",u.uid)).catch(()=>null);
+  const me=snap&&snap.exists()?snap.data():null;
+  $("#who").textContent=(me?.name||uname(u.email))+" · "+(ROLES[me?.role]||"");
+  if(!me||me.role==="pending")return msgView("حسابك بانتظار التفعيل","صالح بيحدد دورك وفرعك، وبعدها افتح التطبيق مرة ثانية.");
+  if(me.role==="barista")return baristaView(u,me);
+  msgView("أهلًا "+me.name,"شاشتك قيد البناء وبتكون جاهزة قريبًا.");
+});
+
+function msgView(t,s){app.innerHTML=`<div class="card center"><h2>${esc(t)}</h2><p>${esc(s)}</p></div>`}
+
+function authView(){
+  let reg=false;
+  const draw=()=>{
+    app.innerHTML=`<form class="card center" id="f"><h2>${reg?"حساب جديد":"تسجيل الدخول"}</h2>
+    ${reg?`<label for="nm">الاسم</label><input id="nm" required autocomplete="name">`:""}
+    <label for="em">اسم المستخدم</label><input id="em" required autocomplete="username" dir="ltr" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9._]{3,20}" title="3 إلى 20 حرف إنجليزي أو رقم (مسموح . و _)" placeholder="مثال: ahmed">
+    <label for="pw">الرقم السري</label><input id="pw" type="password" required minlength="6" placeholder="6 خانات أو أكثر" autocomplete="${reg?"new-password":"current-password"}" dir="ltr">
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button>${reg?"إنشاء الحساب":"دخول"}</button>
+    <button type="button" class="ghost" id="sw">${reg?"عندي حساب":"حساب جديد"}</button></div><div id="m"></div></form>`;
+    $("#sw").onclick=()=>{reg=!reg;draw()};
+    $("#f").onsubmit=async e=>{
+      e.preventDefault();const em=toEmail($("#em").value),pw=$("#pw").value;
+      try{
+        if(reg){const c=await createUserWithEmailAndPassword(auth,em,pw);
+          if(em!==ADMIN)await setDoc(doc(db,"users",c.user.uid),{name:$("#nm").value.trim(),email:em,role:"pending",branch:"",createdAt:serverTimestamp()});
+        }else await signInWithEmailAndPassword(auth,em,pw);
+      }catch(err){$("#m").innerHTML=`<div class="msg bad">${esc(authErr(err.code))}</div>`}
+    };
+  };draw();
+}
+const authErr=c=>({"auth/invalid-credential":"اسم المستخدم أو الرقم السري غير صحيح","auth/email-already-in-use":"اسم المستخدم مأخوذ، اختر غيره","auth/weak-password":"الرقم السري لازم 6 خانات أو أكثر","auth/invalid-email":"اسم المستخدم لازم يكون حروف إنجليزية أو أرقام","auth/too-many-requests":"محاولات كثيرة، انتظر شوي وحاول مرة ثانية"}[c]||"صار خطأ، حاول مرة ثانية");
+
+/* ---------- الباريستا: تأكيد الاستلام بعدّ أعمى ---------- */
+function baristaView(u,me){
+  const bName=me.branch;
+  app.innerHTML=`<form class="card" id="f"><h2>تأكيد استلام شحنة</h2><p style="color:var(--mute);margin:0">${esc(bName)} · اكتب الكود اللي على ملصق الشحنة، ووزن البن اللي وصلك فعليًا.</p>
+  <div class="row"><div><label for="cd">كود الشحنة</label><input id="cd" required dir="ltr" placeholder="SM-XXXXXX" style="text-transform:uppercase;letter-spacing:.1em"></div>
+  <div><label for="kg">الكمية المستلمة (كجم)</label><input id="kg" type="number" step="0.01" min="0" required inputmode="decimal" dir="ltr"></div></div>
+  <button style="margin-top:16px">تأكيد الاستلام</button><div id="m"></div></form>`;
+  $("#f").onsubmit=async e=>{
+    e.preventDefault();const m=$("#m"),b=e.submitter;b.disabled=true;
+    let code=$("#cd").value.trim().toUpperCase();if(!code.startsWith("SM-"))code="SM-"+code.replace(/^SM/,"");
+    try{
+      const s=await getDoc(doc(db,"shipments",code));
+      if(!s.exists())throw 0;
+      if(s.data().status!=="sent"){m.innerHTML=`<div class="msg bad">هذي الشحنة مستلمة من قبل.</div>`;return}
+      await updateDoc(doc(db,"shipments",code),{status:"received",receivedKg:Number($("#kg").value),receivedBy:u.uid,receivedAt:serverTimestamp()});
+      m.innerHTML=`<div class="msg ok">تم تسجيل الاستلام ✓ شكرًا.</div>`;e.target.reset();
+    }catch{m.innerHTML=`<div class="msg bad">الكود غير صحيح أو مو تابع لفرعك.</div>`}
+    finally{b.disabled=false}
+  };
+}
+
+/* ---------- صالح ---------- */
+function adminView(){
+  app.innerHTML=`<div id="alerts"></div><div class="tabs no-print">
+  <button data-t="ship" class="on">الشحنات</button><button data-t="team">الفريق</button><button data-t="br">الفروع</button></div>
+  <div id="tab"></div><div id="printArea" class="hide"></div>`;
+  let kgs={},ships=[];
+  unsubs.push(onSnapshot(collection(db,"branches"),s=>{branches=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
+  unsubs.push(onSnapshot(collection(db,"shipmentKg"),s=>{kgs={};s.forEach(d=>kgs[d.id]=d.data().kg);render()}));
+  unsubs.push(onSnapshot(query(collection(db,"shipments"),orderBy("createdAt","desc"),limit(100)),s=>{ships=s.docs.map(d=>d.data());render()}));
+  let tab="ship";
+  app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;app.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));draw()});
+  const state=s=>{if(s.status==="sent")return`<span class="pill p-sent">بالطريق</span>`;
+    const d=+(s.receivedKg-(kgs[s.code]??0)).toFixed(2);
+    return d===0?`<span class="pill p-ok">مكتمل ✓</span>`:`<span class="pill p-bad">فرق ${num(d)} كجم</span>`};
+  function render(){
+    const bad=ships.filter(s=>s.status==="received"&&kgs[s.code]!=null&&+(s.receivedKg-kgs[s.code]).toFixed(2)!==0);
+    $("#alerts").innerHTML=bad.length?`<div class="alert no-print">🚨 ${bad.length} شحنة وصلت بكمية مختلفة: ${bad.map(s=>`<span class="code-s">${esc(s.code)}</span>`).join("، ")}</div>`:"";
+    const sel=$("#br");
+    if(sel&&sel.options.length!==branches.length){sel.innerHTML=branches.map(b=>`<option value="${esc(b.name)}">${esc(b.name)}</option>`).join("");const btn=$("#f button");if(btn&&branches.length)btn.disabled=false}
+    if(tab==="ship")drawList();
+  }
+  function draw(){({ship:drawShip,team:drawTeam,br:drawBranches})[tab]()}
+  function drawShip(){
+    $("#tab").innerHTML=`<form class="card no-print" id="f"><h2>شحنة جديدة من المحمصة</h2>
+    ${branches.length?"":`<div class="msg bad">أضف الفروع أول من تبويب "الفروع".</div>`}
+    <div class="row"><div><label for="br">الفرع</label><select id="br" required>${branches.map(b=>`<option value="${esc(b.name)}">${esc(b.name)}</option>`).join("")}</select></div>
+    <div><label for="cr">المحصول</label><input id="cr" required placeholder="مثال: إثيوبيا جوجي"></div>
+    <div><label for="kg">الكمية (كجم)</label><input id="kg" type="number" step="0.01" min="0.01" required dir="ltr" inputmode="decimal"></div>
+    <div><label for="rd">تاريخ التحميص</label><input id="rd" type="date" required dir="ltr"></div></div>
+    <button style="margin-top:16px" ${branches.length?"":"disabled"}>إنشاء الكود</button><div id="m"></div></form>
+    <div class="card"><h2>آخر الشحنات</h2><div class="scroll" id="list"></div></div>`;
+    $("#rd").valueAsDate=new Date();
+    $("#f").onsubmit=async e=>{
+      e.preventDefault();const b=e.submitter;b.disabled=true;
+      try{
+        let code;do{code="SM-"+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[x%31]).join("")}while((await getDoc(doc(db,"shipments",code))).exists());
+        const d={code,branch:$("#br").value,crop:$("#cr").value.trim(),roastDate:$("#rd").value,status:"sent",createdAt:serverTimestamp()},kg=Number($("#kg").value);
+        const w=writeBatch(db);w.set(doc(db,"shipments",code),d);w.set(doc(db,"shipmentKg",code),{kg});await w.commit();
+        $("#m").innerHTML=labelHTML(d,kg)+`<button type="button" class="ghost" style="margin-top:10px" id="pr">طباعة الملصق</button>`;
+        $("#pr").onclick=()=>printLabel(d,kg);e.target.querySelector("#cr").value="";e.target.querySelector("#kg").value="";
+      }catch(err){$("#m").innerHTML=`<div class="msg bad">ما انحفظت الشحنة، حاول مرة ثانية.</div>`}
+      finally{b.disabled=false}
+    };
+    drawList();
+  }
+  const labelHTML=(d,kg)=>`<div class="label"><div class="seal">Semi</div><small>${esc(d.branch)}</small><div class="code">${esc(d.code)}</div><b>${esc(d.crop)}</b><small>تحميص ${esc(d.roastDate)} · ${num(kg)} كجم</small></div>`;
+  function printLabel(d,kg){const p=$("#printArea");p.innerHTML=labelHTML(d,kg);p.classList.remove("hide");window.print();p.classList.add("hide")}
+  function drawList(){
+    const l=$("#list");if(!l)return;
+    l.innerHTML=ships.length?`<table><thead><tr><th>الكود</th><th>الفرع</th><th>المحصول</th><th>المرسل</th><th>المستلم</th><th>الحالة</th></tr></thead><tbody>${ships.map(s=>`<tr>
+      <td class="code-s">${esc(s.code)}</td><td>${esc(s.branch)}</td><td>${esc(s.crop)}</td>
+      <td class="n">${kgs[s.code]!=null?num(kgs[s.code]):"—"}</td><td class="n">${s.receivedKg!=null?num(s.receivedKg):"—"}</td><td>${state(s)}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">ما فيه شحنات للحين.</p>`;
+  }
+  function drawTeam(){
+    $("#tab").innerHTML=`<div class="card"><h2>الفريق</h2><p style="color:var(--mute);margin-top:0">كل موظف يسجل حساب من التطبيق، وأنت تحدد دوره وفرعه هنا.</p><div class="scroll" id="tm"><p class="empty">جاري التحميل…</p></div></div>`;
+    const un=onSnapshot(collection(db,"users"),s=>{
+      const t=$("#tm");if(!t)return un();
+      t.innerHTML=s.empty?`<p class="empty">ما فيه حسابات للحين.</p>`:`<table><thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>الدور</th><th>الفرع</th><th></th></tr></thead><tbody>${s.docs.map(d=>{const u=d.data();return`<tr data-id="${esc(d.id)}">
+      <td>${esc(u.name)}</td><td dir="ltr">${esc(uname(u.email))}</td>
+      <td><select class="r">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${u.role===k?"selected":""}>${v}</option>`).join("")}</select></td>
+      <td><select class="b"><option value="">—</option>${branches.map(b=>`<option ${u.branch===b.name?"selected":""}>${esc(b.name)}</option>`).join("")}</select></td>
+      <td><button class="sv">حفظ</button></td></tr>`}).join("")}</tbody></table>`;
+      t.querySelectorAll(".sv").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr");b.disabled=true;
+        await updateDoc(doc(db,"users",tr.dataset.id),{role:tr.querySelector(".r").value,branch:tr.querySelector(".b").value}).catch(()=>{});b.textContent="تم ✓";setTimeout(()=>{b.textContent="حفظ";b.disabled=false},1500)});
+    });unsubs.push(un);
+  }
+  function drawBranches(){
+    $("#tab").innerHTML=`<form class="card" id="f"><h2>الفروع</h2><div style="display:flex;gap:10px"><input id="bn" required placeholder="اسم الفرع"><button>إضافة</button></div>
+    <ul id="bl" style="padding-inline-start:20px;margin-bottom:0">${branches.map(b=>`<li>${esc(b.name)}</li>`).join("")||`<li class="empty" style="list-style:none">أضف فروع سيمي الثلاثة.</li>`}</ul></form>`;
+    $("#f").onsubmit=async e=>{e.preventDefault();await addDoc(collection(db,"branches"),{name:$("#bn").value.trim()});setTimeout(drawBranches,300)};
+  }
+  draw();
+}
+</script>
+</body>
+</html>
