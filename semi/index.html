@@ -212,6 +212,12 @@ function stockMap(upto){
   for(const [t0,op,b,c,v] of ev){if(upto!=null&&t0>=upto)break;(m[b]??={})[c]??=0;m[b][c]=op==="+"?m[b][c]+v:op==="-"?m[b][c]-v:v}
   return m;
 }
+/* نصيب كل فرع من كيلوات الشحنات (بالتساوي إذا ما فيه شحنات) */
+function shares(){
+  const brs=S.branches.map(b=>b.name),kg={};let tot=0;
+  for(const s of S.ships){const k=Number(S.kgs[s.code]??s.receivedKg??0);if(brs.includes(s.branch)){kg[s.branch]=(kg[s.branch]||0)+k;tot+=k}}
+  return Object.fromEntries(brs.map(b=>[b,tot>0?(kg[b]||0)/tot:1/brs.length]));
+}
 /* فرق كل جرد عن المتوقع قبله (لصالح بس) */
 const countDiffs=c=>{const exp=stockMap(ts(c.at))[c.branch]||{};return Object.entries(c.items||{}).map(([crop,kg])=>[crop,Number(kg),exp[crop]??0])};
 
@@ -414,7 +420,7 @@ ships(){
   `<form class="card" data-form="ship"><h4 style="color:var(--tx)">شحنة جديدة من المحمصة</h4>
   ${S.branches.length?"":`<div class="msg bad">أضف الفروع أول من «المزيد ← الفروع».</div>`}
   <label class="f">الفرع</label><select class="f" name="branch" required>${S.branches.map(b=>`<option>${esc(b.name)}</option>`).join("")}</select>
-  <label class="f">المحصول</label><input class="f" name="crop" required list="planCrops" placeholder="اختر من القائمة عشان ينحسب في دراسة الستوك"><datalist id="planCrops">${Object.keys(plan().crops).map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+  <label class="f">المحصول</label><select class="f" name="crop" required>${Object.keys(plan().crops).map(c=>`<option>${esc(c)}</option>`).join("")}</select>
   <div class="grid2"><div><label class="f">الكمية (كجم)</label><input class="f" name="kg" type="number" step="0.01" min="0.01" required inputmode="decimal"></div><div><label class="f">تاريخ التحميص</label><input class="f" name="roastDate" type="date" required value="${new Date().toISOString().slice(0,10)}"></div></div>
   <button class="btn" ${S.branches.length?"":"disabled"}>إنشاء الكود</button><div id="m"></div></form>
   <h3 class="h">آخر الشحنات</h3>${S.ships.length?S.ships.slice(0,60).map(s=>{const k=S.kgs[s.code];const d=s.status==="received"&&k!=null?+(s.receivedKg-k).toFixed(2):null;
@@ -431,13 +437,13 @@ receive(){
 count(){
   const today=new Date().toISOString().slice(0,10);
   const br=S.admin?(S.countBr||S.branches[0]?.name||""):S.me?.branch;
-  const crops=Object.keys(stockMap()[br]||{});
+  const have=stockMap()[br]||{};
+  const crops=[...new Set([...Object.keys(plan().crops),...Object.keys(have)])];
   const prev=S.counts.find(c=>c.branch===br&&c.date===today);
   return sub("جرد يومي")+`<form class="card" data-form="count" data-br="${esc(br)}"><p style="margin-top:0">اوزن البن الموجود فعليًا في الفرع لكل محصول، واكتب الوزن بالكيلو.</p>
   ${S.admin?`<label class="f">الفرع</label><select class="f" name="br" data-act-change="countBr">${S.branches.map(b=>`<option ${b.name===br?"selected":""}>${esc(b.name)}</option>`).join("")}</select>`:`<p class="note">الفرع: <b style="color:var(--tx)">${esc(br)}</b></p>`}
   <label class="f">التاريخ</label><input class="f" name="date" type="date" required value="${today}">
-  ${crops.map((c,i)=>`<label class="f" dir="auto">${esc(c)}</label><input class="f" name="k${i}" data-crop="${esc(c)}" type="number" step="0.01" min="0" required inputmode="decimal" placeholder="الوزن بالكيلو" value="${prev?.items?.[c]??""}">`).join("")||`<p class="note">ما فيه محاصيل مسجّلة في هذا الفرع، أضف محصول تحت.</p>`}
-  <label class="f">محصول إضافي (اختياري)</label><div class="grid2"><input class="f" name="xc" placeholder="اسم المحصول" dir="auto"><input class="f" name="xk" type="number" step="0.01" min="0" inputmode="decimal" placeholder="كجم"></div>
+  ${crops.map((c,i)=>`<label class="f" dir="auto">${esc(c)}</label><input class="f" name="k${i}" data-crop="${esc(c)}" type="number" step="0.01" min="0" ${c in have?"required":""} inputmode="decimal" placeholder="${c in have?"الوزن بالكيلو":"اتركه فاضي إذا ما عندك منه"}" value="${prev?.items?.[c]??""}">`).join("")}
   <button class="btn">${prev?"تحديث جرد اليوم":"حفظ الجرد"}</button><div id="m"></div></form>`;
 },
 plan(){
@@ -456,7 +462,13 @@ plan(){
   <div class="grid2"><div><label class="f">أيام الطلب والتحميص والشحن</label><input class="f" name="lead" type="number" min="1" value="${p.lead}"></div><div><label class="f">أيام الأمان</label><input class="f" name="safety" type="number" min="0" value="${p.safety}"></div>
   <div><label class="f">الطلبية تغطي (يوم)</label><input class="f" name="cover" type="number" min="7" value="${p.cover}"></div><div><label class="f">فاقد التحميص %</label><input class="f" name="loss" type="number" min="0" max="40" step="0.5" value="${p.loss}"></div></div>
   <label class="f">الاستهلاك الشهري لكل محصول (كجم محمّص)، سطر لكل محصول: الاسم = الكمية</label><textarea class="f" name="crops" dir="auto" style="min-height:150px">${esc(Object.entries(p.crops).map(([k,v])=>k+" = "+v).join("\n"))}</textarea>
-  <button class="btn">${t("حفظ")}</button><div id="m"></div></form>`:""}
+  <button class="btn">${t("حفظ")}</button><div id="m"></div></form>
+  ${(()=>{const sh=shares();const brs=Object.keys(sh);const c=plan().crops;
+  return `<form class="card" data-form="opening"><h4 style="color:var(--tx)">تسجيل المخزون الحالي</h4>
+  <p class="note" style="margin-top:0">اكتب الموجود الحين من كل محصول (كل الفروع مع بعض)، والتطبيق يوزّعه على الفروع حسب نصيب كل فرع من الشحنات${S.ships.length?"":" (ما فيه شحنات للحين، فبيتوزع بالتساوي)"}، ويسجّله كجرد اليوم.</p>
+  <div class="grid2">${Object.keys(c).map((k,i)=>`<div><label class="f">${esc(k)}</label><input class="f" name="o${i}" data-crop="${esc(k)}" type="number" step="0.01" min="0" inputmode="decimal" value="${k==="حبحب"?15:100}"></div>`).join("")}</div>
+  ${brs.length?`<div class="scroll"><table class="tbl" style="margin-top:12px"><thead><tr><th>الفرع</th><th>النصيب</th></tr></thead><tbody>${brs.map(b=>`<tr><td>${esc(b)}</td><td dir="ltr" style="text-align:end">${num(sh[b]*100)}%</td></tr>`).join("")}</tbody></table></div>`:`<div class="msg bad">أضف الفروع أول.</div>`}
+  <button class="btn" ${brs.length?"":"disabled"}>سجّل المخزون</button><div id="m"></div></form>`})()}`:""}
   <p class="note">أسماء المحاصيل لازم تكون نفسها في الشحنات والجرد عشان تنحسب صح.</p>`;
 },
 consume(){
@@ -526,13 +538,19 @@ async consume(f,b){b.disabled=true;const v=val(f);
 async user(f,b){b.disabled=true;const v=val(f);await updateDoc(doc(db,"users",f.dataset.id),{role:v.role,branch:v.branch}).catch(()=>{});b.textContent="تم ✓";setTimeout(()=>{b.textContent=t("حفظ");b.disabled=false},1500)},
 async count(f,b){b.disabled=true;const v=val(f);const br=S.admin?v.br:S.me.branch;const items={};
   f.querySelectorAll("[data-crop]").forEach(i=>{if(i.value!=="")items[i.dataset.crop]=Number(i.value)});
-  if(v.xc&&v.xc.trim()&&v.xk!=="")items[v.xc.trim()]=Number(v.xk);
   if(!Object.keys(items).length){say(f,0,"اكتب وزن محصول واحد على الأقل.");b.disabled=false;return}
   try{await setDoc(doc(db,"counts",(br+"_"+v.date).replace(/\//g,"-")),{branch:br,date:v.date,items,by:S.user.uid,at:serverTimestamp()});say(f,1,"تم حفظ الجرد ✓");setTimeout(back,700)}
   catch{say(f,0,"ما انحفظ الجرد، حاول مرة ثانية.")}finally{b.disabled=false}},
 async plan(f,b){b.disabled=true;const v=val(f);const crops={};
   for(const line of v.crops.split("\n")){const [k,n]=line.split("=");if(k&&k.trim()&&n&&!isNaN(Number(n)))crops[k.trim()]=Number(n)}
   try{await setDoc(doc(db,"settings","plan"),{lead:Number(v.lead),safety:Number(v.safety),cover:Number(v.cover),loss:Number(v.loss),crops});say(f,1,"تم الحفظ ✓")}
+  catch{say(f,0,"ما انحفظ، حاول مرة ثانية.")}finally{b.disabled=false}},
+async opening(f,b){b.disabled=true;const sh=shares(),day=new Date().toISOString().slice(0,10),tot={};
+  f.querySelectorAll("[data-crop]").forEach(i=>{if(i.value!=="")tot[i.dataset.crop]=Number(i.value)});
+  try{const w=writeBatch(db);
+    for(const [br,p] of Object.entries(sh)){const items={};for(const [c,k] of Object.entries(tot))items[c]=+(k*p).toFixed(2);
+      w.set(doc(db,"counts",(br+"_"+day).replace(/\//g,"-")),{branch:br,date:day,items,by:S.user.uid,at:serverTimestamp()},{merge:true})}
+    await w.commit();say(f,1,`تم تسجيل ${num(Object.values(tot).reduce((a,x)=>a+x,0))} كجم على ${Object.keys(sh).length} فروع ✓`)}
   catch{say(f,0,"ما انحفظ، حاول مرة ثانية.")}finally{b.disabled=false}},
 async branch(f){await addDoc(collection(db,"branches"),{name:val(f).name.trim()});f.reset()},
 async ref(f){const v=val(f);await addDoc(collection(db,f.dataset.col),{name:v.name.trim(),note:v.note.trim(),at:serverTimestamp()});f.reset()}
