@@ -24,90 +24,90 @@
 :root{--bg:#9c4a35;--bg2:#873f2c;--card:#a8543e;--card2:#b3604a;--deep:#6f3222;--line:rgba(247,236,222,.16);--cr:#f7ecde;--cr2:#ecdcc6;--tx:#f7ecde;--mut:rgba(247,236,222,.66);--esp:#2a1710;--ok:#b5c26a;--bad:#ffcfbf}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 60% at 50% 110%,rgba(42,23,16,.35),transparent 60%),radial-gradient(80% 40% at 100% 0,rgba(255,255,255,.06),transparent 70%)}
 #app{position:relative;max-width:560px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 96px)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--cr);outline-offset:2px}
 .top{display:flex;align-items:flex-start;gap:10px;margin:6px 0 18px}
-.top h1{font-size:34px;line-height:1.1;margin:0}
-.top p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.top h1{font-size:29px;line-height:1.1;margin:0}
+.top p{margin:4px 0 0;color:var(--mut);font-size:13px}
 .top .acts{margin-inline-start:auto;display:flex;gap:10px}
 .ic{width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;position:relative;flex:none}
 .ic svg{width:24px;height:24px}
 .ic .dot{position:absolute;top:10px;inset-inline-end:12px;width:10px;height:10px;border-radius:50%;background:var(--cr);box-shadow:0 0 0 2px var(--card)}
 .sub{display:flex;align-items:center;gap:12px;margin:-18px -18px 18px;padding:calc(env(safe-area-inset-top) + 18px) 18px 16px;background:var(--deep)}
-.sub h2{margin:0;font-size:24px}
+.sub h2{margin:0;font-size:20px}
 .sub .back{width:40px;height:40px;display:grid;place-items:center}
 .sub .back svg{width:26px;height:26px}
 .sub .ic{margin-inline-start:auto;width:46px;height:46px}
-.logo{text-align:center;margin:8px 0 18px;font:800 clamp(64px,22vw,96px)/.9 "Baloo 2",sans-serif;color:var(--cr);letter-spacing:-.02em}
-.logo small{display:block;font:700 15px/1 "Baloo 2",sans-serif;letter-spacing:.04em;margin-top:2px;padding-inline-start:38%}
+.logo{text-align:center;margin:8px 0 18px;font:800 clamp(54px,18.7vw,82px)/.9 "Baloo 2",sans-serif;color:var(--cr);letter-spacing:-.02em}
+.logo small{display:block;font:700 13px/1 "Baloo 2",sans-serif;letter-spacing:.04em;margin-top:2px;padding-inline-start:38%}
 .banner{background:var(--cr);color:var(--bg);border-radius:999px;height:92px;display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:26px;overflow:hidden}
-.banner i{width:52px;height:52px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--cr);font:800 13px/1 "Baloo 2",sans-serif;font-style:normal}
+.banner i{width:52px;height:52px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--cr);font:800 11px/1 "Baloo 2",sans-serif;font-style:normal}
 .banner i:nth-child(2){border-radius:14px;background:var(--esp)}.banner i:nth-child(3){border-radius:50% 50% 8px 8px}.banner i:nth-child(4){border-radius:8px 50% 50% 8px;background:var(--esp)}
-.hello{text-align:center;margin-bottom:22px}.hello h3{font-size:30px;margin:0}.hello p{margin:2px 0 0;color:var(--mut)}
+.hello{text-align:center;margin-bottom:22px}.hello h3{font-size:26px;margin:0}.hello p{margin:2px 0 0;color:var(--mut)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;min-height:150px;display:flex;flex-direction:column}
 .stat .si{width:38px;height:38px;border-radius:10px;background:var(--cr);color:var(--bg);display:grid;place-items:center;align-self:flex-start}
 .stat .si svg{width:20px;height:20px}
-.stat b{margin-top:auto;font-size:28px;line-height:1.1}.stat b small{font-size:15px;font-weight:500}
-.stat span{color:var(--mut);font-size:14px;line-height:1.35}
+.stat b{margin-top:auto;font-size:24px;line-height:1.1}.stat b small{font-size:13px;font-weight:500}
+.stat span{color:var(--mut);font-size:12px;line-height:1.35}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .cat{background:var(--cr2);color:var(--esp);border-radius:22px;padding:22px 10px;text-align:center}
 .cat .ci{width:50px;height:50px;border-radius:50%;background:var(--bg);color:var(--cr);display:grid;place-items:center;margin:0 auto 8px}
 .cat .ci svg{width:24px;height:24px}
-.cat b{display:block;font-size:20px}.cat span{color:var(--bg);font-size:15px}
+.cat b{display:block;font-size:17px}.cat span{color:var(--bg);font-size:13px}
 .tool{background:var(--deep);border:1px solid var(--line);border-radius:28px;padding:16px;text-align:start;display:flex;flex-direction:column;min-height:230px}
 .tool img{width:100%;height:150px;object-fit:contain;margin-bottom:auto}
-.tool .ph{height:150px;display:grid;place-items:center;font:800 40px "Baloo 2";opacity:.35}
-.tool b{font-size:22px;margin-top:8px}.tool span{color:var(--mut);font-size:14px}
-.lbl{color:var(--mut);font-size:15px;margin:0 0 6px}
-.h{font-size:22px;color:var(--mut);margin:0 0 4px}
+.tool .ph{height:150px;display:grid;place-items:center;font:800 34px "Baloo 2";opacity:.35}
+.tool b{font-size:19px;margin-top:8px}.tool span{color:var(--mut);font-size:12px}
+.lbl{color:var(--mut);font-size:13px;margin:0 0 6px}
+.h{font-size:19px;color:var(--mut);margin:0 0 4px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px}
-.card h4{margin:0 0 12px;font-size:20px;color:var(--mut)}
+.card h4{margin:0 0 12px;font-size:17px;color:var(--mut)}
 .cream{background:var(--cr);color:var(--esp);border:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 18px;color:var(--tx);font-size:15px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 18px;color:var(--tx);font-size:13px}
 .chip.on{background:var(--cr);color:var(--bg);border-color:var(--cr);font-weight:700}
-.chip.s{padding:4px 14px;font-size:14px}.chip.ok{background:var(--ok);color:var(--esp);border:0;font-weight:700}
+.chip.s{padding:4px 14px;font-size:12px}.chip.ok{background:var(--ok);color:var(--esp);border:0;font-weight:700}
 .big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
 .big3 div{background:var(--cr);color:var(--bg);border-radius:20px;padding:16px 14px}
 .big3 div:last-child{background:var(--esp);color:var(--cr)}
-.big3 b{display:block;font-size:clamp(26px,8vw,40px);line-height:1.1;direction:ltr;text-align:end}
-.big3 span{font-size:15px}
-.kv{display:flex;justify-content:space-between;padding:12px 0;font-size:17px}.kv span{color:var(--mut)}.kv b{direction:ltr}
+.big3 b{display:block;font-size:clamp(22px,6.8vw,34px);line-height:1.1;direction:ltr;text-align:end}
+.big3 span{font-size:13px}
+.kv{display:flex;justify-content:space-between;padding:12px 0;font-size:14px}.kv span{color:var(--mut)}.kv b{direction:ltr}
 .taste{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.taste div{border:1px solid var(--line);border-radius:16px;text-align:center;padding:10px 4px}.taste b{display:block;font-size:30px}.taste span{color:var(--mut);font-size:14px}
+.taste div{border:1px solid var(--line);border-radius:16px;text-align:center;padding:10px 4px}.taste b{display:block;font-size:26px}.taste span{color:var(--mut);font-size:12px}
 .row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px;margin-bottom:12px;width:100%;text-align:start}
 .row .ri{width:50px;height:50px;border-radius:14px;background:var(--card2);display:grid;place-items:center;flex:none}
 .row .ri svg{width:24px;height:24px}
-.row div{flex:1}.row b{display:block;font-size:19px}.row span{color:var(--mut);font-size:14px}
+.row div{flex:1}.row b{display:block;font-size:16px}.row span{color:var(--mut);font-size:12px}
 .row .chev{opacity:.7;width:20px;height:20px;transform:scaleX(-1)}
-.pill{border-radius:999px;background:var(--cr);color:var(--bg);font-weight:700;padding:10px 18px;font-size:20px;white-space:nowrap;direction:ltr}
+.pill{border-radius:999px;background:var(--cr);color:var(--bg);font-weight:700;padding:10px 18px;font-size:17px;white-space:nowrap;direction:ltr}
 .pill.lo{background:var(--esp);color:var(--cr)}
 .pill.bad{background:#5d1d12;color:#fff}
 .row .pill{color:var(--bg)}.row .pill.lo{color:var(--cr)}.row .pill.bad{color:#fff}.row .badge{color:var(--cr)}.row .badge.ok{color:var(--esp)}
-.badge{border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;background:var(--esp);color:var(--cr);white-space:nowrap}
+.badge{border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;background:var(--esp);color:var(--cr);white-space:nowrap}
 .badge.ok{background:var(--ok);color:var(--esp)}.badge.cr{background:var(--cr);color:var(--bg)}
-.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}.sec h4{margin:0;font-size:22px;color:var(--mut)}.sec b{direction:ltr}
-label.f{display:block;color:var(--mut);font-size:15px;margin:12px 0 6px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}.sec h4{margin:0;font-size:19px;color:var(--mut)}.sec b{direction:ltr}
+label.f{display:block;color:var(--mut);font-size:13px;margin:12px 0 6px}
 input.f,select.f,textarea.f{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:16px;color:var(--tx)}
 textarea.f{min-height:110px;resize:vertical}
 input.f::placeholder{color:var(--mut)}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:22px;background:var(--cr);color:var(--bg);font-weight:700;font-size:19px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:22px;background:var(--cr);color:var(--bg);font-weight:700;font-size:16px;margin-top:16px}
 .btn.esp{background:var(--esp);color:var(--cr)}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--tx)}
 .btn:disabled{opacity:.5}
-.msg{border-radius:16px;padding:12px 14px;margin-top:12px;font-size:15px}
+.msg{border-radius:16px;padding:12px 14px;margin-top:12px;font-size:13px}
 .msg.ok{background:rgba(181,194,106,.25)}.msg.bad{background:#5d1d12;color:#fff}
 .alert{background:#5d1d12;color:#fff;border-radius:20px;padding:14px 16px;margin-bottom:14px;font-weight:700}
-.code{font:800 clamp(34px,10vw,48px)/1.1 "IBM Plex Sans Arabic";letter-spacing:.12em;direction:ltr;text-align:center}
+.code{font:800 clamp(29px,8.5vw,41px)/1.1 "IBM Plex Sans Arabic";letter-spacing:.12em;direction:ltr;text-align:center}
 .labelc{border:2px dashed var(--esp);border-radius:22px;padding:18px;text-align:center;color:var(--esp);background:var(--cr);margin-top:14px}
-.labelc .seal{width:58px;height:58px;border-radius:50%;background:var(--bg);color:var(--cr);display:grid;place-items:center;margin:0 auto 6px;font:800 18px "Baloo 2"}
+.labelc .seal{width:58px;height:58px;border-radius:50%;background:var(--bg);color:var(--cr);display:grid;place-items:center;margin:0 auto 6px;font:800 15px "Baloo 2"}
 .empty{color:var(--mut);text-align:center;padding:24px}
-.note{color:var(--mut);font-size:14px;margin:8px 0 0}
+.note{color:var(--mut);font-size:12px;margin:8px 0 0}
 nav.tabs{position:fixed;inset-inline:0;bottom:0;background:var(--esp);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px 6px calc(env(safe-area-inset-bottom) + 12px);z-index:5}
 nav.tabs button{width:60px;height:44px;display:grid;place-items:center;color:var(--mut)}
 nav.tabs button svg{width:30px;height:30px}
@@ -117,10 +117,10 @@ nav.tabs button.labt svg{width:30px;height:30px}nav.tabs button.labt.on{backgrou
 .fab{position:fixed;inset-inline-start:max(18px,calc(50% - 262px));bottom:calc(env(safe-area-inset-bottom) + 92px);width:62px;height:62px;border-radius:50%;background:var(--cr);color:var(--bg);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:4}
 .fab svg{width:28px;height:28px}
 .prof{display:flex;justify-content:space-between;align-items:flex-start}
-.prof b{font-size:26px;color:var(--bg)}
+.prof b{font-size:22px;color:var(--bg)}
 .lang{display:grid;gap:14px;margin-top:10vh}
 .center{max-width:420px;margin:0 auto}
-.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:start}.tbl th{color:var(--mut);font-weight:500;font-size:13px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl td,.tbl th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:start}.tbl th{color:var(--mut);font-weight:500;font-size:11px}
 .scroll{overflow-x:auto}
 .hide{display:none!important}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:fixed;inset:0;display:block!important}}
@@ -321,13 +321,13 @@ stock(){
   const hrs=last?Math.max(1,Math.round((Date.now()/1000-last)/3600)):null;const ago=hrs?(hrs<48?`<b>${hrs}</b> ساعة`:`<b>${Math.round(hrs/24)}</b> يوم`):null;
   const shown=f==="all"?branches:branches.filter(b=>b===f);
   const tools=[];
-  if(S.admin||S.role==="owner"||S.role==="supervisor"){const pr=planRows();const dn=pr.filter(r=>r.st==="danger").length,wn=pr.filter(r=>r.st==="warn").length;tools.push(`<button class="row" data-go="plan"><span class="ri">${IC.gauge}</span><div><b>دراسة الستوك</b><span>متى تطلب بن أخضر وتحمّص${dn?` · <b style="display:inline;font-size:14px;color:var(--bad)">${dn} خطر</b>`:wn?` · ${wn} قرّب`:" · كله آمن ✅"}</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>`)}
-  if(S.admin)tools.push(`<button class="row" data-go="ships"><span class="ri">${IC.truck}</span><div><b>${t("الشحنات")}</b><span>إنشاء كود شحنة ومتابعة الاستلام${mismatches().length?` · <b style="display:inline;font-size:14px;color:var(--bad)">${mismatches().length} فرق</b>`:""}</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>`);
+  if(S.admin||S.role==="owner"||S.role==="supervisor"){const pr=planRows();const dn=pr.filter(r=>r.st==="danger").length,wn=pr.filter(r=>r.st==="warn").length;tools.push(`<button class="row" data-go="plan"><span class="ri">${IC.gauge}</span><div><b>دراسة الستوك</b><span>متى تطلب بن أخضر وتحمّص${dn?` · <b style="display:inline;font-size:12px;color:var(--bad)">${dn} خطر</b>`:wn?` · ${wn} قرّب`:" · كله آمن ✅"}</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>`)}
+  if(S.admin)tools.push(`<button class="row" data-go="ships"><span class="ri">${IC.truck}</span><div><b>${t("الشحنات")}</b><span>إنشاء كود شحنة ومتابعة الاستلام${mismatches().length?` · <b style="display:inline;font-size:12px;color:var(--bad)">${mismatches().length} فرق</b>`:""}</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>`);
   if(S.role==="barista")tools.push(`<button class="row" data-go="receive"><span class="ri">${IC.truck}</span><div><b>${t("استلام شحنة")}</b><span>أدخل كود الملصق والوزن اللي وصلك</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>
   <button class="row" data-go="consume"><span class="ri">${IC.scale}</span><div><b>${t("الاستهلاك")}</b><span>سجّل الكيلوات المستهلكة نهاية اليوم</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>`);
   return `<div class="top"><div><h1>${t("المخزون")}</h1><p>البن المحمّص في فروع سيمي · حتى ${new Date().toLocaleDateString(LANG==="en"?"en-GB":"ar-SA-u-nu-latn-ca-gregory",{day:"numeric",month:"long",year:"numeric"})}</p></div><div class="acts">${bellBtn()}</div></div>
   ${ago?`<div class="card" style="padding:14px 18px">آخر حركة على المخزون قبل ${ago}</div>`:""}
-  <div class="grid2" style="margin-bottom:14px"><div class="card cream" style="margin:0"><b style="font-size:30px;direction:ltr;display:block">${num(total)}</b><span>${t("إجمالي الكمية (كجم)")}</span></div><div class="card" style="margin:0"><b style="font-size:30px;display:block">${branches.length}</b><span style="color:var(--mut)">${t("عدد الفروع")}</span></div></div>
+  <div class="grid2" style="margin-bottom:14px"><div class="card cream" style="margin:0"><b style="font-size:26px;direction:ltr;display:block">${num(total)}</b><span>${t("إجمالي الكمية (كجم)")}</span></div><div class="card" style="margin:0"><b style="font-size:26px;display:block">${branches.length}</b><span style="color:var(--mut)">${t("عدد الفروع")}</span></div></div>
   ${tools.join("")}
   ${(S.admin||S.role==="barista")?`<div class="sec"><h4>الجرد</h4><button class="ic" style="width:46px;height:46px" data-go="count" aria-label="جرد جديد">${IC.plus}</button></div>
   ${(()=>{const mine=S.counts.filter(c=>S.admin||c.branch===S.me?.branch).sort((a,b)=>ts(b.at)-ts(a.at)).slice(0,S.admin?6:3);
@@ -342,7 +342,7 @@ stock(){
 },
 lab(){
   return `<div class="top"><div><h1>${t("مختبر الوصفات")}</h1><p>لك بس · قراءات الأجهزة مقابل الوصفة المعتمدة</p></div><div class="acts">${bellBtn()}</div></div>
-  <div class="card cream"><b style="font-size:20px">${t("قريبًا")}</b><p style="margin:6px 0 0">مختبر الوصفات والكرة بننقلهم من ريز في الخطوة الجاية.</p></div>`;
+  <div class="card cream"><b style="font-size:17px">${t("قريبًا")}</b><p style="margin:6px 0 0">مختبر الوصفات والكرة بننقلهم من ريز في الخطوة الجاية.</p></div>`;
 },
 more(){
   const title=S.admin?"Founder":ROLES[S.role];
@@ -392,9 +392,9 @@ recipe({id}){
   const ratio=r.dose&&r.out?"1:"+ +(r.out/r.dose).toFixed(1):"—";
   return sub(r.brewer?`${r.brewer} · ${r.grinder||""}`:t(CATS.find(c=>c.k===r.cat).n),S.admin?`<button class="ic" data-go="recipeForm" data-p="${P({id})}" aria-label="تعديل">${IC.edit}</button>`:"")+
   `<div class="chips"><span class="chip on s">${t(CATS.find(c=>c.k===r.cat).n)}</span>${r.brewer?`<span class="chip s" dir="ltr">${esc(r.brewer)}</span>`:""}${r.approved?`<span class="chip ok s">${t("معتمدة")}</span>`:""}</div>
-  <h2 style="font-size:30px;line-height:1.25;margin:0">${esc(r.title||"")}</h2><p class="note" style="text-decoration:underline">${esc(r.crop||"")}</p>
+  <h2 style="font-size:26px;line-height:1.25;margin:0">${esc(r.title||"")}</h2><p class="note" style="text-decoration:underline">${esc(r.crop||"")}</p>
   <div class="big3"><div><b>${num(r.dose)}g</b><span>${t("الجرعة")}</span></div><div><b>${num(r.out)}g</b><span>${t("المخرج")}</span></div><div><b>${ratio}</b><span>${t("الريشيو")}</span></div></div>
-  ${r.character?`<div class="card cream"><span class="note" style="color:var(--bg)">${t("طابع الكوب")}</span><p style="font-size:21px;font-weight:700;margin:4px 0 0">${esc(r.character)}</p></div>`:""}
+  ${r.character?`<div class="card cream"><span class="note" style="color:var(--bg)">${t("طابع الكوب")}</span><p style="font-size:18px;font-weight:700;margin:4px 0 0">${esc(r.character)}</p></div>`:""}
   <div class="card"><h4>${t("المعايرة")}</h4>
   ${[["الطاحونة",r.grinder],["رقم الطحنة",r.grind],["الوقت المستهدف",r.time],["حرارة الماء",r.temp?r.temp+"°م":""]].filter(x=>x[1]).map(([k,v])=>`<div class="kv"><span>${t(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>
   ${[r.acid,r.sweet,r.bitter,r.body].some(Boolean)?`<div class="card"><h4>${t("التذوق (1–10)")}</h4><div class="taste">${[["الحموضة",r.acid],["الحلاوة",r.sweet],["المرارة",r.bitter],["القوام",r.body]].map(([k,v])=>`<div><b>${esc(v||"—")}</b><span>${t(k)}</span></div>`).join("")}</div></div>`:""}
@@ -428,7 +428,7 @@ ships(){
   <button class="btn" ${S.branches.length?"":"disabled"}>إنشاء الكود</button><div id="m"></div></form>
   <h3 class="h">آخر الشحنات</h3>${S.ships.length?S.ships.slice(0,60).map(s=>{const k=S.kgs[s.code];const d=s.status==="received"&&k!=null?+(s.receivedKg-k).toFixed(2):null;
   return `<div class="row" style="flex-wrap:wrap"><div><b dir="ltr" style="letter-spacing:.06em">${esc(s.code)}</b><span>${esc(s.branch)} · ${esc(s.crop)} · مرسل ${k!=null?num(k):"—"} ${s.status==="received"?`· مستلم ${num(s.receivedKg)}`:""}</span></div>
-  <span class="pill ${s.status==="sent"?"lo":d?"bad":""}" style="font-size:15px;padding:6px 14px">${s.status==="sent"?"بالطريق":d?`فرق ${num(d)}`:"مكتمل ✓"}</span>
+  <span class="pill ${s.status==="sent"?"lo":d?"bad":""}" style="font-size:13px;padding:6px 14px">${s.status==="sent"?"بالطريق":d?`فرق ${num(d)}`:"مكتمل ✓"}</span>
   ${s.status==="sent"?`<button class="chip s" data-act="print" data-code="${esc(s.code)}">طباعة الملصق</button>`:""}</div>`}).join(""):`<p class="empty">ما فيه شحنات للحين.</p>`}`;
 },
 receive(){
@@ -452,8 +452,8 @@ count(){
 plan(){
   const p=plan(),rows=planRows();const lbl={danger:["خطر","bad"],warn:["قرّب","lo"],ok:["آمن",""]};
   const sum=(k)=>rows.reduce((a,r)=>a+r[k],0);
-  return sub("دراسة الستوك")+`<div class="card cream"><b style="font-size:19px">القاعدة</b><p style="margin:6px 0 0">نقطة الطلب = الاستهلاك اليومي × (${p.lead} أيام طلب وتحميص وشحن + ${p.safety} أيام أمان). إذا نزل المخزون لها أو تحت، يجيك تنبيه: <b>اعمد طلبية بن أخضر وابدأ احمص</b>.</p></div>
-  ${rows.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:20px">${esc(r.crop)}</b><span class="pill ${lbl[r.st][1]}" style="font-size:15px;padding:5px 14px">${lbl[r.st][0]}</span></div>
+  return sub("دراسة الستوك")+`<div class="card cream"><b style="font-size:16px">القاعدة</b><p style="margin:6px 0 0">نقطة الطلب = الاستهلاك اليومي × (${p.lead} أيام طلب وتحميص وشحن + ${p.safety} أيام أمان). إذا نزل المخزون لها أو تحت، يجيك تنبيه: <b>اعمد طلبية بن أخضر وابدأ احمص</b>.</p></div>
+  ${rows.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:17px">${esc(r.crop)}</b><span class="pill ${lbl[r.st][1]}" style="font-size:13px;padding:5px 14px">${lbl[r.st][0]}</span></div>
   <div class="kv"><span>المخزون الحالي (كل الفروع)</span><b>${num(r.stock)} كجم</b></div>
   ${r.inTransit?`<div class="kv"><span>بالطريق للفروع</span><b>${num(r.inTransit)} كجم</b></div>`:""}
   <div class="kv"><span>الاستهلاك اليومي ${r.real?"(فعلي من الجرد)":"(من الخطة)"}</span><b>${num(r.daily)} كجم</b></div>
@@ -482,10 +482,10 @@ consume(){
   ${crops.length?"":`<p class="note">ما فيه محاصيل في مخزون فرعك، أكد استلام شحنة أول.</p>`}
   <div class="grid2"><div><label class="f">الكمية (كجم)</label><input class="f" name="kg" type="number" step="0.01" min="0.01" required inputmode="decimal"></div><div><label class="f">التاريخ</label><input class="f" name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div></div>
   <button class="btn" ${crops.length?"":"disabled"}>حفظ</button><div id="m"></div></form>
-  ${mine.length?`<h3 class="h">آخر التسجيلات</h3>${mine.map(c=>`<div class="row" style="justify-content:space-between"><div><b>${esc(c.crop)}</b><span>${esc(c.date)}</span></div><span class="pill lo" style="font-size:16px">${num(c.kg)} ${t("كجم")}</span></div>`).join("")}`:""}`;
+  ${mine.length?`<h3 class="h">آخر التسجيلات</h3>${mine.map(c=>`<div class="row" style="justify-content:space-between"><div><b>${esc(c.crop)}</b><span>${esc(c.date)}</span></div><span class="pill lo" style="font-size:14px">${num(c.kg)} ${t("كجم")}</span></div>`).join("")}`:""}`;
 },
 users(){
-  return sub(t("المستخدمون"))+`<p class="note" style="margin-top:0">كل موظف يسجل حساب من التطبيق، وأنت تحدد دوره وفرعه هنا.</p>`+(S.users.length?S.users.map(u=>`<form class="card" data-form="user" data-id="${esc(u.id)}"><div style="display:flex;justify-content:space-between"><b style="font-size:19px">${esc(u.name)}</b><span class="note" dir="ltr">${esc(uname(u.email))}</span></div>
+  return sub(t("المستخدمون"))+`<p class="note" style="margin-top:0">كل موظف يسجل حساب من التطبيق، وأنت تحدد دوره وفرعه هنا.</p>`+(S.users.length?S.users.map(u=>`<form class="card" data-form="user" data-id="${esc(u.id)}"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">${esc(u.name)}</b><span class="note" dir="ltr">${esc(uname(u.email))}</span></div>
   <div class="grid2"><div><label class="f">الدور</label><select class="f" name="role">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${u.role===k?"selected":""}>${v}</option>`).join("")}</select></div>
   <div><label class="f">الفرع</label><select class="f" name="branch"><option value="">—</option>${S.branches.map(b=>`<option ${u.branch===b.name?"selected":""}>${esc(b.name)}</option>`).join("")}</select></div></div>
   <button class="btn" style="min-height:48px">${t("حفظ")}</button></form>`).join(""):`<p class="empty">ما فيه حسابات للحين.</p>`);
@@ -498,7 +498,7 @@ ref({col}){
   const items=S[col];const ttl=col==="products"?"المنتجات والمعايير":"الأجهزة والمعايرة";
   return sub(t(ttl))+`<form class="card" data-form="ref" data-col="${col}"><label class="f" style="margin-top:0">${col==="products"?"المنتج":"الجهاز"}</label><input class="f" name="name" required>
   <label class="f">${col==="products"?"المعيار":"آخر معايرة / ملاحظة"}</label><textarea class="f" name="note"></textarea><button class="btn">${t("إضافة")}</button></form>`+
-  items.map(i=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:19px">${esc(i.name)}</b><button class="chip s" data-act="delRef" data-col="${col}" data-id="${esc(i.id)}">${t("حذف")}</button></div>${i.note?`<p style="white-space:pre-line;margin:8px 0 0;color:var(--mut)">${esc(i.note)}</p>`:""}</div>`).join("");
+  items.map(i=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:16px">${esc(i.name)}</b><button class="chip s" data-act="delRef" data-col="${col}" data-id="${esc(i.id)}">${t("حذف")}</button></div>${i.note?`<p style="white-space:pre-line;margin:8px 0 0;color:var(--mut)">${esc(i.note)}</p>`:""}</div>`).join("");
 }};
 
 /* ---------- الأفعال ---------- */
@@ -582,7 +582,7 @@ function authView(){
   };draw();
 }
 const authErr=c=>({"auth/invalid-credential":"اسم المستخدم أو الرقم السري غير صحيح","auth/email-already-in-use":"اسم المستخدم مأخوذ، اختر غيره","auth/weak-password":"الرقم السري لازم 6 خانات أو أكثر","auth/invalid-email":"اسم المستخدم لازم يكون حروف إنجليزية أو أرقام","auth/too-many-requests":"محاولات كثيرة، انتظر شوي وحاول مرة ثانية"}[c]||"صار خطأ، حاول مرة ثانية");
-function pendingView(){app.innerHTML=`<div class="center"><div class="logo" dir="ltr" style="margin-top:12vh">Semi<small>specialty cafe</small></div><div class="card cream"><b style="font-size:20px">${t("حسابك بانتظار التفعيل")}</b><p style="margin:6px 0 0">صالح بيحدد دورك وفرعك، وبعدها افتح التطبيق مرة ثانية.</p></div><button class="btn ghost" id="o">${t("تسجيل الخروج")}</button></div>`;$("#o").onclick=()=>signOut(auth)}
+function pendingView(){app.innerHTML=`<div class="center"><div class="logo" dir="ltr" style="margin-top:12vh">Semi<small>specialty cafe</small></div><div class="card cream"><b style="font-size:17px">${t("حسابك بانتظار التفعيل")}</b><p style="margin:6px 0 0">صالح بيحدد دورك وفرعك، وبعدها افتح التطبيق مرة ثانية.</p></div><button class="btn ghost" id="o">${t("تسجيل الخروج")}</button></div>`;$("#o").onclick=()=>signOut(auth)}
 </script>
 </body>
 </html>
