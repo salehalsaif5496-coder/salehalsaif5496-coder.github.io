@@ -34,6 +34,7 @@ jobs:
           cp -r factory site/factory
           rm -rf site/factory/server
           cp -r jojo site/jojo
+          cp -r semi site/semi
           rm -rf site/jojo/test site/jojo/server site/jojo/proto site/jojo/.gitignore
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

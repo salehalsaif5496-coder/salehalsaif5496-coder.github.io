@@ -2,216 +2,563 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#c4654b">
-<title>سيمي · الجودة والمخزون</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9c4a35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="سيمي للجودة">
+<meta name="robots" content="noindex,nofollow">
+<title>سيمي للجودة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: دافي وبسيط مثل محل سيمي، أداة تشغيل يومية
-   IDEA: ملصق شحنة بهوية سيمي، الكود هو البطل
-   PICTURE: دائرة سيمي التيراكوتا + بطاقة الكود + قائمة الشحنات
-   COLOUR: تيراكوتا سيمي، رملي وخشبي، كريمي، إسبريسو للنص؛ الأحمر الغامق للتنبيه فقط
-   TYPE: شعار بخط مدوّر عريض، والعربي IBM Plex Sans Arabic */
-:root{color-scheme:light dark;--bg:light-dark(#f5ede3,#1e1511);--card:light-dark(#fffaf4,#2a1d17);--ink:light-dark(#2b1d16,#f5ede3);--mute:light-dark(#8a6f5e,#c2a894);--line:light-dark(#e8d8c4,#43302a);--brand:#c4654b;--sand:#e9d6bf;--wood:#c68a55;--crema:#c4654b;--ok:#3f7d52;--bad:#9e2a1e}
-.logo{display:inline-flex;align-items:center;gap:10px}
-.logo i{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;font:800 15px/1 "Baloo 2",sans-serif;font-style:normal}
-.logo b{font:800 26px/1 "Baloo 2",sans-serif;letter-spacing:-.01em}
-.logo small{display:block;font:600 11px/1 "Baloo 2",sans-serif;opacity:.85;margin-top:2px}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--brand);color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header b{font-size:20px}header .who{margin-inline-start:auto;font-size:14px;opacity:.85}
-main{max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-h2{font-size:20px;margin:0 0 12px}
-label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
-input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--crema);outline-offset:1px}
-button{font:inherit;min-height:44px;padding:10px 18px;border:0;border-radius:99px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
-button.ghost{background:transparent;color:inherit;border:1px solid currentColor;font-weight:500}
-button:disabled{opacity:.5}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.tabs button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500}
-.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.msg{padding:10px 12px;border-radius:10px;margin-top:12px;font-size:15px}
-.msg.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
-.msg.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
-.alert{background:var(--bad);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:700}
-.label{border:2px dashed var(--ink);border-radius:14px;padding:20px;text-align:center;margin-top:14px}
-.label .code{font-size:clamp(34px,8vw,52px);font-weight:700;letter-spacing:.12em;direction:ltr}
-.label small{display:block;color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:start;padding:9px 6px;border-bottom:1px solid var(--line)}
-th{color:var(--mute);font-weight:500;font-size:13px}
-td.n{direction:ltr;text-align:end;white-space:nowrap}
-.code-s{direction:ltr;font-weight:700;letter-spacing:.06em;white-space:nowrap}
-.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;white-space:nowrap}
-.p-sent{background:color-mix(in srgb,var(--wood) 28%,transparent)}
-.label .seal{width:64px;height:64px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;margin:0 auto 8px;font:800 20px/1 "Baloo 2",sans-serif}
-.p-ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
-.p-bad{background:var(--bad);color:#fff}
-.empty{color:var(--mute);text-align:center;padding:18px}
-.center{max-width:420px;margin:8vh auto}
-.hide{display:none!important}
+/* VOICE: نفس تطبيق ريز بالضبط، بس بهوية سيمي
+   IDEA: لوحة باريستا داكنة دافية مثل جدار سيمي التيراكوتا
+   PICTURE: شعار Semi كبير، بطاقات كريمية، رسومات الأدوات الخطية
+   COLOUR: تيراكوتا سيمي غامق للخلفية، كريمي للبطاقات، إسبريسو للتمييز
+   TYPE: Baloo 2 للشعار، IBM Plex Sans Arabic للباقي */
+:root{--bg:#9c4a35;--bg2:#873f2c;--card:#a8543e;--card2:#b3604a;--deep:#6f3222;--line:rgba(247,236,222,.16);--cr:#f7ecde;--cr2:#ecdcc6;--tx:#f7ecde;--mut:rgba(247,236,222,.66);--esp:#2a1710;--ok:#b5c26a;--bad:#ffcfbf}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 60% at 50% 110%,rgba(42,23,16,.35),transparent 60%),radial-gradient(80% 40% at 100% 0,rgba(255,255,255,.06),transparent 70%)}
+#app{position:relative;max-width:560px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 96px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--cr);outline-offset:2px}
+.top{display:flex;align-items:flex-start;gap:10px;margin:6px 0 18px}
+.top h1{font-size:34px;line-height:1.1;margin:0}
+.top p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.top .acts{margin-inline-start:auto;display:flex;gap:10px}
+.ic{width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;position:relative;flex:none}
+.ic svg{width:24px;height:24px}
+.ic .dot{position:absolute;top:10px;inset-inline-end:12px;width:10px;height:10px;border-radius:50%;background:var(--cr);box-shadow:0 0 0 2px var(--card)}
+.sub{display:flex;align-items:center;gap:12px;margin:-18px -18px 18px;padding:calc(env(safe-area-inset-top) + 18px) 18px 16px;background:var(--deep)}
+.sub h2{margin:0;font-size:24px}
+.sub .back{width:40px;height:40px;display:grid;place-items:center}
+.sub .back svg{width:26px;height:26px}
+.sub .ic{margin-inline-start:auto;width:46px;height:46px}
+.logo{text-align:center;margin:8px 0 18px;font:800 clamp(64px,22vw,96px)/.9 "Baloo 2",sans-serif;color:var(--cr);letter-spacing:-.02em}
+.logo small{display:block;font:700 15px/1 "Baloo 2",sans-serif;letter-spacing:.04em;margin-top:2px;padding-inline-start:38%}
+.banner{background:var(--cr);color:var(--bg);border-radius:999px;height:92px;display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:26px;overflow:hidden}
+.banner i{width:52px;height:52px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--cr);font:800 13px/1 "Baloo 2",sans-serif;font-style:normal}
+.banner i:nth-child(2){border-radius:14px;background:var(--esp)}.banner i:nth-child(3){border-radius:50% 50% 8px 8px}.banner i:nth-child(4){border-radius:8px 50% 50% 8px;background:var(--esp)}
+.hello{text-align:center;margin-bottom:22px}.hello h3{font-size:30px;margin:0}.hello p{margin:2px 0 0;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;min-height:150px;display:flex;flex-direction:column}
+.stat .si{width:38px;height:38px;border-radius:10px;background:var(--cr);color:var(--bg);display:grid;place-items:center;align-self:flex-start}
+.stat .si svg{width:20px;height:20px}
+.stat b{margin-top:auto;font-size:28px;line-height:1.1}.stat b small{font-size:15px;font-weight:500}
+.stat span{color:var(--mut);font-size:14px;line-height:1.35}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cat{background:var(--cr2);color:var(--esp);border-radius:22px;padding:22px 10px;text-align:center}
+.cat .ci{width:50px;height:50px;border-radius:50%;background:var(--bg);color:var(--cr);display:grid;place-items:center;margin:0 auto 8px}
+.cat .ci svg{width:24px;height:24px}
+.cat b{display:block;font-size:20px}.cat span{color:var(--bg);font-size:15px}
+.tool{background:var(--deep);border:1px solid var(--line);border-radius:28px;padding:16px;text-align:start;display:flex;flex-direction:column;min-height:230px}
+.tool img{width:100%;height:150px;object-fit:contain;margin-bottom:auto}
+.tool .ph{height:150px;display:grid;place-items:center;font:800 40px "Baloo 2";opacity:.35}
+.tool b{font-size:22px;margin-top:8px}.tool span{color:var(--mut);font-size:14px}
+.lbl{color:var(--mut);font-size:15px;margin:0 0 6px}
+.h{font-size:22px;color:var(--mut);margin:0 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px}
+.card h4{margin:0 0 12px;font-size:20px;color:var(--mut)}
+.cream{background:var(--cr);color:var(--esp);border:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 18px;color:var(--tx);font-size:15px}
+.chip.on{background:var(--cr);color:var(--bg);border-color:var(--cr);font-weight:700}
+.chip.s{padding:4px 14px;font-size:14px}.chip.ok{background:var(--ok);color:var(--esp);border:0;font-weight:700}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.big3 div{background:var(--cr);color:var(--bg);border-radius:20px;padding:16px 14px}
+.big3 div:last-child{background:var(--esp);color:var(--cr)}
+.big3 b{display:block;font-size:clamp(26px,8vw,40px);line-height:1.1;direction:ltr;text-align:end}
+.big3 span{font-size:15px}
+.kv{display:flex;justify-content:space-between;padding:12px 0;font-size:17px}.kv span{color:var(--mut)}.kv b{direction:ltr}
+.taste{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.taste div{border:1px solid var(--line);border-radius:16px;text-align:center;padding:10px 4px}.taste b{display:block;font-size:30px}.taste span{color:var(--mut);font-size:14px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px;margin-bottom:12px;width:100%;text-align:start}
+.row .ri{width:50px;height:50px;border-radius:14px;background:var(--card2);display:grid;place-items:center;flex:none}
+.row .ri svg{width:24px;height:24px}
+.row div{flex:1}.row b{display:block;font-size:19px}.row span{color:var(--mut);font-size:14px}
+.row .chev{opacity:.7;width:20px;height:20px;transform:scaleX(-1)}
+.pill{border-radius:999px;background:var(--cr);color:var(--bg);font-weight:700;padding:10px 18px;font-size:20px;white-space:nowrap;direction:ltr}
+.pill.lo{background:var(--esp);color:var(--cr)}
+.pill.bad{background:#5d1d12;color:#fff}
+.row .pill{color:var(--bg)}.row .pill.lo{color:var(--cr)}.row .pill.bad{color:#fff}.row .badge{color:var(--cr)}.row .badge.ok{color:var(--esp)}
+.badge{border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;background:var(--esp);color:var(--cr);white-space:nowrap}
+.badge.ok{background:var(--ok);color:var(--esp)}.badge.cr{background:var(--cr);color:var(--bg)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}.sec h4{margin:0;font-size:22px;color:var(--mut)}.sec b{direction:ltr}
+label.f{display:block;color:var(--mut);font-size:15px;margin:12px 0 6px}
+input.f,select.f,textarea.f{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:16px;color:var(--tx)}
+textarea.f{min-height:110px;resize:vertical}
+input.f::placeholder{color:var(--mut)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:22px;background:var(--cr);color:var(--bg);font-weight:700;font-size:19px;margin-top:16px}
+.btn.esp{background:var(--esp);color:var(--cr)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--tx)}
+.btn:disabled{opacity:.5}
+.msg{border-radius:16px;padding:12px 14px;margin-top:12px;font-size:15px}
+.msg.ok{background:rgba(181,194,106,.25)}.msg.bad{background:#5d1d12;color:#fff}
+.alert{background:#5d1d12;color:#fff;border-radius:20px;padding:14px 16px;margin-bottom:14px;font-weight:700}
+.code{font:800 clamp(34px,10vw,48px)/1.1 "IBM Plex Sans Arabic";letter-spacing:.12em;direction:ltr;text-align:center}
+.labelc{border:2px dashed var(--esp);border-radius:22px;padding:18px;text-align:center;color:var(--esp);background:var(--cr);margin-top:14px}
+.labelc .seal{width:58px;height:58px;border-radius:50%;background:var(--bg);color:var(--cr);display:grid;place-items:center;margin:0 auto 6px;font:800 18px "Baloo 2"}
+.empty{color:var(--mut);text-align:center;padding:24px}
+.note{color:var(--mut);font-size:14px;margin:8px 0 0}
+nav.tabs{position:fixed;inset-inline:0;bottom:0;background:var(--esp);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px 6px calc(env(safe-area-inset-bottom) + 12px);z-index:5}
+nav.tabs button{width:60px;height:44px;display:grid;place-items:center;color:var(--mut)}
+nav.tabs button svg{width:30px;height:30px}
+nav.tabs button.on{color:var(--cr)}nav.tabs button.on svg{fill:currentColor;fill-opacity:.25}
+nav.tabs button.labt{width:64px;height:64px;margin-top:-30px;border-radius:50%;background:var(--cr);color:var(--bg);box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 5px var(--esp)}
+nav.tabs button.labt svg{width:30px;height:30px}nav.tabs button.labt.on{background:var(--bg);color:var(--cr)}
+.fab{position:fixed;inset-inline-start:max(18px,calc(50% - 262px));bottom:calc(env(safe-area-inset-bottom) + 92px);width:62px;height:62px;border-radius:50%;background:var(--cr);color:var(--bg);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:4}
+.fab svg{width:28px;height:28px}
+.prof{display:flex;justify-content:space-between;align-items:flex-start}
+.prof b{font-size:26px;color:var(--bg)}
+.lang{display:grid;gap:14px;margin-top:10vh}
+.center{max-width:420px;margin:0 auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:start}.tbl th{color:var(--mut);font-weight:500;font-size:13px}
 .scroll{overflow-x:auto}
-@media print{header,.tabs,.no-print,#app>*:not(#printArea){display:none!important}#printArea{display:block!important}body{background:#fff}}
+.hide{display:none!important}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:fixed;inset:0;display:block!important}}
+@media (prefers-reduced-motion:no-preference){.view{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
 </head>
 <body>
-<header><span class="logo" dir="ltr"><i>Semi</i><span><b>Semi</b><small>specialty cafe</small></span></span><span style="opacity:.85">الجودة والمخزون</span><span class="who" id="who"></span><button class="ghost hide" id="out">خروج</button></header>
-<main id="app"><p class="empty">جاري التحميل…</p></main>
+<div id="app"><p class="empty">…</p></div>
+<div id="printArea" class="hide"></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,updateDoc,addDoc,collection,onSnapshot,query,orderBy,limit,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,addDoc,deleteDoc,collection,onSnapshot,query,where,limit,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const fb=initializeApp({apiKey:"AIzaSyA6XRGkG6NZVR-54vUOWnGtCMV8XkR0gYw",authDomain:"semi-coffee.firebaseapp.com",projectId:"semi-coffee",storageBucket:"semi-coffee.firebasestorage.app",messagingSenderId:"139863445155",appId:"1:139863445155:web:c0d41f1d8d4d94f94f7916"});
 const auth=getAuth(fb),db=getFirestore(fb);
 const DOMAIN="@semi-coffee.app",ADMIN="saleh"+DOMAIN;
 const toEmail=u=>u.trim().toLowerCase()+DOMAIN,uname=e=>String(e||"").replace(DOMAIN,"");
-const ROLES={pending:"بانتظار التفعيل",barista:"باريستا",supervisor:"مشرف",owner:"المالك"};
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num=v=>Number(v).toLocaleString("ar-SA",{maximumFractionDigits:2});
-let unsubs=[];const clear=()=>{unsubs.forEach(u=>u());unsubs=[]};
-let branches=[];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 
-$("#out").onclick=()=>signOut(auth);
+/* ---------- اللغة ---------- */
+let LANG=ls.get("semi-lang");
+const EN={"الرئيسية":"Home","الوصفات":"Recipes","المخزون":"Stock","المزيد":"More","التنبيهات":"Alerts","صباح الخير،":"Good morning,","كل كوب يطلع من سيمي على المعيار نفسه":"Every Semi cup, the same standard","اختر القسم":"Choose a section","الدريب":"Drip","الإسبريسو":"Espresso","قهوة اليوم":"Coffee of the day","المياه":"Water","وصفة":"recipes","أدوات التحضير":"Brewers","اختر الطاحونة":"Choose grinder","الجرعة":"Dose","المخرج":"Yield","الريشيو":"Ratio","طابع الكوب":"Cup character","المعايرة":"Calibration","الطاحونة":"Grinder","رقم الطحنة":"Grind","الوقت المستهدف":"Target time","حرارة الماء":"Water temp","التذوق (1–10)":"Taste (1–10)","الحموضة":"Acidity","الحلاوة":"Sweetness","المرارة":"Bitterness","القوام":"Body","معتمدة":"Approved","اسم المستخدم":"Username","الرقم السري":"Password","دخول":"Sign in","حساب جديد":"New account","عندي حساب":"I have an account","الاسم":"Name","إنشاء الحساب":"Create account","حسابك بانتظار التفعيل":"Your account is pending","المرجع":"Reference","الإدارة":"Management","الحساب":"Account","المنتجات والمعايير":"Products & standards","الأجهزة والمعايرة":"Equipment & calibration","المستخدمون":"Users","الفروع":"Branches","اللغة":"Language","العربية":"العربية","English":"English","تسجيل الخروج":"Sign out","إرسال تنبيه":"Send alert","الموظفين":"Staff","المالك":"Owner","الكل":"All","العنوان":"Title","التفاصيل (اختياري)":"Details (optional)","المرسل:":"From:","الشحنات":"Shipments","استلام شحنة":"Receive","الاستهلاك":"Usage","إجمالي الكمية (كجم)":"Total (kg)","عدد الفروع":"Branches","شحنات بالطريق":"In transit","مخزون الفروع":"Branch stock","كجم":"kg","حفظ":"Save","حذف":"Delete","إضافة":"Add","قريبًا":"Soon","مختبر الوصفات":"Recipe lab"};
+const t=s=>LANG==="en"?(EN[s]||s):s;
+const applyDir=()=>{document.documentElement.lang=LANG==="en"?"en":"ar";document.documentElement.dir=LANG==="en"?"ltr":"rtl"};
+
+/* ---------- أيقونات ---------- */
+const I=(p,f)=>`<svg viewBox="0 0 24 24" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC={home:I('<path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),book:I('<path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>'),box:I('<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>'),grid:I('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),bell:I('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/>'),refresh:I('<path d="M20 12a8 8 0 1 1-2.3-5.6L20 8M20 3v5h-5"/>'),plus:I('<path d="M12 5v14M5 12h14"/>'),back:I('<path d="M5 12h14M13 6l6 6-6 6"/>'),chev:I('<path d="m9 6 6 6-6 6"/>'),flask:I('<path d="M9 3h6M10 3v6L4 20a1 1 0 0 0 1 1.5h14A1 1 0 0 0 20 20l-6-11V3M7 15h10"/>'),edit:I('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>'),trash:I('<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>'),send:I('<path d="M4 12 20 4l-4 16-4-7z"/>',0),filter:I('<path d="M3 4h18l-7 9v6l-4 2v-8z"/>'),cup:I('<path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>'),sun:I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),drop:I('<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>'),leaf:I('<path d="M5 19c0-9 6-15 15-15 0 9-6 15-15 15zM5 19l8-8"/>'),tools:I('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'),gauge:I('<path d="M12 14l4-4M3.5 17a9 9 0 1 1 17 0"/>'),users:I('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>'),pin:I('<path d="M12 21s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'),lang:I('<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-7 9M13 21l4-10 4 10M14.5 18h5"/>'),out:I('<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10"/>'),truck:I('<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7M6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1"/>'),scale:I('<path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>')};
+
+/* رسومات الأدوات (نفس ملفات تطبيق ريز المنشورة على نفس الموقع) */
+const ART={V60:"/assets/assets/brewers/v60.bffeced7c9d966b9859c48ea88f00d1c.png",Origami:"/assets/assets/brewers/origami.6175483b0a3e3215827d26a419d3a99b.png",Gabi:"/assets/assets/brewers/gabi.6d4c149b5f5eef4b13fbe8176481a7de.png",Kalita:"/assets/assets/brewers/kalita.3b3c4f8656ded73dd9f2582391b8dc03.png",Clever:"/assets/assets/brewers/clever.8dfa8c98f9a153c85a6cbf3936b9db15.png",EK43:"/assets/assets/grinders/ek43.9ded723d5ab45725ce802bcf5303ea20.png","Forté":"/assets/assets/grinders/forte.3d65dd60005300f9545013b4dbb80c76.png"};
+const CATS=[{k:"espresso",n:"الإسبريسو",i:"cup"},{k:"drip",n:"الدريب",i:"filter"},{k:"daily",n:"قهوة اليوم",i:"sun"},{k:"water",n:"المياه",i:"drop"}];
+const ROLES={pending:"بانتظار التفعيل",barista:"Barista",supervisor:"Supervisor",owner:"Owner"};
+const AUD={staff:"الموظفين",owner:"المالك",all:"الكل"};
+
+/* ---------- الحالة ---------- */
+const S={plan:null,counts:[],user:null,me:null,admin:false,role:null,tab:"home",stack:[],branches:[],recipes:[],ships:[],kgs:{},cons:[],alerts:[],users:[],products:[],devices:[]};
+let unsubs=[];const clear=()=>{unsubs.forEach(u=>u());unsubs=[]};
+const isStaff=()=>S.admin||["barista","supervisor","owner"].includes(S.role);
+const num=v=>Number(v||0).toLocaleString(LANG==="en"?"en-US":"ar-SA-u-nu-latn",{maximumFractionDigits:2});
 
 onAuthStateChanged(auth,async u=>{
-  clear();
-  if(!u){$("#who").textContent="";$("#out").classList.add("hide");return authView()}
-  $("#out").classList.remove("hide");
-  if(u.email===ADMIN){$("#who").textContent="صالح · مسؤول الجودة";return adminView()}
-  const snap=await getDoc(doc(db,"users",u.uid)).catch(()=>null);
-  const me=snap&&snap.exists()?snap.data():null;
-  $("#who").textContent=(me?.name||uname(u.email))+" · "+(ROLES[me?.role]||"");
-  if(!me||me.role==="pending")return msgView("حسابك بانتظار التفعيل","صالح بيحدد دورك وفرعك، وبعدها افتح التطبيق مرة ثانية.");
-  if(me.role==="barista")return baristaView(u,me);
-  msgView("أهلًا "+me.name,"شاشتك قيد البناء وبتكون جاهزة قريبًا.");
+  clear();S.user=u;S.stack=[];S.tab="home";
+  if(!LANG)return langView();
+  applyDir();
+  if(!u)return authView();
+  S.admin=u.email===ADMIN;
+  if(!S.admin){
+    const s=await getDoc(doc(db,"users",u.uid)).catch(()=>null);
+    S.me=s&&s.exists()?s.data():null;S.role=S.me?.role||"pending";
+    if(S.role==="pending")return pendingView();
+  }else{S.me={name:"Saleh",role:"founder"};S.role="founder"}
+  subscribe();render();
 });
 
-function msgView(t,s){app.innerHTML=`<div class="card center"><h2>${esc(t)}</h2><p>${esc(s)}</p></div>`}
+function subscribe(){
+  const on=(q,f)=>unsubs.push(onSnapshot(q,f,()=>{}));
+  on(collection(db,"branches"),s=>{S.branches=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+  on(doc(db,"settings","plan"),s=>{S.plan=s.exists()?s.data():null;render()});
+  on(collection(db,"recipes"),s=>{S.recipes=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+  const aud=S.admin?["staff","owner","all","founder"]:S.role==="owner"?["owner","all"]:["staff","all"];
+  on(query(collection(db,"alerts"),where("to","in",aud),limit(100)),s=>{S.alerts=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at?.seconds||9e9)-(a.at?.seconds||9e9));render()});
+  const br=S.role==="barista"?[where("branch","==",S.me.branch||"-")]:[];
+  on(query(collection(db,"shipments"),...br,limit(300)),s=>{S.ships=s.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.seconds||9e9)-(a.createdAt?.seconds||9e9));render()});
+  on(query(collection(db,"consumption"),...br,limit(1000)),s=>{S.cons=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+  on(query(collection(db,"counts"),...br,limit(1000)),s=>{S.counts=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+  if(S.admin){
+    on(collection(db,"shipmentKg"),s=>{S.kgs={};s.forEach(d=>S.kgs[d.id]=d.data().kg);render()});
+    on(collection(db,"users"),s=>{S.users=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+    on(collection(db,"products"),s=>{S.products=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+    on(collection(db,"devices"),s=>{S.devices=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+  }
+}
 
+/* ---------- حسابات المخزون ---------- */
+const ts=x=>x?.seconds??Date.now()/1000;
+/* المخزون = آخر جرد + المستلم بعده − المستهلك بعده */
+function stockMap(upto){
+  const ev=[];
+  for(const s of S.ships)if(s.status==="received")ev.push([ts(s.receivedAt),"+",s.branch,s.crop,Number(s.receivedKg||0)]);
+  for(const c of S.cons)ev.push([ts(c.at),"-",c.branch,c.crop,Number(c.kg||0)]);
+  for(const c of S.counts)for(const [crop,kg] of Object.entries(c.items||{}))ev.push([ts(c.at),"=",c.branch,crop,Number(kg)]);
+  ev.sort((a,b)=>a[0]-b[0]);
+  const m={};
+  for(const [t0,op,b,c,v] of ev){if(upto!=null&&t0>=upto)break;(m[b]??={})[c]??=0;m[b][c]=op==="+"?m[b][c]+v:op==="-"?m[b][c]-v:v}
+  return m;
+}
+/* فرق كل جرد عن المتوقع قبله (لصالح بس) */
+const countDiffs=c=>{const exp=stockMap(ts(c.at))[c.branch]||{};return Object.entries(c.items||{}).map(([crop,kg])=>[crop,Number(kg),exp[crop]??0])};
+
+/* ---------- دراسة الستوك (نقطة إعادة الطلب) ---------- */
+const PLAN0={lead:7,safety:3,cover:30,loss:16,crops:{"روزا برازيلي":100,"فلورا":100,"قوجي إثيوبيا":100,"لا بالما كولومبي":100,"حبحب":15}};
+const plan=()=>({...PLAN0,...(S.plan||{}),crops:{...((S.plan&&S.plan.crops)||PLAN0.crops)}});
+/* الاستهلاك الفعلي من الجرد: (المتوقع قبل الجرد − الموزون) + الاستهلاك المسجّل، آخر 14 يوم */
+function actualDaily(){
+  const since=Date.now()/1000-14*86400,used={};let first=null;
+  for(const c of S.counts){const at=ts(c.at);if(at<since)continue;first=Math.min(first??at,at);
+    const exp=stockMap(at)[c.branch]||{};for(const [crop,kg] of Object.entries(c.items||{})){const u=(exp[crop]??0)-Number(kg);if(u>0)used[crop]=(used[crop]||0)+u}}
+  for(const c of S.cons){const at=ts(c.at);if(at<since)continue;used[c.crop]=(used[c.crop]||0)+Number(c.kg||0)}
+  const days=first?Math.max(1,(Date.now()/1000-first)/86400):0;const dayset=new Set(S.counts.filter(c=>ts(c.at)>=since).map(c=>c.date));
+  return dayset.size>=3?Object.fromEntries(Object.entries(used).map(([k,v])=>[k,v/days])):{};
+}
+function planRows(){
+  const p=plan(),m=stockMap(),act=actualDaily();
+  const tot=c=>Object.values(m).reduce((a,b)=>a+(b[c]||0),0);
+  const transit=c=>S.ships.filter(s=>s.status==="sent"&&s.crop===c).reduce((a,s)=>a+(S.kgs[s.code]||0),0);
+  return Object.entries(p.crops).map(([crop,monthly])=>{
+    const planned=monthly/30,daily=act[crop]!=null?act[crop]:planned;
+    const stock=tot(crop),pos=stock+transit(crop),rop=daily*(p.lead+p.safety),days=daily>0?pos/daily:Infinity;
+    const roasted=Math.max(0,daily*(p.lead+p.cover)-pos),green=roasted/(1-p.loss/100);
+    const st=pos<=rop?"danger":pos<=daily*(p.lead+p.safety+5)?"warn":"ok";
+    return {crop,monthly,planned,daily,real:act[crop]!=null,stock,rop,days,roasted,green,st,inTransit:transit(crop)};
+  });
+}
+/* يرسل تنبيه "لك بس" مرة وحدة باليوم لكل محصول وصل الحد الخطر */
+async function reorderCheck(){
+  if(!(S.admin||S.role==="owner"||S.role==="supervisor"))return;
+  const day=new Date().toISOString().slice(0,10);
+  for(const r of planRows().filter(r=>r.st==="danger")){
+    const id="reorder_"+day+"_"+[...r.crop].map(ch=>ch.charCodeAt(0).toString(36)).join("");
+    if(S.alerts.some(a=>a.id===id)||S.sentReorder?.[id])continue;(S.sentReorder??={})[id]=1;
+    await setDoc(doc(db,"alerts",id),{title:"🚨 اعمد طلبية بن أخضر جديدة وابدأ التحميص",body:`${r.crop}: باقي ${num(r.stock)} كجم يكفي ${num(r.days)} يوم تقريبًا، والطلب والتحميص والشحن ياخذ ${plan().lead} أيام.\nاطلب تقريبًا ${num(Math.ceil(r.green))} كجم أخضر (≈ ${num(Math.ceil(r.roasted))} كجم محمّص).`,to:"founder",at:serverTimestamp()}).catch(()=>{});
+  }
+}const mismatches=()=>S.admin?S.ships.filter(s=>s.status==="received"&&S.kgs[s.code]!=null&&+(s.receivedKg-S.kgs[s.code]).toFixed(2)!==0):[];
+const unread=()=>{const seen=Number(ls.get("semi-seen")||0);return S.alerts.some(a=>(a.at?.seconds||0)*1000>seen)};
+
+/* ---------- التنقل ---------- */
+const go=(v,p={})=>{S.stack.push({v,p});render(1);scrollTo(0,0)};
+const back=()=>{S.stack.pop();render(1);scrollTo(0,0)};
+const tab=k=>{S.tab=k;S.stack=[];render(1);scrollTo(0,0)};
+
+let pend=false;
+document.addEventListener("focusout",()=>setTimeout(()=>{if(pend&&!busy()){pend=false;render()}},50));
+const busy=()=>{const a=document.activeElement;return a&&app.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
+let rcT;function render(force){
+  clearTimeout(rcT);rcT=setTimeout(reorderCheck,2500);
+  if(!S.user||!isStaff())return;
+  if(!force&&busy()){pend=true;return}
+  const top=S.stack[S.stack.length-1];
+  const html=top?VIEWS[top.v](top.p):TABS[S.tab]();
+  const tabs=[["home","home"],["recipes","book"],...(S.admin?[["lab","flask"]]:[]),["stock","box"],["more","grid"]];
+  app.innerHTML=`<div class="view">${html}</div>
+  <nav class="tabs">${tabs.map(([k,i])=>`<button class="${k==="lab"?"labt ":""}${S.tab===k&&!top?"on":""}" data-tab="${k}" aria-label="${t({home:"الرئيسية",recipes:"الوصفات",lab:"مختبر الوصفات",stock:"المخزون",more:"المزيد"}[k])}">${IC[i]}</button>`).join("")}</nav>`;
+  bind();
+}
+function bind(){
+  app.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go,JSON.parse(b.dataset.p||"{}")));
+  app.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
+  app.querySelectorAll("[data-act]").forEach(b=>b.onclick=e=>ACTS[b.dataset.act](b,e));
+  app.querySelectorAll("[data-act-change]").forEach(e=>e.onchange=()=>{S.countBr=e.value;render(1)});
+  app.querySelectorAll("form[data-form]").forEach(f=>f.onsubmit=e=>{e.preventDefault();FORMS[f.dataset.form](f,e.submitter)});
+}
+const P=o=>esc(JSON.stringify(o));
+const sub=(title,extra="")=>`<div class="sub"><button class="back" data-back aria-label="رجوع" style="${LANG==="en"?"transform:scaleX(-1)":""}">${IC.back}</button><h2>${esc(title)}</h2>${extra}</div>`;
+const bellBtn=()=>`<button class="ic" data-go="alerts" aria-label="${t("التنبيهات")}">${IC.bell}${unread()?'<i class="dot"></i>':""}</button>`;
+
+/* ---------- التبويبات ---------- */
+const TABS={
+home(){
+  const m=stockMap();const total=Object.values(m).reduce((a,b)=>a+Object.values(b).reduce((x,y)=>x+y,0),0);
+  const transit=S.ships.filter(s=>s.status==="sent").length;const bad=mismatches();
+  return `<div class="top"><div class="acts" style="margin:0">${bellBtn()}<button class="ic" data-act="refresh" aria-label="تحديث">${IC.refresh}</button></div></div>
+  <div class="logo" dir="ltr">Semi<small>specialty cafe</small></div>
+  <div class="banner" aria-hidden="true"><i>S</i><i></i><i></i><i></i></div>
+  ${(S.admin||S.role==="owner"||S.role==="supervisor")?(()=>{const d=planRows().filter(r=>r.st==="danger");return d.length?`<button class="alert" style="width:100%;text-align:start" data-go="plan">🚨 اعمد طلبية بن أخضر وابدأ التحميص: ${d.map(r=>esc(r.crop)).join("، ")}</button>`:""})():""}
+  ${bad.length?`<button class="alert" style="width:100%;text-align:start" data-tab-x data-go="ships">🚨 ${bad.length} شحنة وصلت بكمية مختلفة · اضغط للتفاصيل</button>`:""}
+  <div class="hello"><h3>${t("صباح الخير،")} ${esc(S.me?.name||"")}</h3><p>${t("كل كوب يطلع من سيمي على المعيار نفسه")}</p></div>
+  <div class="stats">
+    <div class="stat"><span class="si">${IC.scale}</span><b>${num(total)} <small>${t("كجم")}</small></b><span>${t("مخزون الفروع")}</span></div>
+    <div class="stat"><span class="si">${IC.pin}</span><b>${S.branches.length}</b><span>${t("عدد الفروع")}</span></div>
+    <div class="stat"><span class="si">${IC.truck}</span><b>${transit}</b><span>${t("شحنات بالطريق")}</span></div>
+  </div>`;
+},
+recipes(){
+  const c=k=>S.recipes.filter(r=>r.cat===k).length;
+  return `<div class="top"><div><h1>${t("الوصفات")}</h1><p>${t("اختر القسم")}</p></div><div class="acts">${S.admin?`<button class="ic" data-go="recipeForm" aria-label="إضافة وصفة">${IC.plus}</button>`:""}${bellBtn()}</div></div>
+  <div class="grid2">${CATS.map(x=>`<button class="cat" data-go="${x.k==="drip"?"brewers":"rlist"}" data-p="${P({cat:x.k})}"><span class="ci">${IC[x.i]}</span><b>${t(x.n)}</b><span>${c(x.k)} ${t("وصفة")}</span></button>`).join("")}</div>`;
+},
+stock(){
+  const m=stockMap();const f=S.stack.length?null:(S.stockF||"all");
+  const branches=[...new Set([...S.branches.map(b=>b.name),...Object.keys(m)])];
+  const total=branches.reduce((a,b)=>a+Object.values(m[b]||{}).reduce((x,y)=>x+y,0),0);
+  const last=[...S.cons.map(c=>c.at?.seconds||0),...S.ships.map(s=>s.receivedAt?.seconds||0)].sort((a,b)=>b-a)[0];
+  const hrs=last?Math.max(1,Math.round((Date.now()/1000-last)/3600)):null;const ago=hrs?(hrs<48?`<b>${hrs}</b> ساعة`:`<b>${Math.round(hrs/24)}</b> يوم`):null;
+  const shown=f==="all"?branches:branches.filter(b=>b===f);
+  const tools=[];
+  if(S.admin||S.role==="owner"||S.role==="supervisor"){const pr=planRows();const dn=pr.filter(r=>r.st==="danger").length,wn=pr.filter(r=>r.st==="warn").length;tools.push(`<button class="row" data-go="plan"><span class="ri">${IC.gauge}</span><div><b>دراسة الستوك</b><span>متى تطلب بن أخضر وتحمّص${dn?` · <b style="display:inline;font-size:14px;color:var(--bad)">${dn} خطر</b>`:wn?` · ${wn} قرّب`:" · كله آمن ✅"}</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>`)}
+  if(S.admin)tools.push(`<button class="row" data-go="ships"><span class="ri">${IC.truck}</span><div><b>${t("الشحنات")}</b><span>إنشاء كود شحنة ومتابعة الاستلام${mismatches().length?` · <b style="display:inline;font-size:14px;color:var(--bad)">${mismatches().length} فرق</b>`:""}</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>`);
+  if(S.role==="barista")tools.push(`<button class="row" data-go="receive"><span class="ri">${IC.truck}</span><div><b>${t("استلام شحنة")}</b><span>أدخل كود الملصق والوزن اللي وصلك</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>
+  <button class="row" data-go="consume"><span class="ri">${IC.scale}</span><div><b>${t("الاستهلاك")}</b><span>سجّل الكيلوات المستهلكة نهاية اليوم</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>`);
+  return `<div class="top"><div><h1>${t("المخزون")}</h1><p>البن المحمّص في فروع سيمي · حتى ${new Date().toLocaleDateString(LANG==="en"?"en-GB":"ar-SA-u-nu-latn-ca-gregory",{day:"numeric",month:"long",year:"numeric"})}</p></div><div class="acts">${bellBtn()}</div></div>
+  ${ago?`<div class="card" style="padding:14px 18px">آخر حركة على المخزون قبل ${ago}</div>`:""}
+  <div class="grid2" style="margin-bottom:14px"><div class="card cream" style="margin:0"><b style="font-size:30px;direction:ltr;display:block">${num(total)}</b><span>${t("إجمالي الكمية (كجم)")}</span></div><div class="card" style="margin:0"><b style="font-size:30px;display:block">${branches.length}</b><span style="color:var(--mut)">${t("عدد الفروع")}</span></div></div>
+  ${tools.join("")}
+  ${(S.admin||S.role==="barista")?`<div class="sec"><h4>الجرد</h4><button class="ic" style="width:46px;height:46px" data-go="count" aria-label="جرد جديد">${IC.plus}</button></div>
+  ${(()=>{const mine=S.counts.filter(c=>S.admin||c.branch===S.me?.branch).sort((a,b)=>ts(b.at)-ts(a.at)).slice(0,S.admin?6:3);
+    const today=new Date().toISOString().slice(0,10);
+    const done=S.role==="barista"&&S.counts.some(c=>c.branch===S.me?.branch&&c.date===today);
+    return (S.role==="barista"?`<div class="card" style="padding:14px 18px">${done?"✅ جرد اليوم مسجّل":"⏳ ما سجّلت جرد اليوم للحين، اضغط +"}</div>`:"")+
+    mine.map(c=>{const d=S.admin?countDiffs(c):[];const off=d.filter(([,k,e])=>Math.abs(k-e)>=0.01);
+      return `<div class="row" style="align-items:flex-start"><div><b>${esc(c.branch)}</b><span>${esc(c.date)} · ${Object.keys(c.items||{}).length} محصول</span>${S.admin&&off.length?`<span style="display:block;color:var(--bad)">${off.map(([cr,k,e])=>`${esc(cr)}: ${num(k-e)} كجم`).join(" · ")}</span>`:""}</div>${S.admin?`<span class="badge ${off.length?"":"ok"}">${off.length?off.length+" فرق":"مطابق"}</span>`:""}</div>`}).join("")})()}`:""}
+  ${branches.length>1?`<div class="chips">${["all",...branches].map(b=>`<button class="chip ${f===b?"on":""}" data-act="stockF" data-v="${esc(b)}">${b==="all"?t("الكل"):esc(b)}</button>`).join("")}</div>`:""}
+  ${shown.map(b=>{const crops=Object.entries(m[b]||{});const sum=crops.reduce((a,[,v])=>a+v,0);
+    return `<div class="sec"><h4>${esc(b)}</h4><b>${num(sum)} ${t("كجم")}</b></div>${crops.length?crops.map(([c,v])=>`<div class="row" style="justify-content:space-between"><div><b>${esc(c)}</b>${v<5?`<span>كمية محدودة</span>`:""}</div><span class="pill ${v<0?"bad":v<5?"lo":""}">${num(v)} ${t("كجم")}</span></div>`).join(""):`<p class="empty">ما فيه مخزون مسجّل.</p>`}`}).join("")||`<p class="empty">أضف الفروع من «المزيد».</p>`}`;
+},
+lab(){
+  return `<div class="top"><div><h1>${t("مختبر الوصفات")}</h1><p>لك بس · قراءات الأجهزة مقابل الوصفة المعتمدة</p></div><div class="acts">${bellBtn()}</div></div>
+  <div class="card cream"><b style="font-size:20px">${t("قريبًا")}</b><p style="margin:6px 0 0">مختبر الوصفات والكرة بننقلهم من ريز في الخطوة الجاية.</p></div>`;
+},
+more(){
+  const title=S.admin?"Founder":ROLES[S.role];
+  return `<div class="top"><div><h1>${t("المزيد")}</h1></div><div class="acts">${bellBtn()}</div></div>
+  <div class="card cream prof"><div><b>${esc(S.me?.name||"")}</b><p class="note" style="color:var(--bg)">${S.admin?"متصل بقاعدة بيانات سيمي المشتركة":esc(S.me?.branch||"")}</p></div><span class="badge" style="background:#000;color:#fff">${title}</span></div>
+  ${S.admin?`<h3 class="h">${t("المرجع")}</h3>
+  <button class="row" data-go="ref" data-p="${P({col:"products"})}"><span class="ri">${IC.leaf}</span><div><b>${t("المنتجات والمعايير")}</b><span>${S.products.length} منتج</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>
+  <button class="row" data-go="ref" data-p="${P({col:"devices"})}"><span class="ri">${IC.tools}</span><div><b>${t("الأجهزة والمعايرة")}</b><span>${S.devices.length} جهاز</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>
+  <h3 class="h">${t("الإدارة")}</h3>
+  <button class="row" data-go="users"><span class="ri">${IC.users}</span><div><b>${t("المستخدمون")}</b><span>${S.users.length} مستخدم · من يقدر يدخل التطبيق</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>
+  <button class="row" data-go="branches"><span class="ri">${IC.pin}</span><div><b>${t("الفروع")}</b><span>${S.branches.length} فرع</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>`:""}
+  <h3 class="h">${t("الحساب")}</h3>
+  <button class="row" data-act="lang"><span class="ri">${IC.lang}</span><div><b>${t("اللغة")}</b><span>${LANG==="en"?"English":"العربية"}</span></div>${IC.chev.replace("<svg",'<svg class="chev"')}</button>
+  <button class="row" data-act="out"><span class="ri">${IC.out}</span><div><b>${t("تسجيل الخروج")}</b><span>${esc(uname(S.user.email))}</span></div></button>`;
+}};
+
+/* ---------- الشاشات الفرعية ---------- */
+const VIEWS={
+alerts(){
+  ls.set("semi-seen",String(Date.now()));
+  return sub(t("التنبيهات"))+(S.admin?`<form class="card" data-form="alert"><h4 style="color:var(--tx)">${t("إرسال تنبيه")}</h4>
+  <div class="chips" role="radiogroup">${Object.entries(AUD).map(([k,v],i)=>`<button type="button" class="chip ${i?"":"on"}" data-act="aud" data-v="${k}">${t(v)}</button>`).join("")}</div><input type="hidden" name="to" value="staff">
+  <label class="f">${t("العنوان")}</label><input class="f" name="title" required>
+  <label class="f">${t("التفاصيل (اختياري)")}</label><textarea class="f" name="body"></textarea>
+  <button class="btn" id="sendBtn">إرسال ${t("للموظفين")}</button></form>`:"")+
+  (S.alerts.length?S.alerts.map(a=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><h4 style="color:var(--tx);margin:0">${esc(a.title)}</h4><span class="badge cr">${a.to==="all"?t("الكل"):a.to==="founder"?"لك بس":"لل"+t(AUD[a.to])}</span></div>
+  ${a.body?`<p style="white-space:pre-line;margin:10px 0">${esc(a.body)}</p>`:""}<p class="note">${t("المرسل:")} <b style="color:var(--tx)">Saleh</b></p>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="note">${a.at?new Date(a.at.seconds*1000).toLocaleString("ar-SA-u-nu-latn",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}):""}</span>${S.admin?`<button class="ic" style="width:46px;height:46px" data-act="delAlert" data-id="${esc(a.id)}" aria-label="${t("حذف")}">${IC.trash}</button>`:""}</div></div>`).join(""):`<p class="empty">ما فيه تنبيهات.</p>`);
+},
+brewers({cat}){
+  const rs=S.recipes.filter(r=>r.cat===cat);const names=[...new Set(rs.map(r=>r.brewer).filter(Boolean))];
+  return sub(t("الدريب"),S.admin?`<button class="ic" data-go="recipeForm" data-p="${P({cat})}">${IC.plus}</button>`:"")+`<h3 class="h">${t("أدوات التحضير")}</h3>
+  ${names.length?`<div class="grid2">${names.map(n=>`<button class="tool" data-go="grinders" data-p="${P({cat,brewer:n})}">${ART[n]?`<img src="${ART[n]}" alt="">`:`<div class="ph">${esc(n)}</div>`}<b dir="ltr">${esc(n)}</b><span>${rs.filter(r=>r.brewer===n).length} ${t("وصفة")}</span></button>`).join("")}</div>`:`<p class="empty">ما فيه وصفات دريب للحين${S.admin?"، اضغط + وأضف أول وصفة":""}.</p>`}`;
+},
+grinders({cat,brewer}){
+  const rs=S.recipes.filter(r=>r.cat===cat&&r.brewer===brewer);const gs=[...new Set(rs.map(r=>r.grinder||"—"))];
+  return sub(brewer)+`<h3 class="h">${t("اختر الطاحونة")}</h3><p class="note" style="margin:-4px 0 14px" dir="ltr">${esc(brewer)}</p>
+  <div class="grid2">${gs.map(g=>`<button class="tool" data-go="rlist" data-p="${P({cat,brewer,grinder:g})}">${ART[g]?`<img src="${ART[g]}" alt="">`:`<div class="ph">${esc(g)}</div>`}<b dir="ltr">${esc(g)}</b><span>${rs.filter(r=>(r.grinder||"—")===g).length} ${t("وصفة")}</span></button>`).join("")}</div>`;
+},
+rlist({cat,brewer,grinder}){
+  const rs=S.recipes.filter(r=>r.cat===cat&&(!brewer||r.brewer===brewer)&&(!grinder||(r.grinder||"—")===grinder));
+  const title=brewer?`${brewer} · ${grinder}`:t(CATS.find(c=>c.k===cat).n);
+  return sub(title,S.admin?`<button class="ic" data-go="recipeForm" data-p="${P({cat,brewer,grinder})}">${IC.plus}</button>`:"")+(rs.length?rs.map(r=>`<button class="row" data-go="recipe" data-p="${P({id:r.id})}"><div><b>${esc(r.title||r.crop)}</b><span>${esc(r.crop||"")} · ${num(r.dose)}g → ${num(r.out)}g</span></div>${r.approved?`<span class="badge ok">${t("معتمدة")}</span>`:""}${IC.chev.replace("<svg",'<svg class="chev"')}</button>`).join(""):`<p class="empty">ما فيه وصفات هنا للحين.</p>`);
+},
+recipe({id}){
+  const r=S.recipes.find(x=>x.id===id);if(!r)return sub("")+`<p class="empty">الوصفة انحذفت.</p>`;
+  const ratio=r.dose&&r.out?"1:"+ +(r.out/r.dose).toFixed(1):"—";
+  return sub(r.brewer?`${r.brewer} · ${r.grinder||""}`:t(CATS.find(c=>c.k===r.cat).n),S.admin?`<button class="ic" data-go="recipeForm" data-p="${P({id})}" aria-label="تعديل">${IC.edit}</button>`:"")+
+  `<div class="chips"><span class="chip on s">${t(CATS.find(c=>c.k===r.cat).n)}</span>${r.brewer?`<span class="chip s" dir="ltr">${esc(r.brewer)}</span>`:""}${r.approved?`<span class="chip ok s">${t("معتمدة")}</span>`:""}</div>
+  <h2 style="font-size:30px;line-height:1.25;margin:0">${esc(r.title||"")}</h2><p class="note" style="text-decoration:underline">${esc(r.crop||"")}</p>
+  <div class="big3"><div><b>${num(r.dose)}g</b><span>${t("الجرعة")}</span></div><div><b>${num(r.out)}g</b><span>${t("المخرج")}</span></div><div><b>${ratio}</b><span>${t("الريشيو")}</span></div></div>
+  ${r.character?`<div class="card cream"><span class="note" style="color:var(--bg)">${t("طابع الكوب")}</span><p style="font-size:21px;font-weight:700;margin:4px 0 0">${esc(r.character)}</p></div>`:""}
+  <div class="card"><h4>${t("المعايرة")}</h4>
+  ${[["الطاحونة",r.grinder],["رقم الطحنة",r.grind],["الوقت المستهدف",r.time],["حرارة الماء",r.temp?r.temp+"°م":""]].filter(x=>x[1]).map(([k,v])=>`<div class="kv"><span>${t(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>
+  ${[r.acid,r.sweet,r.bitter,r.body].some(Boolean)?`<div class="card"><h4>${t("التذوق (1–10)")}</h4><div class="taste">${[["الحموضة",r.acid],["الحلاوة",r.sweet],["المرارة",r.bitter],["القوام",r.body]].map(([k,v])=>`<div><b>${esc(v||"—")}</b><span>${t(k)}</span></div>`).join("")}</div></div>`:""}
+  ${r.steps?`<div class="card"><h4>الخطوات</h4><p style="white-space:pre-line;margin:0">${esc(r.steps)}</p></div>`:""}
+  <p class="note">رقم الطحنة نقطة بداية. المرجع الفعلي هو الوقت والمخرج، فإذا طلع خارج الوقت المستهدف عدّل الطحنة.</p>`;
+},
+recipeForm(p){
+  const r=p.id?S.recipes.find(x=>x.id===p.id)||{}:{cat:p.cat||"drip",brewer:p.brewer||"",grinder:p.grinder&&p.grinder!=="—"?p.grinder:""};
+  const F=(n,l,v,ty="text",ex="")=>`<label class="f">${l}</label><input class="f" name="${n}" type="${ty}" value="${esc(v??"")}" ${ex}>`;
+  return sub(p.id?"تعديل الوصفة":"وصفة جديدة")+`<form data-form="recipe" data-id="${esc(p.id||"")}">
+  <label class="f">القسم</label><select class="f" name="cat">${CATS.map(c=>`<option value="${c.k}" ${r.cat===c.k?"selected":""}>${c.n}</option>`).join("")}</select>
+  ${F("title","اسم الوصفة",r.title,"text","required placeholder='مثال: V60 إثيوبيا · 20 جم · سموذ'")}${F("crop","المحصول",r.crop)}
+  <div class="grid2"><div>${F("brewer","أداة التحضير",r.brewer,"text","list='brewL' dir='ltr'")}</div><div>${F("grinder","الطاحونة",r.grinder,"text","list='grL' dir='ltr'")}</div></div>
+  <datalist id="brewL">${["V60","Origami","Gabi","Kalita","Clever"].map(x=>`<option value="${x}">`).join("")}</datalist><datalist id="grL">${["EK43","Forté"].map(x=>`<option value="${x}">`).join("")}</datalist>
+  <div class="grid2"><div>${F("dose","الجرعة (جم)",r.dose,"number","step='0.1' inputmode='decimal'")}</div><div>${F("out","المخرج (جم)",r.out,"number","step='0.1' inputmode='decimal'")}</div></div>
+  <div class="grid2"><div>${F("grind","رقم الطحنة",r.grind,"text","dir='ltr'")}</div><div>${F("time","الوقت المستهدف",r.time,"text","dir='ltr' placeholder='2:30'")}</div></div>
+  ${F("temp","حرارة الماء (°م)",r.temp,"number")}${F("character","طابع الكوب",r.character)}
+  <div class="grid2"><div>${F("acid","الحموضة",r.acid,"number","min=1 max=10")}</div><div>${F("sweet","الحلاوة",r.sweet,"number","min=1 max=10")}</div><div>${F("bitter","المرارة",r.bitter,"number","min=1 max=10")}</div><div>${F("body","القوام",r.body,"number","min=1 max=10")}</div></div>
+  <label class="f">الخطوات (اختياري)</label><textarea class="f" name="steps">${esc(r.steps||"")}</textarea>
+  <label class="f" style="display:flex;gap:10px;align-items:center"><input type="checkbox" name="approved" ${r.approved?"checked":""} style="width:22px;height:22px"> وصفة معتمدة</label>
+  <button class="btn">${t("حفظ")}</button>${p.id?`<button type="button" class="btn ghost" data-act="delRecipe" data-id="${esc(p.id)}">${t("حذف")}</button>`:""}<div id="m"></div></form>`;
+},
+ships(){
+  const bad=mismatches();
+  return sub(t("الشحنات"))+(bad.length?`<div class="alert">🚨 ${bad.length} شحنة وصلت بكمية مختلفة: ${bad.map(s=>`<span dir="ltr">${esc(s.code)}</span>`).join("، ")}</div>`:"")+
+  `<form class="card" data-form="ship"><h4 style="color:var(--tx)">شحنة جديدة من المحمصة</h4>
+  ${S.branches.length?"":`<div class="msg bad">أضف الفروع أول من «المزيد ← الفروع».</div>`}
+  <label class="f">الفرع</label><select class="f" name="branch" required>${S.branches.map(b=>`<option>${esc(b.name)}</option>`).join("")}</select>
+  <label class="f">المحصول</label><input class="f" name="crop" required list="planCrops" placeholder="اختر من القائمة عشان ينحسب في دراسة الستوك"><datalist id="planCrops">${Object.keys(plan().crops).map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+  <div class="grid2"><div><label class="f">الكمية (كجم)</label><input class="f" name="kg" type="number" step="0.01" min="0.01" required inputmode="decimal"></div><div><label class="f">تاريخ التحميص</label><input class="f" name="roastDate" type="date" required value="${new Date().toISOString().slice(0,10)}"></div></div>
+  <button class="btn" ${S.branches.length?"":"disabled"}>إنشاء الكود</button><div id="m"></div></form>
+  <h3 class="h">آخر الشحنات</h3>${S.ships.length?S.ships.slice(0,60).map(s=>{const k=S.kgs[s.code];const d=s.status==="received"&&k!=null?+(s.receivedKg-k).toFixed(2):null;
+  return `<div class="row" style="flex-wrap:wrap"><div><b dir="ltr" style="letter-spacing:.06em">${esc(s.code)}</b><span>${esc(s.branch)} · ${esc(s.crop)} · مرسل ${k!=null?num(k):"—"} ${s.status==="received"?`· مستلم ${num(s.receivedKg)}`:""}</span></div>
+  <span class="pill ${s.status==="sent"?"lo":d?"bad":""}" style="font-size:15px;padding:6px 14px">${s.status==="sent"?"بالطريق":d?`فرق ${num(d)}`:"مكتمل ✓"}</span>
+  ${s.status==="sent"?`<button class="chip s" data-act="print" data-code="${esc(s.code)}">طباعة الملصق</button>`:""}</div>`}).join(""):`<p class="empty">ما فيه شحنات للحين.</p>`}`;
+},
+receive(){
+  return sub(t("استلام شحنة"))+`<form class="card" data-form="receive"><p style="margin-top:0">${esc(S.me?.branch||"")} · اكتب الكود اللي على ملصق الشحنة، ووزن البن اللي وصلك فعليًا.</p>
+  <label class="f">كود الشحنة</label><input class="f" name="code" required dir="ltr" placeholder="SM-XXXXXX" autocapitalize="characters" style="letter-spacing:.1em">
+  <label class="f">الكمية المستلمة (كجم)</label><input class="f" name="kg" type="number" step="0.01" min="0" required inputmode="decimal">
+  <button class="btn">تأكيد الاستلام</button><div id="m"></div></form>`;
+},
+count(){
+  const today=new Date().toISOString().slice(0,10);
+  const br=S.admin?(S.countBr||S.branches[0]?.name||""):S.me?.branch;
+  const crops=Object.keys(stockMap()[br]||{});
+  const prev=S.counts.find(c=>c.branch===br&&c.date===today);
+  return sub("جرد يومي")+`<form class="card" data-form="count" data-br="${esc(br)}"><p style="margin-top:0">اوزن البن الموجود فعليًا في الفرع لكل محصول، واكتب الوزن بالكيلو.</p>
+  ${S.admin?`<label class="f">الفرع</label><select class="f" name="br" data-act-change="countBr">${S.branches.map(b=>`<option ${b.name===br?"selected":""}>${esc(b.name)}</option>`).join("")}</select>`:`<p class="note">الفرع: <b style="color:var(--tx)">${esc(br)}</b></p>`}
+  <label class="f">التاريخ</label><input class="f" name="date" type="date" required value="${today}">
+  ${crops.map((c,i)=>`<label class="f" dir="auto">${esc(c)}</label><input class="f" name="k${i}" data-crop="${esc(c)}" type="number" step="0.01" min="0" required inputmode="decimal" placeholder="الوزن بالكيلو" value="${prev?.items?.[c]??""}">`).join("")||`<p class="note">ما فيه محاصيل مسجّلة في هذا الفرع، أضف محصول تحت.</p>`}
+  <label class="f">محصول إضافي (اختياري)</label><div class="grid2"><input class="f" name="xc" placeholder="اسم المحصول" dir="auto"><input class="f" name="xk" type="number" step="0.01" min="0" inputmode="decimal" placeholder="كجم"></div>
+  <button class="btn">${prev?"تحديث جرد اليوم":"حفظ الجرد"}</button><div id="m"></div></form>`;
+},
+plan(){
+  const p=plan(),rows=planRows();const lbl={danger:["خطر","bad"],warn:["قرّب","lo"],ok:["آمن",""]};
+  const sum=(k)=>rows.reduce((a,r)=>a+r[k],0);
+  return sub("دراسة الستوك")+`<div class="card cream"><b style="font-size:19px">القاعدة</b><p style="margin:6px 0 0">نقطة الطلب = الاستهلاك اليومي × (${p.lead} أيام طلب وتحميص وشحن + ${p.safety} أيام أمان). إذا نزل المخزون لها أو تحت، يجيك تنبيه: <b>اعمد طلبية بن أخضر وابدأ احمص</b>.</p></div>
+  ${rows.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:20px">${esc(r.crop)}</b><span class="pill ${lbl[r.st][1]}" style="font-size:15px;padding:5px 14px">${lbl[r.st][0]}</span></div>
+  <div class="kv"><span>المخزون الحالي (كل الفروع)</span><b>${num(r.stock)} كجم</b></div>
+  ${r.inTransit?`<div class="kv"><span>بالطريق للفروع</span><b>${num(r.inTransit)} كجم</b></div>`:""}
+  <div class="kv"><span>الاستهلاك اليومي ${r.real?"(فعلي من الجرد)":"(من الخطة)"}</span><b>${num(r.daily)} كجم</b></div>
+  <div class="kv"><span>يكفي (مع اللي بالطريق)</span><b>${r.days===Infinity?"—":num(r.days)+" يوم"}</b></div>
+  <div class="kv"><span>نقطة الطلب</span><b>${num(r.rop)} كجم</b></div>
+  ${r.st!=="ok"?`<div class="kv"><span>اطلب تقريبًا</span><b>${num(Math.ceil(r.green))} كجم أخضر</b></div>`:""}</div>`).join("")}
+  <div class="card"><h4>الإجمالي الشهري</h4><div class="kv"><span>محمّص</span><b>${num(rows.reduce((a,r)=>a+r.monthly,0))} كجم</b></div><div class="kv"><span>أخضر تقريبًا (فاقد ${p.loss}%)</span><b>${num(Math.ceil(rows.reduce((a,r)=>a+r.monthly,0)/(1-p.loss/100)))} كجم</b></div></div>
+  ${S.admin?`<form class="card" data-form="plan"><h4 style="color:var(--tx)">إعدادات الدراسة</h4>
+  <div class="grid2"><div><label class="f">أيام الطلب والتحميص والشحن</label><input class="f" name="lead" type="number" min="1" value="${p.lead}"></div><div><label class="f">أيام الأمان</label><input class="f" name="safety" type="number" min="0" value="${p.safety}"></div>
+  <div><label class="f">الطلبية تغطي (يوم)</label><input class="f" name="cover" type="number" min="7" value="${p.cover}"></div><div><label class="f">فاقد التحميص %</label><input class="f" name="loss" type="number" min="0" max="40" step="0.5" value="${p.loss}"></div></div>
+  <label class="f">الاستهلاك الشهري لكل محصول (كجم محمّص)، سطر لكل محصول: الاسم = الكمية</label><textarea class="f" name="crops" dir="auto" style="min-height:150px">${esc(Object.entries(p.crops).map(([k,v])=>k+" = "+v).join("\n"))}</textarea>
+  <button class="btn">${t("حفظ")}</button><div id="m"></div></form>`:""}
+  <p class="note">أسماء المحاصيل لازم تكون نفسها في الشحنات والجرد عشان تنحسب صح.</p>`;
+},
+consume(){
+  const crops=Object.keys(stockMap()[S.me?.branch]||{});
+  const mine=S.cons.filter(c=>c.branch===S.me?.branch).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0)).slice(0,10);
+  return sub(t("الاستهلاك"))+`<form class="card" data-form="consume"><p style="margin-top:0">نهاية كل يوم سجّل كم كيلو استهلك الفرع من كل محصول.</p>
+  <label class="f">المحصول</label><select class="f" name="crop" required>${crops.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
+  ${crops.length?"":`<p class="note">ما فيه محاصيل في مخزون فرعك، أكد استلام شحنة أول.</p>`}
+  <div class="grid2"><div><label class="f">الكمية (كجم)</label><input class="f" name="kg" type="number" step="0.01" min="0.01" required inputmode="decimal"></div><div><label class="f">التاريخ</label><input class="f" name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div></div>
+  <button class="btn" ${crops.length?"":"disabled"}>حفظ</button><div id="m"></div></form>
+  ${mine.length?`<h3 class="h">آخر التسجيلات</h3>${mine.map(c=>`<div class="row" style="justify-content:space-between"><div><b>${esc(c.crop)}</b><span>${esc(c.date)}</span></div><span class="pill lo" style="font-size:16px">${num(c.kg)} ${t("كجم")}</span></div>`).join("")}`:""}`;
+},
+users(){
+  return sub(t("المستخدمون"))+`<p class="note" style="margin-top:0">كل موظف يسجل حساب من التطبيق، وأنت تحدد دوره وفرعه هنا.</p>`+(S.users.length?S.users.map(u=>`<form class="card" data-form="user" data-id="${esc(u.id)}"><div style="display:flex;justify-content:space-between"><b style="font-size:19px">${esc(u.name)}</b><span class="note" dir="ltr">${esc(uname(u.email))}</span></div>
+  <div class="grid2"><div><label class="f">الدور</label><select class="f" name="role">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${u.role===k?"selected":""}>${v}</option>`).join("")}</select></div>
+  <div><label class="f">الفرع</label><select class="f" name="branch"><option value="">—</option>${S.branches.map(b=>`<option ${u.branch===b.name?"selected":""}>${esc(b.name)}</option>`).join("")}</select></div></div>
+  <button class="btn" style="min-height:48px">${t("حفظ")}</button></form>`).join(""):`<p class="empty">ما فيه حسابات للحين.</p>`);
+},
+branches(){
+  return sub(t("الفروع"))+`<form class="card" data-form="branch"><label class="f" style="margin-top:0">اسم الفرع</label><input class="f" name="name" required placeholder="مثال: فرع الملقا"><button class="btn">${t("إضافة")}</button></form>`+
+  S.branches.map(b=>`<div class="row"><span class="ri">${IC.pin}</span><div><b>${esc(b.name)}</b></div></div>`).join("");
+},
+ref({col}){
+  const items=S[col];const ttl=col==="products"?"المنتجات والمعايير":"الأجهزة والمعايرة";
+  return sub(t(ttl))+`<form class="card" data-form="ref" data-col="${col}"><label class="f" style="margin-top:0">${col==="products"?"المنتج":"الجهاز"}</label><input class="f" name="name" required>
+  <label class="f">${col==="products"?"المعيار":"آخر معايرة / ملاحظة"}</label><textarea class="f" name="note"></textarea><button class="btn">${t("إضافة")}</button></form>`+
+  items.map(i=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:19px">${esc(i.name)}</b><button class="chip s" data-act="delRef" data-col="${col}" data-id="${esc(i.id)}">${t("حذف")}</button></div>${i.note?`<p style="white-space:pre-line;margin:8px 0 0;color:var(--mut)">${esc(i.note)}</p>`:""}</div>`).join("");
+}};
+
+/* ---------- الأفعال ---------- */
+const ACTS={
+refresh:()=>location.reload(),
+stockF:b=>{S.stockF=b.dataset.v;render()},
+lang:()=>{LANG=LANG==="en"?"ar":"en";ls.set("semi-lang",LANG);applyDir();render()},
+out:()=>signOut(auth),
+aud:b=>{const f=b.closest("form");f.querySelectorAll("[data-act=aud]").forEach(x=>x.classList.toggle("on",x===b));f.to.value=b.dataset.v;$("#sendBtn").textContent="إرسال "+(b.dataset.v==="all"?"للكل":"لل"+AUD[b.dataset.v])},
+delAlert:b=>deleteDoc(doc(db,"alerts",b.dataset.id)),
+delRef:b=>deleteDoc(doc(db,b.dataset.col,b.dataset.id)),
+delRecipe:async b=>{await deleteDoc(doc(db,"recipes",b.dataset.id));S.stack=[];S.tab="recipes";render()},
+print:b=>{const s=S.ships.find(x=>x.code===b.dataset.code);printLabel(s,S.kgs[s.code])}
+};
+const labelHTML=(d,kg)=>`<div class="labelc"><div class="seal">Semi</div><small>${esc(d.branch)}</small><div class="code">${esc(d.code)}</div><b>${esc(d.crop)}</b><br><small>تحميص ${esc(d.roastDate)} · ${num(kg)} كجم</small></div>`;
+function printLabel(d,kg){const p=$("#printArea");p.innerHTML=labelHTML(d,kg);p.classList.remove("hide");window.print();p.classList.add("hide")}
+const val=f=>Object.fromEntries(new FormData(f));
+const say=(f,ok,txt)=>{const m=f.querySelector("#m");if(m)m.innerHTML=`<div class="msg ${ok?"ok":"bad"}">${txt}</div>`};
+
+const FORMS={
+async alert(f,b){b.disabled=true;const v=val(f);await addDoc(collection(db,"alerts"),{title:v.title.trim(),body:v.body.trim(),to:v.to,at:serverTimestamp()}).catch(()=>{});b.disabled=false;f.reset()},
+async recipe(f,b){b.disabled=true;const v=val(f);const n=k=>v[k]===""?null:Number(v[k]);
+  const d={cat:v.cat,title:v.title.trim(),crop:v.crop.trim(),brewer:v.cat==="drip"?v.brewer.trim():v.brewer.trim()||null,grinder:v.grinder.trim(),dose:n("dose"),out:n("out"),grind:v.grind.trim(),time:v.time.trim(),temp:n("temp"),character:v.character.trim(),acid:n("acid"),sweet:n("sweet"),bitter:n("bitter"),body:n("body"),steps:v.steps.trim(),approved:!!v.approved,updatedAt:serverTimestamp()};
+  try{f.dataset.id?await setDoc(doc(db,"recipes",f.dataset.id),d):await addDoc(collection(db,"recipes"),d);back()}catch{say(f,0,"ما انحفظت الوصفة.");b.disabled=false}},
+async ship(f,b){b.disabled=true;const v=val(f);
+  try{let code;do{code="SM-"+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[x%31]).join("")}while((await getDoc(doc(db,"shipments",code))).exists());
+    const d={code,branch:v.branch,crop:v.crop.trim(),roastDate:v.roastDate,status:"sent",createdAt:serverTimestamp()},kg=Number(v.kg);
+    const w=writeBatch(db);w.set(doc(db,"shipments",code),d);w.set(doc(db,"shipmentKg",code),{kg});await w.commit();
+    say(f,1,"تم إنشاء الكود ✓");f.querySelector("#m").insertAdjacentHTML("beforeend",labelHTML(d,kg)+`<button type="button" class="btn esp" id="pr">طباعة الملصق</button>`);$("#pr").onclick=()=>printLabel(d,kg);
+  }catch{say(f,0,"ما انحفظت الشحنة، حاول مرة ثانية.")}finally{b.disabled=false}},
+async receive(f,b){b.disabled=true;const v=val(f);let code=v.code.trim().toUpperCase().replace(/^SM-?/,"");code="SM-"+code;
+  try{const s=await getDoc(doc(db,"shipments",code));if(!s.exists())throw 0;
+    if(s.data().status!=="sent"){say(f,0,"هذي الشحنة مستلمة من قبل.");return}
+    await updateDoc(doc(db,"shipments",code),{status:"received",receivedKg:Number(v.kg),receivedBy:S.user.uid,receivedAt:serverTimestamp()});
+    say(f,1,"تم تسجيل الاستلام ✓ شكرًا.");f.reset();
+  }catch{say(f,0,"الكود غير صحيح أو مو تابع لفرعك.")}finally{b.disabled=false}},
+async consume(f,b){b.disabled=true;const v=val(f);
+  try{await addDoc(collection(db,"consumption"),{branch:S.me.branch,crop:v.crop,kg:Number(v.kg),date:v.date,by:S.user.uid,at:serverTimestamp()});say(f,1,"تم الحفظ ✓");f.kg.value=""}
+  catch{say(f,0,"ما انحفظ، حاول مرة ثانية.")}finally{b.disabled=false}},
+async user(f,b){b.disabled=true;const v=val(f);await updateDoc(doc(db,"users",f.dataset.id),{role:v.role,branch:v.branch}).catch(()=>{});b.textContent="تم ✓";setTimeout(()=>{b.textContent=t("حفظ");b.disabled=false},1500)},
+async count(f,b){b.disabled=true;const v=val(f);const br=S.admin?v.br:S.me.branch;const items={};
+  f.querySelectorAll("[data-crop]").forEach(i=>{if(i.value!=="")items[i.dataset.crop]=Number(i.value)});
+  if(v.xc&&v.xc.trim()&&v.xk!=="")items[v.xc.trim()]=Number(v.xk);
+  if(!Object.keys(items).length){say(f,0,"اكتب وزن محصول واحد على الأقل.");b.disabled=false;return}
+  try{await setDoc(doc(db,"counts",(br+"_"+v.date).replace(/\//g,"-")),{branch:br,date:v.date,items,by:S.user.uid,at:serverTimestamp()});say(f,1,"تم حفظ الجرد ✓");setTimeout(back,700)}
+  catch{say(f,0,"ما انحفظ الجرد، حاول مرة ثانية.")}finally{b.disabled=false}},
+async plan(f,b){b.disabled=true;const v=val(f);const crops={};
+  for(const line of v.crops.split("\n")){const [k,n]=line.split("=");if(k&&k.trim()&&n&&!isNaN(Number(n)))crops[k.trim()]=Number(n)}
+  try{await setDoc(doc(db,"settings","plan"),{lead:Number(v.lead),safety:Number(v.safety),cover:Number(v.cover),loss:Number(v.loss),crops});say(f,1,"تم الحفظ ✓")}
+  catch{say(f,0,"ما انحفظ، حاول مرة ثانية.")}finally{b.disabled=false}},
+async branch(f){await addDoc(collection(db,"branches"),{name:val(f).name.trim()});f.reset()},
+async ref(f){const v=val(f);await addDoc(collection(db,f.dataset.col),{name:v.name.trim(),note:v.note.trim(),at:serverTimestamp()});f.reset()}
+};
+
+/* ---------- البداية ---------- */
+function langView(){
+  app.innerHTML=`<div class="center"><div class="logo" dir="ltr" style="margin-top:12vh">Semi<small>specialty cafe</small></div><div class="lang">
+  <button class="btn" data-l="ar">العربية</button><button class="btn ghost" data-l="en">English</button></div></div>`;
+  app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{LANG=b.dataset.l;ls.set("semi-lang",LANG);applyDir();S.user?location.reload():authView()});
+}
 function authView(){
   let reg=false;
   const draw=()=>{
-    app.innerHTML=`<form class="card center" id="f"><h2>${reg?"حساب جديد":"تسجيل الدخول"}</h2>
-    ${reg?`<label for="nm">الاسم</label><input id="nm" required autocomplete="name">`:""}
-    <label for="em">اسم المستخدم</label><input id="em" required autocomplete="username" dir="ltr" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9._]{3,20}" title="3 إلى 20 حرف إنجليزي أو رقم (مسموح . و _)" placeholder="مثال: ahmed">
-    <label for="pw">الرقم السري</label><input id="pw" type="password" required minlength="6" placeholder="6 خانات أو أكثر" autocomplete="${reg?"new-password":"current-password"}" dir="ltr">
-    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button>${reg?"إنشاء الحساب":"دخول"}</button>
-    <button type="button" class="ghost" id="sw">${reg?"عندي حساب":"حساب جديد"}</button></div><div id="m"></div></form>`;
+    app.innerHTML=`<div class="center"><div class="logo" dir="ltr" style="margin-top:6vh">Semi<small>specialty cafe</small></div>
+    <form class="card" id="f">${reg?`<label class="f">${t("الاسم")}</label><input class="f" id="nm" required autocomplete="name">`:""}
+    <label class="f">${t("اسم المستخدم")}</label><input class="f" id="em" required autocomplete="username" dir="ltr" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9._]{3,20}" title="3 إلى 20 حرف إنجليزي أو رقم">
+    <label class="f">${t("الرقم السري")}</label><input class="f" id="pw" type="password" required minlength="6" autocomplete="${reg?"new-password":"current-password"}" dir="ltr">
+    <button class="btn">${t(reg?"إنشاء الحساب":"دخول")}</button><button type="button" class="btn ghost" id="sw">${t(reg?"عندي حساب":"حساب جديد")}</button><div id="m"></div></form></div>`;
     $("#sw").onclick=()=>{reg=!reg;draw()};
-    $("#f").onsubmit=async e=>{
-      e.preventDefault();const em=toEmail($("#em").value),pw=$("#pw").value;
-      try{
-        if(reg){const c=await createUserWithEmailAndPassword(auth,em,pw);
+    $("#f").onsubmit=async e=>{e.preventDefault();const em=toEmail($("#em").value),pw=$("#pw").value;
+      try{if(reg){const c=await createUserWithEmailAndPassword(auth,em,pw);
           if(em!==ADMIN)await setDoc(doc(db,"users",c.user.uid),{name:$("#nm").value.trim(),email:em,role:"pending",branch:"",createdAt:serverTimestamp()});
         }else await signInWithEmailAndPassword(auth,em,pw);
-      }catch(err){$("#m").innerHTML=`<div class="msg bad">${esc(authErr(err.code))}</div>`}
-    };
+      }catch(err){$("#m").innerHTML=`<div class="msg bad">${esc(authErr(err.code))}</div>`}};
   };draw();
 }
 const authErr=c=>({"auth/invalid-credential":"اسم المستخدم أو الرقم السري غير صحيح","auth/email-already-in-use":"اسم المستخدم مأخوذ، اختر غيره","auth/weak-password":"الرقم السري لازم 6 خانات أو أكثر","auth/invalid-email":"اسم المستخدم لازم يكون حروف إنجليزية أو أرقام","auth/too-many-requests":"محاولات كثيرة، انتظر شوي وحاول مرة ثانية"}[c]||"صار خطأ، حاول مرة ثانية");
-
-/* ---------- الباريستا: تأكيد الاستلام بعدّ أعمى ---------- */
-function baristaView(u,me){
-  const bName=me.branch;
-  app.innerHTML=`<form class="card" id="f"><h2>تأكيد استلام شحنة</h2><p style="color:var(--mute);margin:0">${esc(bName)} · اكتب الكود اللي على ملصق الشحنة، ووزن البن اللي وصلك فعليًا.</p>
-  <div class="row"><div><label for="cd">كود الشحنة</label><input id="cd" required dir="ltr" placeholder="SM-XXXXXX" style="text-transform:uppercase;letter-spacing:.1em"></div>
-  <div><label for="kg">الكمية المستلمة (كجم)</label><input id="kg" type="number" step="0.01" min="0" required inputmode="decimal" dir="ltr"></div></div>
-  <button style="margin-top:16px">تأكيد الاستلام</button><div id="m"></div></form>`;
-  $("#f").onsubmit=async e=>{
-    e.preventDefault();const m=$("#m"),b=e.submitter;b.disabled=true;
-    let code=$("#cd").value.trim().toUpperCase();if(!code.startsWith("SM-"))code="SM-"+code.replace(/^SM/,"");
-    try{
-      const s=await getDoc(doc(db,"shipments",code));
-      if(!s.exists())throw 0;
-      if(s.data().status!=="sent"){m.innerHTML=`<div class="msg bad">هذي الشحنة مستلمة من قبل.</div>`;return}
-      await updateDoc(doc(db,"shipments",code),{status:"received",receivedKg:Number($("#kg").value),receivedBy:u.uid,receivedAt:serverTimestamp()});
-      m.innerHTML=`<div class="msg ok">تم تسجيل الاستلام ✓ شكرًا.</div>`;e.target.reset();
-    }catch{m.innerHTML=`<div class="msg bad">الكود غير صحيح أو مو تابع لفرعك.</div>`}
-    finally{b.disabled=false}
-  };
-}
-
-/* ---------- صالح ---------- */
-function adminView(){
-  app.innerHTML=`<div id="alerts"></div><div class="tabs no-print">
-  <button data-t="ship" class="on">الشحنات</button><button data-t="team">الفريق</button><button data-t="br">الفروع</button></div>
-  <div id="tab"></div><div id="printArea" class="hide"></div>`;
-  let kgs={},ships=[];
-  unsubs.push(onSnapshot(collection(db,"branches"),s=>{branches=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
-  unsubs.push(onSnapshot(collection(db,"shipmentKg"),s=>{kgs={};s.forEach(d=>kgs[d.id]=d.data().kg);render()}));
-  unsubs.push(onSnapshot(query(collection(db,"shipments"),orderBy("createdAt","desc"),limit(100)),s=>{ships=s.docs.map(d=>d.data());render()}));
-  let tab="ship";
-  app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;app.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));draw()});
-  const state=s=>{if(s.status==="sent")return`<span class="pill p-sent">بالطريق</span>`;
-    const d=+(s.receivedKg-(kgs[s.code]??0)).toFixed(2);
-    return d===0?`<span class="pill p-ok">مكتمل ✓</span>`:`<span class="pill p-bad">فرق ${num(d)} كجم</span>`};
-  function render(){
-    const bad=ships.filter(s=>s.status==="received"&&kgs[s.code]!=null&&+(s.receivedKg-kgs[s.code]).toFixed(2)!==0);
-    $("#alerts").innerHTML=bad.length?`<div class="alert no-print">🚨 ${bad.length} شحنة وصلت بكمية مختلفة: ${bad.map(s=>`<span class="code-s">${esc(s.code)}</span>`).join("، ")}</div>`:"";
-    const sel=$("#br");
-    if(sel&&sel.options.length!==branches.length){sel.innerHTML=branches.map(b=>`<option value="${esc(b.name)}">${esc(b.name)}</option>`).join("");const btn=$("#f button");if(btn&&branches.length)btn.disabled=false}
-    if(tab==="ship")drawList();
-  }
-  function draw(){({ship:drawShip,team:drawTeam,br:drawBranches})[tab]()}
-  function drawShip(){
-    $("#tab").innerHTML=`<form class="card no-print" id="f"><h2>شحنة جديدة من المحمصة</h2>
-    ${branches.length?"":`<div class="msg bad">أضف الفروع أول من تبويب "الفروع".</div>`}
-    <div class="row"><div><label for="br">الفرع</label><select id="br" required>${branches.map(b=>`<option value="${esc(b.name)}">${esc(b.name)}</option>`).join("")}</select></div>
-    <div><label for="cr">المحصول</label><input id="cr" required placeholder="مثال: إثيوبيا جوجي"></div>
-    <div><label for="kg">الكمية (كجم)</label><input id="kg" type="number" step="0.01" min="0.01" required dir="ltr" inputmode="decimal"></div>
-    <div><label for="rd">تاريخ التحميص</label><input id="rd" type="date" required dir="ltr"></div></div>
-    <button style="margin-top:16px" ${branches.length?"":"disabled"}>إنشاء الكود</button><div id="m"></div></form>
-    <div class="card"><h2>آخر الشحنات</h2><div class="scroll" id="list"></div></div>`;
-    $("#rd").valueAsDate=new Date();
-    $("#f").onsubmit=async e=>{
-      e.preventDefault();const b=e.submitter;b.disabled=true;
-      try{
-        let code;do{code="SM-"+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[x%31]).join("")}while((await getDoc(doc(db,"shipments",code))).exists());
-        const d={code,branch:$("#br").value,crop:$("#cr").value.trim(),roastDate:$("#rd").value,status:"sent",createdAt:serverTimestamp()},kg=Number($("#kg").value);
-        const w=writeBatch(db);w.set(doc(db,"shipments",code),d);w.set(doc(db,"shipmentKg",code),{kg});await w.commit();
-        $("#m").innerHTML=labelHTML(d,kg)+`<button type="button" class="ghost" style="margin-top:10px" id="pr">طباعة الملصق</button>`;
-        $("#pr").onclick=()=>printLabel(d,kg);e.target.querySelector("#cr").value="";e.target.querySelector("#kg").value="";
-      }catch(err){$("#m").innerHTML=`<div class="msg bad">ما انحفظت الشحنة، حاول مرة ثانية.</div>`}
-      finally{b.disabled=false}
-    };
-    drawList();
-  }
-  const labelHTML=(d,kg)=>`<div class="label"><div class="seal">Semi</div><small>${esc(d.branch)}</small><div class="code">${esc(d.code)}</div><b>${esc(d.crop)}</b><small>تحميص ${esc(d.roastDate)} · ${num(kg)} كجم</small></div>`;
-  function printLabel(d,kg){const p=$("#printArea");p.innerHTML=labelHTML(d,kg);p.classList.remove("hide");window.print();p.classList.add("hide")}
-  function drawList(){
-    const l=$("#list");if(!l)return;
-    l.innerHTML=ships.length?`<table><thead><tr><th>الكود</th><th>الفرع</th><th>المحصول</th><th>المرسل</th><th>المستلم</th><th>الحالة</th></tr></thead><tbody>${ships.map(s=>`<tr>
-      <td class="code-s">${esc(s.code)}</td><td>${esc(s.branch)}</td><td>${esc(s.crop)}</td>
-      <td class="n">${kgs[s.code]!=null?num(kgs[s.code]):"—"}</td><td class="n">${s.receivedKg!=null?num(s.receivedKg):"—"}</td><td>${state(s)}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">ما فيه شحنات للحين.</p>`;
-  }
-  function drawTeam(){
-    $("#tab").innerHTML=`<div class="card"><h2>الفريق</h2><p style="color:var(--mute);margin-top:0">كل موظف يسجل حساب من التطبيق، وأنت تحدد دوره وفرعه هنا.</p><div class="scroll" id="tm"><p class="empty">جاري التحميل…</p></div></div>`;
-    const un=onSnapshot(collection(db,"users"),s=>{
-      const t=$("#tm");if(!t)return un();
-      t.innerHTML=s.empty?`<p class="empty">ما فيه حسابات للحين.</p>`:`<table><thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>الدور</th><th>الفرع</th><th></th></tr></thead><tbody>${s.docs.map(d=>{const u=d.data();return`<tr data-id="${esc(d.id)}">
-      <td>${esc(u.name)}</td><td dir="ltr">${esc(uname(u.email))}</td>
-      <td><select class="r">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${u.role===k?"selected":""}>${v}</option>`).join("")}</select></td>
-      <td><select class="b"><option value="">—</option>${branches.map(b=>`<option ${u.branch===b.name?"selected":""}>${esc(b.name)}</option>`).join("")}</select></td>
-      <td><button class="sv">حفظ</button></td></tr>`}).join("")}</tbody></table>`;
-      t.querySelectorAll(".sv").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr");b.disabled=true;
-        await updateDoc(doc(db,"users",tr.dataset.id),{role:tr.querySelector(".r").value,branch:tr.querySelector(".b").value}).catch(()=>{});b.textContent="تم ✓";setTimeout(()=>{b.textContent="حفظ";b.disabled=false},1500)});
-    });unsubs.push(un);
-  }
-  function drawBranches(){
-    $("#tab").innerHTML=`<form class="card" id="f"><h2>الفروع</h2><div style="display:flex;gap:10px"><input id="bn" required placeholder="اسم الفرع"><button>إضافة</button></div>
-    <ul id="bl" style="padding-inline-start:20px;margin-bottom:0">${branches.map(b=>`<li>${esc(b.name)}</li>`).join("")||`<li class="empty" style="list-style:none">أضف فروع سيمي الثلاثة.</li>`}</ul></form>`;
-    $("#f").onsubmit=async e=>{e.preventDefault();await addDoc(collection(db,"branches"),{name:$("#bn").value.trim()});setTimeout(drawBranches,300)};
-  }
-  draw();
-}
+function pendingView(){app.innerHTML=`<div class="center"><div class="logo" dir="ltr" style="margin-top:12vh">Semi<small>specialty cafe</small></div><div class="card cream"><b style="font-size:20px">${t("حسابك بانتظار التفعيل")}</b><p style="margin:6px 0 0">صالح بيحدد دورك وفرعك، وبعدها افتح التطبيق مرة ثانية.</p></div><button class="btn ghost" id="o">${t("تسجيل الخروج")}</button></div>`;$("#o").onclick=()=>signOut(auth)}
 </script>
 </body>
 </html>
