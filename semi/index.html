@@ -201,12 +201,15 @@ function subscribe(){
 
 /* ---------- حسابات المخزون ---------- */
 const ts=x=>x?.seconds??Date.now()/1000;
+/* توحيد أسماء المحاصيل: الاسم المختصر (روزا) يرجع للاسم المعتمد (روزا برازيلي) */
+const canon=c=>{c=String(c||"").trim();const ks=Object.keys(plan().crops);return ks.includes(c)?c:ks.find(k=>k.startsWith(c+" ")||c.startsWith(k+" "))||c};
+const normItems=it=>{const o={},alias={};for(const [c,k] of Object.entries(it||{})){const n=canon(c);if(n!==c){o[n]=k;alias[n]=1}else if(!alias[n])o[n]=k}return o};
 /* المخزون = آخر جرد + المستلم بعده − المستهلك بعده */
 function stockMap(upto){
   const ev=[];
-  for(const s of S.ships)if(s.status==="received")ev.push([ts(s.receivedAt),"+",s.branch,s.crop,Number(s.receivedKg||0)]);
-  for(const c of S.cons)ev.push([ts(c.at),"-",c.branch,c.crop,Number(c.kg||0)]);
-  for(const c of S.counts)for(const [crop,kg] of Object.entries(c.items||{}))ev.push([ts(c.at),"=",c.branch,crop,Number(kg)]);
+  for(const s of S.ships)if(s.status==="received")ev.push([ts(s.receivedAt),"+",s.branch,canon(s.crop),Number(s.receivedKg||0)]);
+  for(const c of S.cons)ev.push([ts(c.at),"-",c.branch,canon(c.crop),Number(c.kg||0)]);
+  for(const c of S.counts)for(const [crop,kg] of Object.entries(normItems(c.items)))ev.push([ts(c.at),"=",c.branch,crop,Number(kg)]);
   ev.sort((a,b)=>a[0]-b[0]);
   const m={};
   for(const [t0,op,b,c,v] of ev){if(upto!=null&&t0>=upto)break;(m[b]??={})[c]??=0;m[b][c]=op==="+"?m[b][c]+v:op==="-"?m[b][c]-v:v}
@@ -219,7 +222,7 @@ function shares(){
   return Object.fromEntries(brs.map(b=>[b,tot>0?(kg[b]||0)/tot:1/brs.length]));
 }
 /* فرق كل جرد عن المتوقع قبله (لصالح بس) */
-const countDiffs=c=>{const exp=stockMap(ts(c.at))[c.branch]||{};return Object.entries(c.items||{}).map(([crop,kg])=>[crop,Number(kg),exp[crop]??0])};
+const countDiffs=c=>{const exp=stockMap(ts(c.at))[c.branch]||{};return Object.entries(normItems(c.items)).map(([crop,kg])=>[crop,Number(kg),exp[crop]??0])};
 
 /* ---------- دراسة الستوك (نقطة إعادة الطلب) ---------- */
 const PLAN0={lead:7,safety:3,cover:30,loss:16,crops:{"روزا برازيلي":100,"فلورا":100,"قوجي إثيوبيا":100,"لا بالما كولومبي":100,"حبحب":15}};
@@ -228,15 +231,15 @@ const plan=()=>({...PLAN0,...(S.plan||{}),crops:{...((S.plan&&S.plan.crops)||PLA
 function actualDaily(){
   const since=Date.now()/1000-14*86400,used={};let first=null;
   for(const c of S.counts){const at=ts(c.at);if(at<since)continue;first=Math.min(first??at,at);
-    const exp=stockMap(at)[c.branch]||{};for(const [crop,kg] of Object.entries(c.items||{})){const u=(exp[crop]??0)-Number(kg);if(u>0)used[crop]=(used[crop]||0)+u}}
-  for(const c of S.cons){const at=ts(c.at);if(at<since)continue;used[c.crop]=(used[c.crop]||0)+Number(c.kg||0)}
+    const exp=stockMap(at)[c.branch]||{};for(const [crop,kg] of Object.entries(normItems(c.items))){const u=(exp[crop]??0)-Number(kg);if(u>0)used[crop]=(used[crop]||0)+u}}
+  for(const c of S.cons){const at=ts(c.at);if(at<since)continue;used[canon(c.crop)]=(used[canon(c.crop)]||0)+Number(c.kg||0)}
   const days=first?Math.max(1,(Date.now()/1000-first)/86400):0;const dayset=new Set(S.counts.filter(c=>ts(c.at)>=since).map(c=>c.date));
   return dayset.size>=3?Object.fromEntries(Object.entries(used).map(([k,v])=>[k,v/days])):{};
 }
 function planRows(){
   const p=plan(),m=stockMap(),act=actualDaily();
   const tot=c=>Object.values(m).reduce((a,b)=>a+(b[c]||0),0);
-  const transit=c=>S.ships.filter(s=>s.status==="sent"&&s.crop===c).reduce((a,s)=>a+(S.kgs[s.code]||0),0);
+  const transit=c=>S.ships.filter(s=>s.status==="sent"&&canon(s.crop)===c).reduce((a,s)=>a+(S.kgs[s.code]||0),0);
   return Object.entries(p.crops).map(([crop,monthly])=>{
     const planned=monthly/30,daily=act[crop]!=null?act[crop]:planned;
     const stock=tot(crop),pos=stock+transit(crop),rop=daily*(p.lead+p.safety),days=daily>0?pos/daily:Infinity;
@@ -332,7 +335,7 @@ stock(){
     const done=S.role==="barista"&&S.counts.some(c=>c.branch===S.me?.branch&&c.date===today);
     return (S.role==="barista"?`<div class="card" style="padding:14px 18px">${done?"✅ جرد اليوم مسجّل":"⏳ ما سجّلت جرد اليوم للحين، اضغط +"}</div>`:"")+
     mine.map(c=>{const d=S.admin?countDiffs(c):[];const off=d.filter(([,k,e])=>Math.abs(k-e)>=0.01);
-      return `<div class="row" style="align-items:flex-start"><div><b>${esc(c.branch)}</b><span>${esc(c.date)} · ${Object.keys(c.items||{}).length} محصول</span>${S.admin&&off.length?`<span style="display:block;color:var(--bad)">${off.map(([cr,k,e])=>`${esc(cr)}: ${num(k-e)} كجم`).join(" · ")}</span>`:""}</div>${S.admin?`<span class="badge ${off.length?"":"ok"}">${off.length?off.length+" فرق":"مطابق"}</span>`:""}</div>`}).join("")})()}`:""}
+      return `<div class="row" style="align-items:flex-start"><div><b>${esc(c.branch)}</b><span>${esc(c.date)} · ${Object.keys(normItems(c.items)).length} محصول</span>${S.admin&&off.length?`<span style="display:block;color:var(--bad)">${off.map(([cr,k,e])=>`${esc(cr)}: ${num(k-e)} كجم`).join(" · ")}</span>`:""}</div>${S.admin?`<span class="badge ${off.length?"":"ok"}">${off.length?off.length+" فرق":"مطابق"}</span>`:""}</div>`}).join("")})()}`:""}
   ${branches.length>1?`<div class="chips">${["all",...branches].map(b=>`<button class="chip ${f===b?"on":""}" data-act="stockF" data-v="${esc(b)}">${b==="all"?t("الكل"):esc(b)}</button>`).join("")}</div>`:""}
   ${shown.map(b=>{const crops=Object.entries(m[b]||{});const sum=crops.reduce((a,[,v])=>a+v,0);
     return `<div class="sec"><h4>${esc(b)}</h4><b>${num(sum)} ${t("كجم")}</b></div>${crops.length?crops.map(([c,v])=>`<div class="row" style="justify-content:space-between"><div><b>${esc(c)}</b>${v<5?`<span>كمية محدودة</span>`:""}</div><span class="pill ${v<0?"bad":v<5?"lo":""}">${num(v)} ${t("كجم")}</span></div>`).join(""):`<p class="empty">ما فيه مخزون مسجّل.</p>`}`}).join("")||`<p class="empty">أضف الفروع من «المزيد».</p>`}`;
@@ -443,7 +446,7 @@ count(){
   return sub("جرد يومي")+`<form class="card" data-form="count" data-br="${esc(br)}"><p style="margin-top:0">اوزن البن الموجود فعليًا في الفرع لكل محصول، واكتب الوزن بالكيلو.</p>
   ${S.admin?`<label class="f">الفرع</label><select class="f" name="br" data-act-change="countBr">${S.branches.map(b=>`<option ${b.name===br?"selected":""}>${esc(b.name)}</option>`).join("")}</select>`:`<p class="note">الفرع: <b style="color:var(--tx)">${esc(br)}</b></p>`}
   <label class="f">التاريخ</label><input class="f" name="date" type="date" required value="${today}">
-  ${crops.map((c,i)=>`<label class="f" dir="auto">${esc(c)}</label><input class="f" name="k${i}" data-crop="${esc(c)}" type="number" step="0.01" min="0" ${c in have?"required":""} inputmode="decimal" placeholder="${c in have?"الوزن بالكيلو":"اتركه فاضي إذا ما عندك منه"}" value="${prev?.items?.[c]??""}">`).join("")}
+  ${crops.map((c,i)=>`<label class="f" dir="auto">${esc(c)}</label><input class="f" name="k${i}" data-crop="${esc(c)}" type="number" step="0.01" min="0" ${c in have?"required":""} inputmode="decimal" placeholder="${c in have?"الوزن بالكيلو":"اتركه فاضي إذا ما عندك منه"}" value="${normItems(prev?.items)[c]??""}">`).join("")}
   <button class="btn">${prev?"تحديث جرد اليوم":"حفظ الجرد"}</button><div id="m"></div></form>`;
 },
 plan(){
