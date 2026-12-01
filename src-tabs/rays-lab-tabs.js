@@ -7,10 +7,10 @@
   var STOCK = ['الستوك', 'المخزون', 'Stock', 'Inventory'], MORE = ['المزيد', 'More'];
   var en = function () { return (window.__RAYS_LANG || document.documentElement.lang) === 'en'; };
   var TABS = [
-    { id: 'factory', href: '/factory/', rpc: 'can_factory', ar: 'المصنع', en: 'Factory',
-      icon: '<path d="M3 21V10l5 3V10l5 3V6l8 4v11z"/><path d="M7 17h2M12 17h2M17 17h2"/>' },
-    { id: 'lab', href: '/lab/', rpc: 'is_admin', ar: 'المختبر', en: 'Lab',
-      icon: '<path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/><path d="M7 15h10"/>' }
+    { id: 'factory', href: '/factory/', rpc: 'can_factory', ar: 'مختبر التحميص', en: 'Roasting Lab',
+      icon: '<path d="M9 2h5l-1.3 3h-2.4z"/><rect x="3.5" y="5.5" width="15" height="8.5" rx="4.25"/><circle cx="7.5" cy="9.75" r="1.8"/><path d="M18.5 8H21V3"/><path d="M8 14v3M15 14v5"/><ellipse cx="8.5" cy="19.5" rx="5" ry="1.7"/>' },
+    { id: 'lab', href: '/lab/', rpc: 'is_admin', ar: 'مختبر التذوق والمعايرة', en: 'Tasting & Calibration Lab',
+      icon: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.4"/><path d="M7.6 7.2A6 6 0 0 1 11 5.6"/>' }
   ];
   var allow = { factory: false, lab: false };
   var css = document.createElement('style');
@@ -49,31 +49,42 @@
     if (r.height > 140 || r.bottom < innerHeight * 0.75) return null;
     return { bar: bar, stock: childOf(bar, s) };
   }
-  function labelOf(item) {
-    var ls = item.querySelectorAll('div,span');
-    for (var i = 0; i < ls.length; i++) if (!ls[i].children.length && (ls[i].textContent || '').trim()) return ls[i];
-    return null;
+  function leaves(item) {
+    return Array.prototype.filter.call(item.querySelectorAll('div,span'), function (e) { return !e.children.length && (e.textContent || '').trim(); });
   }
-  function template(bar) {
-    var kids = Array.prototype.filter.call(bar.children, function (c) { return !c.hasAttribute('data-rays-tab') && labelOf(c); });
+  function isGlyph(e) { return (e.textContent || '').trim().length <= 2; }
+  function glyphOf(item) { var l = leaves(item); for (var i = 0; i < l.length; i++) if (isGlyph(l[i])) return l[i]; return null; }
+  function tabs(bar) {
+    return Array.prototype.filter.call(bar.children, function (c) { return !c.hasAttribute('data-rays-tab') && leaves(c).length; });
+  }
+  function idleColor(bar) {
     var count = {}, pick = null, best = 0;
-    kids.forEach(function (c) { var col = getComputedStyle(labelOf(c)).color; count[col] = (count[col] || 0) + 1; });
+    tabs(bar).forEach(function (c) { var g = glyphOf(c) || leaves(c)[0]; var col = getComputedStyle(g).color; count[col] = (count[col] || 0) + 1; });
     for (var col in count) if (count[col] > best) { best = count[col]; pick = col; }
-    for (var i = 0; i < kids.length; i++) if (getComputedStyle(labelOf(kids[i])).color === pick) return kids[i];
-    return kids[0];
+    return pick;
   }
-  function build(tpl, tb) {
-    var n = tpl.cloneNode(true), lab = labelOf(n), col = getComputedStyle(labelOf(tpl)).color;
+  function template(bar, col) {
+    var k = tabs(bar);
+    for (var i = 0; i < k.length; i++) { var g = glyphOf(k[i]) || leaves(k[i])[0]; if (getComputedStyle(g).color === col) return k[i]; }
+    return k[0];
+  }
+  function build(tpl, tb, col) {
+    var n = tpl.cloneNode(true), name = en() ? tb.en : tb.ar;
     n.setAttribute('data-rays-tab', tb.id);
-    ['aria-selected', 'aria-current', 'tabindex', 'id'].forEach(function (a) { n.removeAttribute(a); });
-    n.setAttribute('role', 'link'); n.setAttribute('aria-label', en() ? tb.en : tb.ar);
+    ['aria-selected', 'aria-current', 'tabindex', 'id', 'href'].forEach(function (a) { n.removeAttribute(a); });
+    n.setAttribute('role', 'link'); n.setAttribute('aria-label', name); n.setAttribute('title', name);
     n.style.cursor = 'pointer';
-    lab.textContent = en() ? tb.en : tb.ar;
-    var old = n.querySelector('svg, img'), sz = 24;
-    var ref = tpl.querySelector('svg, img'); if (ref) { var rr = ref.getBoundingClientRect(); if (rr.width) sz = Math.round(rr.width); }
-    var svg = '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + tb.icon + '</svg>';
-    var wrap = document.createElement('span'); wrap.innerHTML = svg; var ic = wrap.firstChild;
-    if (old) old.parentNode.replaceChild(ic, old); else lab.parentNode.insertBefore(ic, lab);
+    var src = leaves(tpl), dst = leaves(n), done = false;
+    for (var i = 0; i < dst.length; i++) {
+      if (isGlyph(src[i]) && !done) {
+        var fs = Math.round(parseFloat(getComputedStyle(src[i]).fontSize)) || 24;
+        var w = document.createElement('span');
+        w.innerHTML = '<svg width="' + fs + '" height="' + fs + '" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block">' + tb.icon + '</svg>';
+        dst[i].textContent = ''; dst[i].appendChild(w.firstChild); done = true;
+      } else if (!isGlyph(src[i])) dst[i].textContent = name;
+    }
+    var olds = n.querySelectorAll('svg:not([viewBox="0 0 24 24"]), img');
+    if (!done && olds[0]) { var w2 = document.createElement('span'); w2.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + tb.icon + '</svg>'; olds[0].parentNode.replaceChild(w2.firstChild, olds[0]); }
     n.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); location.href = tb.href; }, true);
     return n;
   }
@@ -82,11 +93,11 @@
     var hidden = (locked && locked.display === 'flex') || (lp && lp.display === 'flex');
     var f = hidden ? null : findBar();
     if (!f) { document.documentElement.classList.remove('rays-tabs-ok'); return; }
-    var after = f.stock;
+    var after = f.stock, col = idleColor(f.bar);
     TABS.forEach(function (tb) {
       var cur = f.bar.querySelector(':scope > [data-rays-tab="' + tb.id + '"]');
       if (!allow[tb.id]) { if (cur) cur.remove(); return; }
-      if (!cur) cur = build(template(f.bar), tb);
+      if (!cur) cur = build(template(f.bar, col), tb, col);
       if (after.nextSibling !== cur) f.bar.insertBefore(cur, after.nextSibling);
       after = cur;
     });
