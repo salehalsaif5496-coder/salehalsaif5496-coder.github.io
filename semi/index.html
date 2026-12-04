@@ -123,6 +123,51 @@ nav.tabs button.labt svg{width:30px;height:30px}nav.tabs button.labt.on{backgrou
 .tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl td,.tbl th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:start}.tbl th{color:var(--mut);font-weight:500;font-size:11px}
 .scroll{overflow-x:auto}
 .hide{display:none!important}
+/* ---------- مختبر الوصفات والكرة (منقول من ريز) ---------- */
+.lseg{display:flex;gap:6px;margin:0 0 14px;background:var(--deep);border:1px solid var(--line);border-radius:999px;padding:4px}
+.lseg button{flex:1;border-radius:999px;padding:9px 4px;color:var(--mut);font-weight:600;font-size:14px}
+.lseg button.on{background:var(--cr);color:var(--bg)}
+.lab select.f,.lab input.f{padding:11px 12px;border-radius:14px}
+.lab .m{display:grid;grid-template-columns:1fr 92px 62px;gap:6px;align-items:center;margin-bottom:7px}
+.lab .m .n{font-size:14px}.lab .m .n small{display:block;font-size:11px;color:var(--mut)}
+.lab .m input{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:10px 6px;font-size:16px;direction:ltr;text-align:center;color:var(--tx)}
+.lab .m input.tol{font-size:14px;background:rgba(0,0,0,.18)}
+.lab .m.calc input{background:transparent;border-style:dashed}
+.lab .grp{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.lab .grp:first-child{border:0;padding:0;margin:0}
+.lab .grp h3{font-size:14px;margin:0 0 6px;color:var(--mut);font-weight:600}
+.lab .hint{font-size:13px;color:var(--mut);line-height:1.6}
+.lab textarea{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:70px;color:var(--tx);font-size:16px}
+.lab .vt{width:100%;border-collapse:collapse;font-size:13.5px}
+.lab .vt th{color:var(--mut);font-weight:600;font-size:12px;text-align:start;padding:6px 4px;border-bottom:1px solid var(--line)}
+.lab .vt td{padding:8px 4px;border-bottom:1px solid var(--line)}.lab .vt td.num{direction:ltr;text-align:center}
+.lch{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.c-ok{background:var(--ok);color:var(--esp)}.c-lo{background:#cfe3f5;color:var(--esp)}.c-hi{background:#5d1d12;color:#fff}
+.lsum{display:flex;gap:8px;margin:8px 0 10px}.lsum div{flex:1;text-align:center;border-radius:14px;padding:10px 4px;font-size:12px}.lsum b{display:block;font-size:22px}
+.ltip{border-inline-start:3px solid var(--cr);padding:6px 10px;margin:6px 0;background:rgba(0,0,0,.14);border-radius:8px;font-size:13.5px;line-height:1.6}
+.lhist{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:start}.lhist:last-child{border:0}
+.ldev{border-bottom:1px solid var(--line);padding:12px 0}.ldev:last-child{border:0}
+.ldev b{font-size:15px}.ldev .w{font-size:13px;color:var(--mut);margin:4px 0;line-height:1.6}
+.ldev ul{margin:4px 0 0;padding-inline-start:18px;font-size:13.5px;line-height:1.7}
+.ldev label{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px;color:var(--mut)}
+.ldev input[type=checkbox]{width:18px;height:18px;accent-color:var(--cr)}
+.ltier{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:1px 8px;margin-inline-start:6px;color:var(--mut)}
+svg.lsp{width:100%;height:46px;display:block}
+.orbwrap{display:flex;justify-content:center;margin:4px 0 2px}
+#orbCv{width:min(320px,82vw);height:min(320px,82vw);display:block}
+.orbpct{text-align:center;margin-top:-4px}.orbpct b{font-size:30px;display:block;direction:ltr}
+.lsteps{display:flex;gap:4px;margin:10px 0 12px}.lsteps i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.lsteps i.done{background:var(--ok)}.lsteps i.cur{background:var(--cr)}
+.lreq{color:var(--cr);font-size:11px}
+.lfix{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.lfix:last-child{border:0}
+.lfix .n{flex:none;width:24px;height:24px;border-radius:12px;background:var(--cr);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.lfix .tx{font-size:13.5px;line-height:1.65}
+.lnav{display:flex;gap:8px}.lnav .btn{min-height:50px}
+body.orbmode,html:has(body.orbmode){background:#000}
+body.orbmode::before{display:none}
+body.orbmode .card{background:#0B0B0B;border-color:rgba(255,255,255,.10)}
+body.orbmode .lseg,body.orbmode .lab .m input,body.orbmode .lab textarea,body.orbmode select.f{background:#111;border-color:rgba(255,255,255,.12)}
+body.orbmode nav.tabs{background:#000}body.orbmode nav.tabs button.labt{box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 5px #000}
+body.orbmode .lseg button.on{background:#f7ecde;color:#000}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:fixed;inset:0;display:block!important}}
 @media (prefers-reduced-motion:no-preference){.view{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
@@ -277,18 +322,20 @@ const back=()=>{S.stack.pop();render(1);scrollTo(0,0)};
 const tab=k=>{S.tab=k;S.stack=[];render(1);scrollTo(0,0)};
 
 let pend=false;
-document.addEventListener("focusout",()=>setTimeout(()=>{if(pend&&!busy()){pend=false;render()}},50));
+document.addEventListener("focusout",()=>setTimeout(()=>{if(pend&&!busy()){pend=false;render()}if(S.tab==="lab"&&!busy())LAB.focusout()},50));
 const busy=()=>{const a=document.activeElement;return a&&app.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
 let rcT;function render(force){
   clearTimeout(rcT);rcT=setTimeout(reorderCheck,2500);
   if(!S.user||!isStaff())return;
   if(!force&&busy()){pend=true;return}
   const top=S.stack[S.stack.length-1];
+  if(!force&&!top&&S.tab==="lab"&&document.getElementById("labRoot")){LAB.sync();return}
   const html=top?VIEWS[top.v](top.p):TABS[S.tab]();
   const tabs=[["home","home"],["recipes","book"],...(S.admin?[["lab","flask"]]:[]),["stock","box"],["more","grid"]];
   app.innerHTML=`<div class="view">${html}</div>
   <nav class="tabs">${tabs.map(([k,i])=>`<button class="${k==="lab"?"labt ":""}${S.tab===k&&!top?"on":""}" data-tab="${k}" aria-label="${t({home:"الرئيسية",recipes:"الوصفات",lab:"مختبر الوصفات",stock:"المخزون",more:"المزيد"}[k])}">${IC[i]}</button>`).join("")}</nav>`;
   bind();
+  if(S.tab==="lab"&&!top)LAB.mount();else LAB.leave();
 }
 function bind(){
   app.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
@@ -352,8 +399,8 @@ stock(){
     return `<div class="sec"><h4>${esc(b)}</h4><b>${num(sum)} ${t("كجم")}</b></div>${crops.length?crops.map(([c,v])=>`<div class="row" style="justify-content:space-between"><div><b>${esc(c)}</b>${v<5?`<span>كمية محدودة</span>`:""}</div><span class="pill ${v<0?"bad":v<5?"lo":""}">${num(v)} ${t("كجم")}</span></div>`).join(""):`<p class="empty">ما فيه مخزون مسجّل.</p>`}`}).join("")||`<p class="empty">أضف الفروع من «المزيد».</p>`}`;
 },
 lab(){
-  return `<div class="top"><div><h1>${t("مختبر الوصفات")}</h1><p>لك بس · قراءات الأجهزة مقابل الوصفة المعتمدة</p></div><div class="acts">${bellBtn()}</div></div>
-  <div class="card cream"><b style="font-size:17px">${t("قريبًا")}</b><p style="margin:6px 0 0">مختبر الوصفات والكرة بننقلهم من ريز في الخطوة الجاية.</p></div>`;
+  return `<div class="top"><div><h1>${t("مختبر الوصفات")}</h1><p>لك بس · قراءات الأجهزة مقابل الكوب المعتمد</p></div><div class="acts">${bellBtn()}</div></div>
+  <div id="labRoot"></div>`;
 },
 more(){
   const title=S.admin?"Founder":ROLES[S.role];
@@ -569,6 +616,337 @@ async opening(f,b){b.disabled=true;const sh=shares(),day=new Date().toISOString(
 async branch(f){await addDoc(collection(db,"branches"),{name:val(f).name.trim()});f.reset()},
 async ref(f){const v=val(f);await addDoc(collection(db,f.dataset.col),{name:v.name.trim(),note:v.note.trim(),at:serverTimestamp()});f.reset()}
 };
+
+/* ---------- مختبر الوصفات والكرة (منقول من مختبر مقهى ريز) ---------- */
+const LAB=(()=>{
+const G=[
+ {id:"water",t:"ماء الفرع",m:[
+  {k:"water_tds",n:"TDS الماء",u:"ppm",tol:15,st:1,dev:"tdsw"},
+  {k:"gh",n:"العسر الكلي (GH)",u:"ppm CaCO₃",tol:15,st:1,dev:"ghkh"},
+  {k:"kh",n:"القلوية (KH)",u:"ppm CaCO₃",tol:10,st:1,dev:"ghkh"},
+  {k:"water_ph",n:"pH الماء",u:"",tol:0.3,st:0.1,dev:"ph"},
+  {k:"water_temp",n:"حرارة ماء التحضير",u:"°م",tol:1,st:0.5,dev:"therm"}]},
+ {id:"brew",t:"التحضير",m:[
+  {k:"dose",n:"وزن البن",u:"جم",tol:0.3,st:0.1,dev:"scale"},
+  {k:"water_in",n:"ماء التحضير",u:"جم",tol:5,st:1,dev:"scale"},
+  {k:"beverage",n:"وزن المشروب بالكوب",u:"جم",tol:5,st:1,dev:"scale"},
+  {k:"time",n:"وقت التحضير",u:"ثانية",tol:15,st:1,dev:"scale"},
+  {k:"grind",n:"درجة الطحن",u:"",tol:0.25,st:0.25,dev:"grinder"}]},
+ {id:"cup",t:"الكوب",m:[
+  {k:"brew_tds",n:"TDS الكوب",u:"%",tol:0.05,st:0.01,dev:"refr"},
+  {k:"ey",n:"نسبة الاستخلاص",u:"%",tol:1,st:0.1,dev:"refr",calc:true},
+  {k:"brew_ph",n:"pH الكوب",u:"",tol:0.1,st:0.01,dev:"ph"}]},
+ {id:"sensor",t:"اللسان والأنف الإلكتروني (اختياري، لاحقًا)",m:[
+  {k:"e_sour",n:"مستشعر الحموضة",u:"",tol:0.5,st:0.1,dev:"etongue"},
+  {k:"e_bitter",n:"مستشعر المرارة",u:"",tol:0.5,st:0.1,dev:"etongue"},
+  {k:"e_astr",n:"مستشعر القبض",u:"",tol:0.5,st:0.1,dev:"etongue"},
+  {k:"e_umami",n:"مستشعر الأومامي/الغنى",u:"",tol:0.5,st:0.1,dev:"etongue"},
+  {k:"e_aroma",n:"مؤشر الأنف الإلكتروني",u:"",tol:5,st:1,dev:"enose"}]}
+];
+const ALL=[],BY={};G.forEach(g=>g.m.forEach(m=>{m.g=g.id;ALL.push(m);BY[m.k]=m}));
+const DEV=[
+ {id:"refr",n:"ريفراكتوميتر قهوة",tier:"أساسي",what:"يقيس TDS الكوب (%) ومنه تنحسب نسبة الاستخلاص.",ex:["VST Coffee Refractometer (المرجع في المختبرات)","Atago PAL-COFFEE","DiFluid R2 Extract (أرخص ويرتبط بالجوال)"],use:["صفّره بماء الفرع نفسه قبل القياس","برّد العينة لحرارة الغرفة (أو استخدم سرنجة وفلتر للإسبريسو)","قلّب الكوب قبل سحب العينة"]},
+ {id:"tdsw",n:"جهاز TDS / EC للماء",tier:"أساسي",what:"يقيس الأملاح الذايبة في ماء الفرع بالـ ppm. الريفراكتوميتر ما يصلح للماء لأن تركيز الأملاح فيه ضعيف عليه.",ex:["HM Digital COM-100 (TDS + EC + حرارة)","HM Digital AP-1 (أبسط)"],use:["قِس الماء بعد الفلتر من نفس الحنفية اللي تعبي منها الغلاية","سجّل في نفس الوقت كل يوم"]},
+ {id:"ghkh",n:"عدّة فحص العسر والقلوية (GH / KH)",tier:"أساسي",what:"العسر (كالسيوم + مغنيسيوم) يساعد يسحب النكهة، والقلوية (بيكربونات) تعادل الحموضة. هذا اللي يفرّق طعم نفس الوصفة بين فرع وفرع.",ex:["API GH & KH Test Kit (قطرات، رخيصة)","Hanna Checker لعسر الماء (رقمي وأدق)"],use:["كل قطرة لين يتغير اللون = 17.9 ppm في عدّة API","افحص أسبوعيًا، ويوميًا لو الفلتر جديد"]},
+ {id:"ph",n:"جهاز pH رقمي",tier:"أساسي",what:"pH الماء، وpH الكوب كمؤشر تقريبي للحموضة (كل ما نزل الرقم صار الكوب أحمض).",ex:["Apera PH60","Hanna HI98103 Checker"],use:["عايره بمحلول 4.0 و7.0 كل أسبوع","قِس الكوب على حرارة ثابتة، مثل ٢٥°"]},
+ {id:"scale",n:"ميزان بدقة 0.1 جم مع مؤقت",tier:"أساسي",what:"وزن البن والماء والمشروب والوقت. بدونه حساب الاستخلاص ما يطلع صحيح.",ex:["Acaia Pearl / Lunar","Timemore Black Mirror"],use:["زِن المشروب في الكوب بعد ما يخلص التقطير"]},
+ {id:"therm",n:"ميزان حرارة رقمي سريع",tier:"أساسي",what:"حرارة ماء التحضير الفعلية، لأن الغلاية أحيانًا ما تطابق الشاشة.",ex:["Thermapen ONE","أي مجس سريع بدقة 0.1°"],use:["قِس الماء داخل الغلاية لحظة الصب"]},
+ {id:"grinder",n:"مطحنة معايرة",tier:"موجود",what:"درجة الطحن على المطحنة مثل ما هي في الوصفة.",ex:["Mahlkönig EK43","Baratza Forté BG"],use:["سجّل الرقم الفعلي على القرص"]},
+ {id:"etongue",n:"لسان إلكتروني (بديل اللسان)",tier:"متقدم / معملي",what:"مستشعرات كهروكيميائية تعطي قيم للحموضة والمرارة والقبض والأومامي. هي الأقرب لبديل اللسان، لكنها أجهزة معملية غالية وتحتاج معايرة بلجنة تذوق.",ex:["Insent TS-5000Z (نظام استشعار الطعم)","Alpha MOS ASTREE"],use:["اعتمد قراءته على نفس الكوب اللي اعتمدته بذائقتك","غالبًا تتوفر كخدمة في معامل الجامعات أو المختبرات بدل الشراء"]},
+ {id:"enose",n:"أنف إلكتروني (بديل الشم)",tier:"متقدم / معملي",what:"يحلل المركبات العطرية المتطايرة ويعطي بصمة للرائحة. مفيد لكشف تغير الرائحة مع الوقت (التزنخ).",ex:["Alpha MOS HERACLES (Flash GC e-nose)"],use:["سجّل مؤشر التشابه مع البصمة المعتمدة (من ١٠٠)"]}
+];
+const STEPS=[
+ {t:"١ · مقياسات الأملاح",k:["water_tds","gh"],req:["water_tds","gh"]},
+ {t:"٢ · القلوية",k:["kh","water_ph"],req:["kh"]},
+ {t:"٣ · الأنف الإلكتروني (اختياري، لاحقًا)",k:["e_aroma"],req:[]},
+ {t:"٤ · اللسان الإلكتروني (اختياري، لاحقًا)",k:["e_sour","e_bitter","e_astr","e_umami"],req:[]},
+ {t:"٥ · الريفراكتوميتر",k:["brew_tds","beverage","ey","brew_ph"],req:["brew_tds","beverage"]},
+ {t:"٦ · وصفتي اليوم",k:["dose","water_in","grind","water_temp","time"],req:["dose","water_in","grind","water_temp","time"]}
+];
+const FIX={
+ water_tds:{hi:"أملاح الماء أعلى من المعتمد: افحص الفلتر أو بدّل الخرطوشة.",lo:"أملاح الماء أقل من المعتمد: الفلتر يشيل زيادة، أو الماء مخلوط بماء RO."},
+ gh:{hi:"العسر أعلى: الماء بيسحب أكثر ويطلع الكوب أثقل. راجع الفلتر.",lo:"العسر أقل: الكوب بيطلع أخف وأقل حلاوة. راجع الفلتر."},
+ kh:{hi:"القلوية عالية: بتطفي الحموضة. راجع إعداد الـ bypass في الفلتر أو بدّل الخرطوشة.",lo:"القلوية منخفضة: الكوب بيطلع حاد الحموضة. راجع الفلتر."},
+ water_ph:{hi:"pH الماء أعلى من المعتمد.",lo:"pH الماء أقل من المعتمد."},
+ e_aroma:{lo:"الأنف الإلكتروني: الرائحة أضعف من المعتمد. تأكد من عمر التحميص وإن البن ينطحن قبل التحضير مباشرة.",hi:"الأنف الإلكتروني: الرائحة أقوى من المعتمد."},
+ e_sour:{hi:"الحموضة أعلى: قصور استخلاص أو قلوية منخفضة. اطحن أنعم بدرجة.",lo:"الحموضة أقل: استخلاص زائد أو قلوية عالية. اطحن أخشن أو افحص القلوية."},
+ e_bitter:{hi:"المرارة أعلى: استخلاص زائد. اطحن أخشن أو نزّل الحرارة.",lo:"المرارة أقل من المعتمد."},
+ e_astr:{hi:"القبض أعلى: استخلاص زائد أو صب غير متساوي. اطحن أخشن وثبّت الصب.",lo:"القبض أقل من المعتمد."},
+ e_umami:{lo:"الغنى أقل: الكوب أخف. زِد الجرعة أو اطحن أنعم.",hi:"الغنى أعلى: قلّل الجرعة أو اطحن أخشن."},
+ brew_tds:{hi:"الكوب أقوى: زِد الماء أو قلّل البن.",lo:"الكوب أخف: قلّل الماء أو زِد البن."},
+ ey:{lo:"الاستخلاص ناقص: اطحن أنعم بدرجة.",hi:"الاستخلاص زايد: اطحن أخشن بدرجة."},
+ brew_ph:{lo:"الكوب أحمض من المعتمد.",hi:"الكوب حموضته أبهت من المعتمد."},
+ dose:{any:"وزن البن طالع عن الوصفة: رجّعه للرقم المعتمد قبل أي تعديل ثاني."},water_in:{any:"ماء التحضير طالع عن الوصفة: رجّعه للرقم المعتمد."},grind:{any:"الطحنة طالعة عن الوصفة: رجّعها للرقم المعتمد قبل أي تعديل ثاني."},
+ water_temp:{lo:"حرارة الماء أقل: ارفعها.",hi:"حرارة الماء أعلى: نزّلها."},
+ time:{hi:"الوقت أطول: الطحنة ناعمة أو الصب بطيء.",lo:"الوقت أقصر: الطحنة خشنة أو الصب سريع."}
+};
+const LBL={ok:"مقارب",lo:"نازل",hi:"مرتفع"};
+const E=id=>document.getElementById(id);
+const nm=v=>{if(v===""||v==null)return null;const n=parseFloat(String(v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace("٫",".").replace(",","."));return isFinite(n)?n:null};
+const fmt=(v,st)=>{if(v==null)return"—";const d=(st<0.1||st===0.25)?2:st<1?1:0;let x=(+v).toFixed(d);if(x.includes("."))x=x.replace(/0+$/,"").replace(/\.$/,"");return x};
+const today=()=>new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
+const ey=m=>(m.brew_tds!=null&&m.beverage&&m.dose)?Math.round(m.brew_tds*m.beverage/m.dose*100)/100:null;
+const toast=x=>{const d=document.createElement("div");d.className="msg ok";d.style.cssText="position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);z-index:9;background:var(--ok);color:var(--esp);font-weight:700";d.textContent=x;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)};
+const errMsg=e=>e&&e.code==="permission-denied"?"قواعد Firebase ما تسمح بالحفظ في المختبر للحين.":"ما انحفظ، حاول مرة ثانية.";
+
+let L={sub:"today",rid:null,br:null,base:null,readings:[],un:[],orbStep:0,orbVals:{},mounted:false,err:""};
+let orbActive=false,orbState={red:0,green:.25,flash:false,has:false};
+const bkey=(r,b)=>(r+"__"+b).replace(/\//g,"-");
+const recipeById=id=>S.recipes.find(r=>r.id===id)||null;
+const tolOf=k=>{const x=L.base&&L.base.tolerances&&L.base.tolerances[k];return x!=null?x:BY[k].tol};
+const classify=(b,v,tol)=>{if(b==null||v==null)return null;const d=Math.round((v-b)*1000)/1000;return{d,s:Math.abs(d)<=tol+1e-9?"ok":d<0?"lo":"hi"}};
+function compare(r){const rows=[];ALL.forEach(m=>{const c=classify(L.base.metrics[m.k],r.metrics[m.k],tolOf(m.k));if(c)rows.push({m,b:L.base.metrics[m.k],v:r.metrics[m.k],c})});return rows}
+function diagnose(rows){
+  const s={};rows.forEach(x=>s[x.m.k]=x.c.s);const t=[];
+  if(s.water_tds&&s.water_tds!=="ok"||s.gh&&s.gh!=="ok"||s.kh&&s.kh!=="ok")t.push("ماء الفرع تغيّر عن المعتمد. افحص الفلتر أو مصدر الماء <b>قبل</b> ما تعدّل الوصفة، لأن أي تعديل ثاني بيكون على ماء غلط.");
+  if(s.kh==="hi")t.push("القلوية أعلى من المعتمد، فالحموضة بتطلع باهتة حتى لو الاستخلاص مضبوط.");
+  if(s.kh==="lo")t.push("القلوية أقل من المعتمد، فالكوب ممكن يطلع حاد الحموضة.");
+  if(s.ey==="lo")t.push("الاستخلاص نازل (قصور استخلاص): اطحن أنعم بدرجة، أو تأكد إن حرارة الماء ما نزلت.");
+  if(s.ey==="hi")t.push("الاستخلاص مرتفع (استخلاص زائد): اطحن أخشن بدرجة، أو قلّل وقت التلامس.");
+  if(s.brew_tds==="hi"&&s.ey==="ok")t.push("الكوب أقوى من المعتمد والاستخلاص سليم. راجع الريشيو: البن زايد أو المشروب ناقص.");
+  if(s.brew_tds==="lo"&&s.ey==="ok")t.push("الكوب أخف من المعتمد والاستخلاص سليم. راجع الريشيو: البن ناقص أو الماء زايد.");
+  if(s.dose&&s.dose!=="ok")t.push("وزن البن طلع عن الوصفة. هذا خطأ تنفيذ من الباريستا، مو من الوصفة.");
+  if(s.water_temp==="lo")t.push("حرارة الماء أقل من المعتمد، وهذا يقلل الاستخلاص والحلاوة.");
+  if(s.e_sour==="hi"&&s.ey==="lo")t.push("اللسان الإلكتروني يأكد: حموضة زايدة مع استخلاص ناقص.");
+  if(s.e_bitter==="hi"&&s.ey==="hi")t.push("اللسان الإلكتروني يأكد: مرارة زايدة مع استخلاص زايد.");
+  if((s.e_bitter==="hi"||s.e_astr==="hi"||s.e_aroma==="lo")&&s.ey==="ok"&&s.brew_tds==="ok")t.push("أرقام الاستخلاص سليمة والمستشعرات طالعة عن المعتمد، فالمشكلة غالبًا في <b>البن نفسه</b> (عمر التحميص، أكسدة، تخزين) أو في نظافة المعدات.");
+  if(s.brew_ph==="lo")t.push("pH الكوب أقل، يعني الكوب أحمض من المعتمد.");
+  if(s.brew_ph==="hi")t.push("pH الكوب أعلى، يعني الحموضة أبهت من المعتمد.");
+  return t;
+}
+function verdictHTML(r,title){
+  const rows=compare(r);
+  if(!rows.length)return`<div class="card hint">ما فيه خانات مشتركة بين القراءة والمعتمد للمقارنة.</div>`;
+  const cnt={ok:0,lo:0,hi:0};rows.forEach(x=>cnt[x.c.s]++);
+  const overall=cnt.lo+cnt.hi===0?`<span class="lch c-ok">مطابق للمعتمد ✓</span>`:(cnt.lo+cnt.hi<=2?`<span class="lch c-hi">قريب، مع انحراف بسيط</span>`:`<span class="lch c-hi">بعيد عن المعتمد</span>`);
+  const tips=diagnose(rows);
+  return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h4 style="margin:0;color:var(--tx)">${esc(title)}</h4>${overall}</div>
+  <div class="lsum"><div class="c-ok"><b>${cnt.ok}</b>مقارب</div><div class="c-lo"><b>${cnt.lo}</b>نازل</div><div class="c-hi"><b>${cnt.hi}</b>مرتفع</div></div>
+  <div class="scroll"><table class="vt"><tr><th>المقياس</th><th style="text-align:center">المعتمد</th><th style="text-align:center">القراءة</th><th style="text-align:center">الفرق</th><th>الحالة</th></tr>
+  ${rows.map(x=>`<tr><td>${x.m.n}</td><td class="num">${fmt(x.b,x.m.st)}</td><td class="num">${fmt(x.v,x.m.st)}</td><td class="num">${x.c.d>0?"+":""}${fmt(x.c.d,x.m.st)}</td><td><span class="lch c-${x.c.s}">${LBL[x.c.s]}</span></td></tr>`).join("")}</table></div>
+  ${tips.length?`<h4 style="margin:14px 0 6px">وش يعني هذا؟</h4>${tips.map(x=>`<div class="ltip">${x}</div>`).join("")}`:""}
+  ${r.note?`<div class="hint" style="margin-top:8px">📝 ${esc(r.note)}</div>`:""}</div>`;
+}
+function spark(m){
+  const pts=L.readings.slice(0,14).reverse().filter(r=>r.metrics[m.k]!=null);
+  const b=L.base.metrics[m.k];if(b==null||pts.length<2)return"";
+  const tol=tolOf(m.k),vals=pts.map(r=>r.metrics[m.k]).concat([b-tol,b+tol]);
+  let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*0.15||1;lo-=pad;hi+=pad;
+  const W=300,H=46,y=v=>H-(v-lo)/(hi-lo)*H,x=i=>8+i*(W-16)/(pts.length-1);
+  const path=pts.map((r,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(r.metrics[m.k]).toFixed(1)).join(" ");
+  const dots=pts.map((r,i)=>{const c=classify(b,r.metrics[m.k],tol).s;return`<circle cx="${x(i).toFixed(1)}" cy="${y(r.metrics[m.k]).toFixed(1)}" r="3.5" fill="${c==="ok"?"#b5c26a":c==="lo"?"#cfe3f5":"#2a1710"}"/>`}).join("");
+  return`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${m.n}</span><span class="hint" style="direction:ltr">${fmt(b,m.st)} ± ${fmt(tol,m.st)}</span></div>
+  <svg class="lsp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="transform:scaleX(-1)"><rect x="0" y="${y(b+tol).toFixed(1)}" width="${W}" height="${Math.max(1,y(b-tol)-y(b+tol)).toFixed(1)}" fill="rgba(181,194,106,.18)"/><line x1="0" x2="${W}" y1="${y(b).toFixed(1)}" y2="${y(b).toFixed(1)}" stroke="rgba(181,194,106,.6)" stroke-dasharray="4 4"/><path d="${path}" fill="none" stroke="#f7ecde" stroke-width="1.6"/>${dots}</svg></div>`;
+}
+function formHTML(prefix,withTol){
+  return`<div class="m hint" style="margin-bottom:2px"><span></span><span style="text-align:center">${withTol?"المعتمد":"اليوم"}</span><span style="text-align:center">${withTol?"± السماحية":"المعتمد"}</span></div>`+G.map(g=>`<div class="grp"><h3>${g.t}</h3>${g.m.map(m=>`<div class="m${m.calc?" calc":""}"><div class="n">${m.n}${m.u?`<small>${m.u}</small>`:""}${m.calc?"<small>تنحسب تلقائيًا</small>":""}</div>
+    <input type="number" inputmode="decimal" step="${m.st}" id="${prefix}${m.k}"${m.calc?" readonly":""}>
+    ${withTol?`<input class="tol" type="number" inputmode="decimal" step="${m.st}" id="${prefix}tol_${m.k}" placeholder="±">`:`<span class="hint" id="${prefix}ref_${m.k}" style="text-align:center;direction:ltr"></span>`}</div>`).join("")}</div>`).join("");
+}
+function readForm(prefix){const o={};ALL.forEach(m=>{const el=E(prefix+m.k);const v=el?nm(el.value):null;if(v!=null)o[m.k]=v});const e=ey(o);if(e!=null)o.ey=e;else delete o.ey;return o}
+function wireEY(prefix){["brew_tds","beverage","dose"].forEach(k=>{const el=E(prefix+k);if(el)el.addEventListener("input",()=>{const e=ey(readForm(prefix));E(prefix+"ey").value=e==null?"":e})})}
+
+/* ----- الاشتراك في المعتمد والقراءات ----- */
+function unsub(){L.un.forEach(u=>u());L.un=[]}
+function listen(){
+  unsub();L.base=null;L.readings=[];L.err="";
+  if(!L.rid||!L.br)return;
+  const id=bkey(L.rid,L.br),fail=e=>{L.err=e&&e.code==="permission-denied"?"perm":"err";draw()};
+  L.un.push(onSnapshot(doc(db,"lab_baselines",id),s=>{L.base=s.exists()?{id,...s.data()}:null;L.err="";draw()},fail));
+  L.un.push(onSnapshot(query(collection(db,"lab_readings"),where("baselineId","==",id),limit(200)),s=>{L.readings=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.at?.seconds||9e9)-(a.at?.seconds||9e9));draw()},fail));
+}
+
+/* ----- الرسم ----- */
+function pickers(){
+  const groups={};S.recipes.forEach(r=>{const g=t((CATS.find(c=>c.k===r.cat)||{n:"أخرى"}).n)+(r.brewer?" · "+r.brewer:"");(groups[g]??=[]).push(r)});
+  return`<div class="card"><label class="f" style="margin-top:0">الوصفة</label><select class="f" id="lRecipe">${Object.keys(groups).map(g=>`<optgroup label="${esc(g)}">${groups[g].map(r=>`<option value="${esc(r.id)}" ${r.id===L.rid?"selected":""}>${esc(r.title||r.crop||r.id)}${r.approved?"":" (غير معتمدة)"}</option>`).join("")}</optgroup>`).join("")}</select>
+  <label class="f">الفرع</label><select class="f" id="lBranch">${S.branches.map(b=>`<option ${b.name===L.br?"selected":""}>${esc(b.name)}</option>`).join("")}</select>
+  <div class="hint" id="lState" style="margin-top:10px"></div></div>`;
+}
+function draw(){
+  const root=E("labRoot");if(!root)return;
+  const a=document.activeElement;if(a&&root.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&L.sub!=="dev"){L.pend=true;return}
+  L.pend=false;
+  if(!S.recipes.length||!S.branches.length){root.innerHTML=`<div class="card cream"><b style="font-size:17px">${!S.branches.length?"أضف الفروع أول":"أضف وصفة أول"}</b><p style="margin:6px 0 0">المختبر يقارن قراءات اليوم بالكوب المعتمد لكل وصفة في كل فرع، ${!S.branches.length?"فأضف الفروع من «المزيد ← الفروع».":"فأضف وصفة من تبويب «الوصفات» (زر +)."}</p></div>`;return}
+  const segs=[["today","اليوم"],["base","المعتمد"],["orb","الكرة"],["dev","الأجهزة"]];
+  root.innerHTML=`<div class="lseg">${segs.map(([k,n])=>`<button type="button" data-lsub="${k}" class="${L.sub===k?"on":""}">${n}</button>`).join("")}</div>`+
+    (L.sub==="dev"?devHTML():pickers()+(L.err?`<div class="msg bad">${L.err==="perm"?"قواعد Firebase ما تسمح للمختبر يقرأ أو يكتب للحين. صالح لازم يضيف قاعدة المختبر في Firebase.":"صار خطأ في تحميل المختبر."}</div>`:L.sub==="today"?todayHTML():L.sub==="base"?baseHTML():orbHTML()));
+  root.querySelectorAll("[data-lsub]").forEach(b=>b.onclick=()=>{L.sub=b.dataset.lsub;setOrb(L.sub==="orb");draw();scrollTo(0,0)});
+  const rs=E("lRecipe"),bs=E("lBranch");
+  if(rs)rs.onchange=()=>{L.rid=rs.value;save();listen();draw()};
+  if(bs)bs.onchange=()=>{L.br=bs.value;save();listen();draw()};
+  const st=E("lState");
+  if(st){const rc=recipeById(L.rid);st.innerHTML=L.base?`✓ معتمد${L.base.approvedAt?" من "+new Date(L.base.approvedAt.seconds*1000).toLocaleDateString("ar-SA-u-nu-latn-ca-gregory",{day:"numeric",month:"long",year:"numeric"}):""}${L.base.taste_note?"<br>الذائقة: "+esc(L.base.taste_note):""}`:`ما فيه معتمد لهالوصفة بهالفرع للحين.${rc&&rc.character?"<br>طابع الكوب: "+esc(rc.character):""}`}
+  if(L.err)return;
+  if(L.sub==="today")wireToday();else if(L.sub==="base")wireBase();else if(L.sub==="orb")wireOrb();else wireDev();
+}
+function save(){ls.set("semi-lab-last",JSON.stringify({r:L.rid,b:L.br}))}
+
+function todayHTML(){
+  if(!L.base)return`<div class="card"><b>ما فيه معتمد لهالوصفة بهالفرع.</b><div class="hint">روح لـ«المعتمد» وسجّل أرقام الكوب اللي اعتمدته بذائقتك، وبعدها تبدأ القراءات اليومية.</div></div>`;
+  const last=L.readings[0];
+  return(last?`<div id="lVerdict">${verdictHTML(last,last.date===today()?"نتيجة اليوم":"آخر قراءة · "+last.date)}</div>`:`<div id="lVerdict"></div>`)+
+  `<div class="card"><h4 style="color:var(--tx)">قراءة اليوم</h4><label class="f" style="margin-top:0">التاريخ</label><input class="f" id="lDate" type="date" value="${today()}">
+  <div class="lab" style="margin-top:12px">${formHTML("r_",false)}<label class="f">ملاحظة اليوم</label><textarea id="lNote" placeholder="مثال: الفلتر تغيّر أمس، الباريستا الجديد…"></textarea></div>
+  <button class="btn" id="lSaveR">احفظ وقارن بالمعتمد</button><div id="m"></div></div>
+  <div class="card"><h4>آخر القراءات</h4>${L.readings.length?L.readings.slice(0,20).map((r,i)=>{const rows=compare(r);let lo=0,hi=0;rows.forEach(x=>{if(x.c.s==="lo")lo++;if(x.c.s==="hi")hi++});
+    return`<button type="button" class="lhist" data-i="${i}"><span>${esc(r.date)}</span><span>${lo+hi===0?`<span class="lch c-ok">مقارب</span>`:(lo?`<span class="lch c-lo">${lo} نازل</span> `:"")+(hi?`<span class="lch c-hi">${hi} مرتفع</span>`:"")}</span></button>`}).join(""):`<p class="hint" style="margin:0">لا توجد قراءات بعد.</p>`}</div>
+  <div class="card"><h4>الاتجاه (آخر ١٤ قراءة)</h4><div class="hint" style="margin-bottom:8px">الأحدث على اليسار. الشريط الأخضر هو نطاق المعتمد.</div>${ALL.map(spark).join("")||`<div class="hint">يظهر الاتجاه بعد قراءتين على الأقل.</div>`}</div>`;
+}
+function wireToday(){
+  if(!L.base)return;
+  ALL.forEach(m=>{const v=L.base.metrics[m.k];const ref=E("r_ref_"+m.k);if(ref)ref.textContent=v!=null?fmt(v,m.st):""});
+  ["dose","water_in","grind"].forEach(k=>{if(L.base.metrics[k]!=null)E("r_"+k).value=L.base.metrics[k]});
+  wireEY("r_");
+  document.querySelectorAll(".lhist").forEach(el=>el.onclick=()=>{const r=L.readings[+el.dataset.i];E("lVerdict").innerHTML=verdictHTML(r,"قراءة "+r.date);scrollTo({top:0,behavior:"smooth"})});
+  E("lSaveR").onclick=async function(){
+    const metrics=readForm("r_");const real=Object.keys(metrics).filter(k=>!["dose","water_in","grind"].includes(k));
+    const f=this.closest(".card");if(!real.length){say(f,0,"سجّل قراءة اليوم أول.");return}
+    this.disabled=true;
+    try{await addDoc(collection(db,"lab_readings"),{baselineId:L.base.id,recipeId:L.rid,branch:L.br,date:E("lDate").value||today(),metrics,note:E("lNote").value.trim()||null,by:S.user.uid,at:serverTimestamp()});toast("انحفظت القراءة ✓");document.activeElement?.blur();scrollTo({top:0,behavior:"smooth"})}
+    catch(e){say(f,0,errMsg(e))}this.disabled=false};
+}
+function baseHTML(){
+  return`<div class="card"><h4 style="color:var(--tx)">الكوب المعتمد</h4><div class="hint">سجّل أرقام الكوب اللي اعتمدته بذائقتك. العمود الصغير يحدد <b>السماحية</b>: إذا كان الفرق داخلها فالقراءة «مقاربة»، وإذا كان أقل منها فهي «نازلة»، وإذا كان أعلى فهي «مرتفعة».</div>
+  <div class="lab" style="margin-top:12px">${formHTML("b_",true)}<label class="f">وصف النكهة المعتمدة (مرجع فقط)</label><textarea id="lTaste" placeholder="مثال: حلاوة عسلية، حموضة تفاح أخضر، قوام متوسط، نهاية نظيفة"></textarea></div>
+  <button class="btn" id="lSaveB">اعتمد هذه الأرقام</button>${L.base?`<button class="btn ghost" id="lDelB">احذف المعتمد لهالوصفة</button>`:""}<div id="m"></div></div>`;
+}
+function wireBase(){
+  const rc=recipeById(L.rid);let m=L.base?L.base.metrics:{};const tl=L.base?L.base.tolerances||{}:{};
+  if(!L.base&&rc){m={};if(rc.dose!=null)m.dose=+rc.dose;if(rc.out!=null)m.water_in=+rc.out;if(rc.temp!=null)m.water_temp=+rc.temp;const g=nm(rc.grind);if(g!=null)m.grind=g}
+  ALL.forEach(x=>{E("b_"+x.k).value=m[x.k]!=null?m[x.k]:"";E("b_tol_"+x.k).value=tl[x.k]!=null?tl[x.k]:x.tol});
+  E("lTaste").value=L.base?(L.base.taste_note||""):(rc&&rc.character?rc.character:"");
+  wireEY("b_");
+  E("lSaveB").onclick=async function(){
+    const metrics=readForm("b_"),tol={};ALL.forEach(x=>{const v=nm(E("b_tol_"+x.k).value);if(v!=null)tol[x.k]=Math.abs(v)});
+    const f=this.closest(".card");if(!Object.keys(metrics).length){say(f,0,"سجّل رقم واحد على الأقل.");return}
+    this.disabled=true;
+    try{await setDoc(doc(db,"lab_baselines",bkey(L.rid,L.br)),{recipeId:L.rid,branch:L.br,metrics,tolerances:tol,taste_note:E("lTaste").value.trim()||null,approvedAt:serverTimestamp(),updatedAt:serverTimestamp()});toast("تم اعتماد الأرقام ✓");document.activeElement?.blur();L.sub="today";draw();scrollTo(0,0)}
+    catch(e){say(f,0,errMsg(e));this.disabled=false}};
+  const del=E("lDelB");if(del)del.onclick=async function(){
+    if(!L.base||!confirm("أكيد تحذف المعتمد وكل قراءاته لهالوصفة بهالفرع؟"))return;
+    try{const w=writeBatch(db);L.readings.forEach(r=>w.delete(doc(db,"lab_readings",r.id)));w.delete(doc(db,"lab_baselines",L.base.id));await w.commit();toast("انحذف")}catch(e){say(this.closest(".card"),0,errMsg(e))}};
+}
+function devHTML(){
+  return`<div class="card"><h4 style="color:var(--tx)">الأجهزة والمقاييس</h4><div class="hint">هذه قائمة الأجهزة اللي يحتاجها كل رقم في المختبر. علّم على كل جهاز تشتريه. والخانات اللي جهازها ما وصل اتركها فاضية، ويتجاهلها المختبر في المقارنة.</div>
+  ${(()=>{let own={};try{own=JSON.parse(ls.get("semi-lab-devices")||"{}")}catch{}
+  return DEV.map(d=>`<div class="ldev"><b>${d.n}</b><span class="ltier">${d.tier}</span><div class="w">${d.what}</div><div class="hint">يغطي: ${ALL.filter(m=>m.dev===d.id).map(m=>m.n).join("، ")}</div><ul>${d.ex.map(e=>`<li dir="auto">${e}</li>`).join("")}</ul><div class="hint" style="margin-top:6px"><b>طريقة القياس:</b> ${d.use.join(" · ")}</div><label><input type="checkbox" data-d="${d.id}" ${own[d.id]||d.tier==="موجود"?"checked":""}> عندي هذا الجهاز</label></div>`).join("")})()}</div>`;
+}
+function wireDev(){document.querySelectorAll("[data-d]").forEach(c=>c.onchange=()=>{let own={};try{own=JSON.parse(ls.get("semi-lab-devices")||"{}")}catch{}own[c.dataset.d]=c.checked;ls.set("semi-lab-devices",JSON.stringify(own))})}
+
+/* ----- الكرة ----- */
+function orbScore(vals){
+  const zs=[];ALL.forEach(m=>{const b=L.base&&L.base.metrics[m.k],v=vals[m.k];if(b==null||v==null)return;const tol=tolOf(m.k)||1e-9,d=v-b;zs.push({m,b,v,d,z:Math.abs(d)/tol})});
+  if(!zs.length)return{has:false,red:0,green:.25,flash:false,pct:null,out:[],zs};
+  const out=zs.filter(x=>x.z>1+1e-9).sort((a,b)=>b.z-a.z);let red=0,flash=false;
+  if(out.length){const w=out[0].z;if(w>=3){red=1;flash=true}else red=Math.min(.9,.15+.6*(w-1)/2+.08*(out.length-1))}
+  const inn=zs.filter(x=>x.z<=1+1e-9);const close=inn.length?inn.reduce((a,x)=>a+(1-x.z),0)/inn.length:0;
+  const pct=Math.round(zs.reduce((a,x)=>a+Math.max(0,1-x.z/3),0)/zs.length*100);
+  return{has:true,red,green:close,flash,pct,out,zs};
+}
+function orbUpdate(){
+  const sc=orbScore(L.orbVals);Object.assign(orbState,{red:sc.red,green:sc.green,flash:sc.flash,has:sc.has});
+  const p=E("orbPct"),s=E("orbSub");if(!p)return sc;
+  if(!sc.has){p.textContent="—";p.style.color="";s.textContent="ابدأ بإدخال قراءات اليوم بالترتيب";return sc}
+  p.textContent=sc.pct+"%";p.style.color=sc.flash?"#ff6a5a":sc.out.length?"#F59A6F":"#8fd36a";
+  s.textContent=sc.flash?"بعيد عن المعتمد":sc.out.length?sc.out.length+" مقياس طالع عن السماحية":(sc.green>.85?"مطابق تقريبًا للمعتمد":"داخل السماحية");
+  return sc;
+}
+function orbHTML(){
+  if(!L.base)return`<div class="card"><b>اعتمد الوصفة أول.</b><div class="hint">الكرة تقارن بالمعتمد، فسجّل الكوب المعتمد من «المعتمد».</div></div>`;
+  return`<div class="orbwrap"><canvas id="orbCv"></canvas></div><div class="orbpct"><b id="orbPct">—</b><span class="hint" id="orbSub"></span></div>
+  <div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><h4 id="stTitle" style="margin:0;color:var(--tx)"></h4><span class="hint" id="stCount"></span></div>
+  <div class="lsteps" id="stBar"></div><div class="lab" id="stFields"></div><div id="stErr" class="hint" style="color:#ff8a7a;min-height:18px;margin-top:4px"></div>
+  <div class="lnav"><button class="btn ghost" id="stBack">السابق</button><button class="btn" id="stNext">التالي</button></div></div><div id="orbResult"></div>`;
+}
+function orbStepRender(){
+  const st=STEPS[L.orbStep];E("stTitle").textContent=st.t;E("stCount").textContent=(L.orbStep+1)+" من "+STEPS.length;
+  E("stBar").innerHTML=STEPS.map((_,i)=>`<i class="${i<L.orbStep?"done":i===L.orbStep?"cur":""}"></i>`).join("");
+  E("stFields").innerHTML=`<div class="m hint" style="margin-bottom:2px"><span></span><span style="text-align:center">اليوم</span><span style="text-align:center">المعتمد</span></div>`+st.k.map(k=>{const m=BY[k],b=L.base.metrics[k],rq=st.req.includes(k);
+    return`<div class="m${m.calc?" calc":""}"><div class="n">${m.n}${rq?` <span class="lreq">*</span>`:""}<small>${m.u||""}${m.calc?" · تنحسب تلقائيًا":(!rq?" · اختياري":"")}</small></div><input type="number" inputmode="decimal" step="${m.st}" id="o_${k}"${m.calc?" readonly":""} value="${L.orbVals[k]!=null?L.orbVals[k]:""}"><span class="hint" style="text-align:center;direction:ltr">${b!=null?fmt(b,m.st):"—"}</span></div>`}).join("");
+  E("stErr").textContent="";E("stBack").style.visibility=L.orbStep?"visible":"hidden";E("stNext").textContent=L.orbStep===STEPS.length-1?"قارن بالمعتمد":"التالي";
+  st.k.forEach(k=>{if(BY[k].calc)return;E("o_"+k).addEventListener("input",function(){const v=nm(this.value);if(v==null)delete L.orbVals[k];else L.orbVals[k]=v;const e=ey(L.orbVals);if(e!=null)L.orbVals.ey=e;else delete L.orbVals.ey;if(E("o_ey"))E("o_ey").value=L.orbVals.ey!=null?L.orbVals.ey:"";orbUpdate()})});
+}
+function orbResultHTML(sc){
+  const head=sc.flash?`<span class="lch c-hi">بعيد عن المعتمد</span>`:sc.out.length?`<span class="lch c-hi">قريب مع أغلاط</span>`:`<span class="lch c-ok">داخل السماحية ✓</span>`;
+  const fixes=sc.out.map((x,i)=>{const f=FIX[x.m.k]||{},dir=x.d<0?"lo":"hi",msg=f[dir]||f.any||(x.m.n+(dir==="lo"?" نازل":" مرتفع")+" عن المعتمد.");
+    return`<div class="lfix"><span class="n">${i+1}</span><div class="tx"><b>${x.m.n}</b> <span class="lch c-${dir}">${LBL[dir]}</span><br>${msg}<br><span class="hint" style="direction:ltr;display:inline-block">اليوم ${fmt(x.v,x.m.st)} · المعتمد ${fmt(x.b,x.m.st)} ± ${fmt(tolOf(x.m.k),x.m.st)}</span></div></div>`}).join("");
+  return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h4 style="margin:0;color:var(--tx)">النتيجة</h4>${head}</div>
+  <div class="hint" style="margin:8px 0">${sc.zs.length-sc.out.length} من ${sc.zs.length} مقياس داخل السماحية.</div>
+  ${fixes?`<h4 style="margin:12px 0 4px">الأغلاط اللي لازم تعدّلها (الأهم أول)</h4>${fixes}`:`<div class="ltip">كل القراءات داخل السماحية. الكوب مطابق للمعتمد.</div>`}
+  <div class="lab"><label class="f">ملاحظة</label><textarea id="orbNote"></textarea></div>
+  <button class="btn" id="orbSave">احفظ القراءة في سجل اليوم</button><button class="btn ghost" id="orbAgain">قراءة جديدة</button><div id="m"></div></div>`;
+}
+function wireOrb(){
+  if(!L.base){setOrb(true);return}
+  orbStepRender();orbUpdate();setOrb(true);
+  if(L.showResult){const sc=orbUpdate();E("orbResult").innerHTML=orbResultHTML(sc);wireResult()}
+  E("stBack").onclick=()=>{if(L.orbStep){L.orbStep--;L.showResult=false;orbStepRender();E("orbResult").innerHTML=""}};
+  E("stNext").onclick=()=>{
+    const miss=STEPS[L.orbStep].req.filter(k=>L.orbVals[k]==null);
+    if(miss.length){E("stErr").textContent="لازم تكتب: "+miss.map(k=>BY[k].n).join("، ");return}
+    if(L.orbStep<STEPS.length-1){L.orbStep++;orbStepRender();return}
+    const sc=orbUpdate();L.showResult=true;E("orbResult").innerHTML=orbResultHTML(sc);wireResult();E("orbResult").scrollIntoView({behavior:"smooth"});
+  };
+}
+function wireResult(){
+  E("orbAgain").onclick=()=>{L.orbStep=0;L.orbVals={};L.showResult=false;draw();scrollTo({top:0,behavior:"smooth"})};
+  E("orbSave").onclick=async function(){this.disabled=true;
+    try{await addDoc(collection(db,"lab_readings"),{baselineId:L.base.id,recipeId:L.rid,branch:L.br,date:today(),metrics:{...L.orbVals},note:E("orbNote").value.trim()||null,by:S.user.uid,at:serverTimestamp()});toast("انحفظت القراءة ✓");L.showResult=false;document.activeElement?.blur();E("orbResult").innerHTML=""}
+    catch(e){say(this.closest(".card"),0,errMsg(e));this.disabled=false}};
+}
+function setOrb(on){
+  orbActive=on&&!!L.base;document.body.classList.toggle("orbmode",on);
+  const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",on?"#000000":"#9c4a35");
+}
+/* رسم الكرة (نفس أسلوب الكرة الصوتية) */
+(()=>{
+  const N=900,P=[];for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),a=i*2.39996;P.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r})}
+  let red=0,grn=.25,rot=0,last=0,S2=0,cvRef=null,g=null;const D=Math.min(2,window.devicePixelRatio||1);
+  const RED=[232,48,36],GRN=[110,235,70],IDLE=[200,205,215];
+  const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  function frame(tm){
+    requestAnimationFrame(frame);
+    const cv=E("orbCv");if(!orbActive||!cv){last=tm;return}
+    if(cv!==cvRef){cvRef=cv;g=cv.getContext("2d");S2=0}
+    const w=cv.clientWidth;if(!w)return;
+    if(w!==S2){S2=w;cv.width=w*D;cv.height=w*D;g.setTransform(D,0,0,D,0,0)}
+    const dt=Math.min(.05,(tm-last)/1000||.016);last=tm;
+    red+=(orbState.red-red)*Math.min(1,dt*3);grn+=(orbState.green-grn)*Math.min(1,dt*3);
+    const flash=orbState.flash?.5+.5*Math.sin(tm/140):(red>.01?.75+.25*Math.sin(tm/380):1);
+    const green=orbState.has?mix([75,110,60],GRN,.3+.7*grn):IDLE,glow=mix(green,RED,Math.min(1,red*1.1));
+    const energy=orbState.flash?.9:.3+red*.4+(orbState.has?grn*.55:0);rot+=dt*(.12+energy*.6);
+    const R=S2*.34,cx=S2/2,cy=S2/2;g.clearRect(0,0,S2,S2);
+    const c=glow.map(Math.round).join(","),ha=orbState.flash?(.12+.35*flash):(.1+energy*.18);
+    const halo=g.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.45);halo.addColorStop(0,`rgba(${c},${ha})`);halo.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=halo;g.beginPath();g.arc(cx,cy,R*1.45,0,6.2832);g.fill();
+    const body=g.createRadialGradient(cx-R*.35,cy-R*.4,R*.05,cx,cy,R);body.addColorStop(0,"#1a1a1c");body.addColorStop(.45,"#050506");body.addColorStop(1,"#000");g.fillStyle=body;g.beginPath();g.arc(cx,cy,R,0,6.2832);g.fill();
+    const redLine=-1+2*red,cr=Math.cos(rot),sr=Math.sin(rot),ct=Math.cos(.38),stl=Math.sin(.38),gc=green.map(Math.round).join(","),rc=RED.join(",");
+    for(let j=0;j<N;j++){const p=P[j],x=p.x*cr-p.z*sr,z=p.x*sr+p.z*cr,y2=p.y*ct-z*stl,z2=p.y*stl+z*ct;if(z2<-.15)continue;
+      const k=(z2+.15)/1.15,isRed=red>.005&&y2<redLine,al=(.08+k*.5)*(isRed?flash:(.55+energy*.5));
+      g.fillStyle=`rgba(${isRed?rc:gc},${al})`;const sz=.6+k*1.4;g.fillRect(cx+x*R*.985,cy+y2*R*.985,sz,sz)}
+    if(red>.005){const ry=cy+redLine*R;g.save();g.beginPath();g.arc(cx,cy,R,0,6.2832);g.clip();const fl=g.createLinearGradient(0,cy-R,0,ry);fl.addColorStop(0,`rgba(${rc},${.30*flash})`);fl.addColorStop(1,`rgba(${rc},${.12*flash})`);g.fillStyle=fl;g.fillRect(cx-R,cy-R,R*2,ry-(cy-R));g.restore()}
+    const core=g.createRadialGradient(cx,cy,0,cx,cy,R*.55);core.addColorStop(0,`rgba(${c},${.05+energy*.22})`);core.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=core;g.beginPath();g.arc(cx,cy,R*.6,0,6.2832);g.fill();
+    const rim=g.createRadialGradient(cx,cy,R*.82,cx,cy,R*1.02);rim.addColorStop(0,"rgba(0,0,0,0)");rim.addColorStop(.85,`rgba(${c},${(.18+energy*.4)*(orbState.flash?flash:1)})`);rim.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=rim;g.beginPath();g.arc(cx,cy,R*1.02,0,6.2832);g.fill();
+    const hl=g.createRadialGradient(cx-R*.38,cy-R*.45,0,cx-R*.38,cy-R*.45,R*.45);hl.addColorStop(0,"rgba(255,255,255,.10)");hl.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=hl;g.beginPath();g.arc(cx,cy,R,0,6.2832);g.fill();
+  }
+  requestAnimationFrame(frame);
+})();
+
+return{
+  mount(){
+    if(!L.mounted){let last=null;try{last=JSON.parse(ls.get("semi-lab-last")||"null")}catch{}
+      L.rid=last&&recipeById(last.r)?last.r:S.recipes[0]?.id||null;L.br=last&&S.branches.some(b=>b.name===last.b)?last.b:S.branches[0]?.name||null;L.mounted=true;listen()}
+    setOrb(L.sub==="orb");draw();
+  },
+  sync(){/* وصلت وصفات أو فروع جديدة */
+    if(!L.rid&&S.recipes[0]){L.rid=S.recipes[0].id;listen()}
+    if(!L.br&&S.branches[0]){L.br=S.branches[0].name;listen()}
+    if(L.pend||!E("labRoot")?.children.length||!E("lRecipe")&&L.sub!=="dev")draw();
+  },
+  leave(){setOrb(false)},
+  focusout(){if(L.pend)draw()}
+};
+})();
 
 /* ---------- البداية ---------- */
 function langView(){
