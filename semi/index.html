@@ -803,6 +803,7 @@ function draw(){
   const emptyCard=`<div class="card cream"><b style="font-size:17px">${!S.branches.length?"أضف الفروع أول":"أضف أول وصفة معتمدة"}</b><p style="margin:6px 0 10px">المختبر يقارن قراءات اليوم بالكوب المعتمد لكل وصفة في كل فرع${!S.branches.length?"، فأضف الفروع من «المزيد ← الفروع».":"."}</p>${S.branches.length?addBtn():""}</div>`;
   root.innerHTML=`<div class="lseg">${segs.map(([k,n])=>`<button type="button" data-lsub="${k}" class="${L.sub===k?"on":""}">${n}</button>`).join("")}</div>`+
     (L.sub==="dev"?devHTML():empty?(L.sub==="orb"?orbIdleHTML():"")+emptyCard+raysLeft():pickers()+(L.err?`<div class="msg bad">${L.err==="perm"?"قواعد Firebase ما تسمح للمختبر يقرأ أو يكتب للحين. صالح لازم يضيف قاعدة المختبر في Firebase.":"صار خطأ في تحميل المختبر."}</div>`:L.sub==="today"?todayHTML():L.sub==="base"?baseHTML():orbHTML()));
+  if(L.sub==="orb"){const seg=root.querySelector(".lseg"),w=root.querySelector(".orbwrap"),pc=root.querySelector(".orbpct");if(seg&&w){seg.after(w);if(pc){w.after(pc);pc.style.marginBottom="14px"}}}
   root.querySelectorAll("[data-lsub]").forEach(b=>b.onclick=()=>{L.sub=b.dataset.lsub;setOrb(L.sub==="orb");draw();scrollTo(0,0)});
   root.querySelector("[data-lab-add]")?.addEventListener("click",()=>go("recipeForm",{cat:"drip",approved:1,crop:recipeById(L.rid)?.crop||""}));
   root.querySelector("[data-lab-drop]")?.addEventListener("click",e=>dropRays(e.currentTarget));
