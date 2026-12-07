@@ -62,6 +62,16 @@ textarea{min-height:60px;resize:vertical}
 body.orbmode .tabs button.on{background:#1a1a1a}
 .center{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;color:var(--mut)}
 .hide{display:none!important}
+.ib{background:none;border:0;padding:4px;margin:0;color:var(--mut);display:inline-flex;cursor:pointer}
+.ib svg{width:18px;height:18px;display:block}
+.acts{display:inline-flex;gap:2px;align-items:center}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:8;display:flex;align-items:flex-end;justify-content:center}
+.ov.mid{align-items:center;padding:20px}
+.sheet{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:16px 14px calc(env(safe-area-inset-bottom) + 16px)}
+.sheet .f{margin-top:10px}
+.dlg{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.dlg p{margin:0 0 6px;line-height:1.7}
+.btn.red{background:#E53935;color:#fff}
 .toast{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);background:var(--ok);color:#0D0240;font-weight:700;padding:10px 16px;border-radius:12px;z-index:9;font-size:14px}
 </style>
 </head>
@@ -126,6 +136,28 @@ body.orbmode .tabs button.on{background:#1a1a1a}
       </div>
     </div>
   </section>
+</div>
+
+<!-- تعديل / حذف الباتش (صالح + نوفل) -->
+<div class="ov hide" id="edOv">
+  <div class="sheet">
+    <h2 data-i="edTitle"></h2>
+    <label class="f" data-i="batchNo"></label><input id="eNo" class="num" inputmode="numeric" autocomplete="off" />
+    <label class="f" data-i="cropCode"></label><input id="eCode" class="code" autocomplete="off" autocapitalize="characters" placeholder="R-09" />
+    <label class="f" data-i="edColor"></label><input id="eColor" class="num" type="text" inputmode="decimal" autocomplete="off" />
+    <label class="f" data-i="edW"></label><input id="eW" class="num" type="text" inputmode="decimal" autocomplete="off" />
+    <div class="err" id="eErr"></div>
+    <button class="btn" id="eSave" data-i="edSave"></button>
+    <button class="btn ghost" id="eCancel" data-i="cancel"></button>
+  </div>
+</div>
+<div class="ov mid hide" id="delOv">
+  <div class="dlg">
+    <p id="delMsg"></p>
+    <div class="err" id="dErr"></div>
+    <button class="btn red" id="dOk" data-i="del"></button>
+    <button class="btn ghost" id="dCancel" data-i="cancel"></button>
+  </div>
 </div>
 
 <div class="tabs hide" id="tabs">
@@ -207,6 +239,9 @@ var T = {
     eCodeFmt:'الكود لازم حروف إنجليزية وأرقام', eTol:'المسموح لازم أكبر من صفر',
     codeUsed:'الكود مستخدم لـ ', saved:'انحفظ ✓', notSavedT:'ما انحفظ: ',
     locked:'🔒<br>هذا القسم خاص.', backApp:'ارجع للتطبيق', loadErr:'صار خطأ في التحميل.',
+    edTitle:'تعديل الباتش', edColor:'لون التحميص', edW:'الوزن (كجم)', edSave:'حفظ التعديل', cancel:'إلغاء', del:'حذف',
+    edit:'تعديل', delT:'حذف', edOk:'تم تعديل الباتش', delOk:'تم حذف الباتش',
+    delAsk:function (n) { return 'حذف باتش ' + n + '؟ إذا كان مخصوم من الستوك بترجع كميته.'; },
     locale:'ar-SA-u-ca-gregory-nu-latn'
   },
   en: {
@@ -237,6 +272,9 @@ var T = {
     eCodeFmt:'Code must be English letters and numbers', eTol:'Tolerance must be above zero',
     codeUsed:'Code already used for ', saved:'Saved ✓', notSavedT:'Not saved: ',
     locked:'🔒<br>This section is private.', backApp:'Back to the app', loadErr:'Something went wrong while loading.',
+    edTitle:'Edit batch', edColor:'Roast color', edW:'Weight (kg)', edSave:'Save changes', cancel:'Cancel', del:'Delete',
+    edit:'Edit', delT:'Delete', edOk:'Batch updated', delOk:'Batch deleted',
+    delAsk:function (n) { return 'Delete batch ' + n + '? If it was deducted from stock, its quantity will be returned.'; },
     locale:'en-GB'
   }
 }[LANG];
@@ -267,7 +305,7 @@ var RES = T.res;
 var DED = T.ded;
 
 /* ===== البيانات ===== */
-var items = [], targets = {}, isAdmin = false, isFounder = false, cur = null, myName = null, TOL = 2;
+var items = [], targets = {}, isAdmin = false, isFounder = false, canEdit = false, logRows = {}, edRow = null, cur = null, myName = null, TOL = 2;
 function byCode(c) { c = normCode(c); for (var i = 0; i < items.length; i++) if ((items[i].code || '').toUpperCase() === c) return items[i]; return null; }
 async function loadItems() {
   items = await api('/rest/v1/stock_items?select=id,name,code,kg&order=code');
@@ -363,13 +401,63 @@ async function save() {
 async function loadLog() {
   try {
     var rows = await api('/rest/v1/roast_batches?select=*&order=created_at.desc&limit=60');
+    logRows = {}; rows.forEach(function (b) { logRows[b.id] = b; });
     $('log').innerHTML = rows.length ? rows.map(function (b) {
-      return '<div class="it"><div class="a"><b>' + T.batch + ' ' + esc(b.batch_no) + ' <span class="when">· ' + when(b.created_at) + '</span></b><span class="chip ' + (b.status === 'approved' ? 'c-pass' : 'c-far') + '">' + RES[b.status] + '</span></div>' +
+      var acts = canEdit ? '<span class="acts"><button class="ib" data-ed="' + esc(b.id) + '" aria-label="' + T.edit + '" title="' + T.edit + '">' + IC_ED + '</button><button class="ib" data-del="' + esc(b.id) + '" aria-label="' + T.delT + '" title="' + T.delT + '">' + IC_DEL + '</button></span>' : '';
+      return '<div class="it"><div class="a"><b>' + T.batch + ' ' + esc(b.batch_no) + ' <span class="when">· ' + when(b.created_at) + '</span></b><span class="acts">' + acts + '<span class="chip ' + (b.status === 'approved' ? 'c-pass' : 'c-far') + '">' + RES[b.status] + '</span></span></div>' +
         '<div class="hint">' + esc(b.code) + ' · ' + esc(b.crop_name) + ' · ' + T.colorW + ' ' + esc(b.color) + ' (' + T.targetLbl + ' ' + esc(b.target_color) + ' ± ' + esc(b.target_tol) + (b.status === 'rejected' && b.deviation ? ' · ' + T.devW(b.direction, esc(b.deviation)) : '') + ') · ' + esc(b.weight_kg) + ' ' + T.kg + '</div>' +
         '<div class="hint">' + esc(b.created_by_name || '') + (b.deduction ? ' · ' + DED[b.deduction] + (b.deduction === 'confirmed' && b.kg_after != null ? T.nowKg(esc(b.kg_after)) : '') : '') + '</div>' +
         (b.note ? '<div class="hint">📝 ' + esc(b.note) + '</div>' : '') + '</div>';
     }).join('') : T.none;
   } catch (e) { $('log').textContent = T.logErr + e.message; }
+}
+
+/* ===== تعديل / حذف الباتش (admin أو factory_admin) ===== */
+var IC_ED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+var IC_DEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+async function reloadAll() { loadLog(); try { await loadItems(); paintCrop(); if (isAdmin) renderTargets(); } catch (e) {} }
+function openEdit(b) {
+  edRow = b; $('eErr').textContent = '';
+  $('eNo').value = b.batch_no || ''; $('eCode').value = b.code || ''; $('eColor').value = b.color != null ? b.color : ''; $('eW').value = b.weight_kg != null ? b.weight_kg : '';
+  $('eSave').disabled = false; $('edOv').classList.remove('hide');
+}
+function closeEdit() { $('edOv').classList.add('hide'); edRow = null; }
+async function saveEdit() {
+  if (!edRow) return;
+  var err = $('eErr'); err.textContent = '';
+  var no = $('eNo').value.trim(), code = normCode($('eCode').value), c = num($('eColor').value), w = num($('eW').value);
+  if (!no) return err.textContent = T.eNo;
+  if (!code) return err.textContent = T.eCode;
+  if (c == null || c <= 0) return err.textContent = T.eColor;
+  if (w == null || w <= 0) return err.textContent = T.eW;
+  $('eSave').disabled = true;
+  try {
+    await api('/rest/v1/rpc/factory_edit_batch', {method:'POST', body:{p_id:edRow.id, p_batch_no:no, p_code:code, p_color:c, p_weight:w}});
+    closeEdit(); toast(T.edOk); reloadAll();
+  } catch (e) { err.textContent = e.message; $('eSave').disabled = false; }
+}
+var delRow = null;
+function openDel(b) { delRow = b; $('dErr').textContent = ''; $('delMsg').textContent = T.delAsk(b.batch_no); $('dOk').disabled = false; $('delOv').classList.remove('hide'); }
+function closeDel() { $('delOv').classList.add('hide'); delRow = null; }
+async function doDel() {
+  if (!delRow) return;
+  $('dOk').disabled = true; $('dErr').textContent = '';
+  try {
+    await api('/rest/v1/rpc/factory_delete_batch', {method:'POST', body:{p_id:delRow.id}});
+    closeDel(); toast(T.delOk); reloadAll();
+  } catch (e) { $('dErr').textContent = e.message; $('dOk').disabled = false; }
+}
+function wireEdit() {
+  $('log').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ed],[data-del]'); if (!b || !canEdit) return;
+    var row = logRows[b.getAttribute('data-ed') || b.getAttribute('data-del')]; if (!row) return;
+    if (b.hasAttribute('data-ed')) openEdit(row); else openDel(row);
+  });
+  $('eSave').onclick = saveEdit; $('eCancel').onclick = closeEdit;
+  $('dOk').onclick = doDel; $('dCancel').onclick = closeDel;
+  $('eCode').addEventListener('blur', function () { if (this.value.trim()) this.value = normCode(this.value); });
+  $('edOv').addEventListener('click', function (e) { if (e.target === this) closeEdit(); });
+  $('delOv').addEventListener('click', function (e) { if (e.target === this) closeDel(); });
 }
 
 /* ===== المعتمد (صالح) ===== */
@@ -518,6 +606,7 @@ async function init() {
     var uid = sess.user && sess.user.id;
     if (uid) { var pr = await api('/rest/v1/profiles?select=full_name&id=eq.' + encodeURIComponent(uid)); if (pr && pr[0]) myName = pr[0].full_name || null; }
   } catch (e) {}
+  canEdit = isAdmin || isFounder;
   await loadItems();
   $('gate').classList.add('hide'); $('app').classList.remove('hide'); $('tabs').classList.remove('hide');
   if (isAdmin) { $('tabSet').classList.remove('hide'); renderTargets(); paintTol(); }
@@ -526,6 +615,7 @@ async function init() {
   $('bCode').addEventListener('blur', function () { if (this.value.trim()) { this.value = normCode(this.value); paintCrop(); } });
   $('bColor').addEventListener('input', update);
   $('bSave').onclick = save;
+  if (canEdit) wireEdit();
   Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.onclick = function () { show(b.getAttribute('data-t')); }; });
   update();
 }
