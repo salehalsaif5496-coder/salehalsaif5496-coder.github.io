@@ -790,7 +790,7 @@ async function importRays(btn){
     for(let i=0;i<pick.length;i+=400){const w=writeBatch(db);pick.slice(i,i+400).forEach(p=>w.set(doc(db,"recipes",p.id),p.d));await w.commit()}
     const by={};pick.forEach(p=>by[p.d.crop]=(by[p.d.crop]||0)+1);const miss=crops.filter(c=>!by[c]);
     out(`<div class="msg ok">تم استيراد ${pick.length} وصفة ✓<br>${Object.entries(by).map(([c,n])=>`${esc(c)}: ${n}`).join(" · ")}${miss.length?`<br>ما لها وصفة في ريز: ${miss.map(esc).join("، ")}`:""}</div>`);
-  }catch(e){out(`<div class="msg bad">${e&&e.code==="permission-denied"?"قواعد Firebase ما تسمح بحفظ الوصفات.":"صار خطأ، حاول مرة ثانية."}</div>`)}
+  }catch(e){out(`<div class="msg bad">${e&&e.code==="permission-denied"?"قواعد Firebase ما تسمح بحفظ الوصفات.":"صار خطأ، حاول مرة ثانية."}<br><span dir="ltr" style="font-size:12px;opacity:.8">${esc((e&&(e.code||e.name))||"")} ${esc((e&&e.message||String(e)).slice(0,160))}</span></div>`)}
   finally{btn.disabled=false}
 }
 const raysBtn=()=>S.admin?`<button type="button" class="btn esp" data-lab-import style="min-height:50px;font-size:16px">استيراد وصفات ريز المعتمدة لمحاصيل سيمي</button>`:"";
