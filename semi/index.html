@@ -757,21 +757,59 @@ function listen(){
 }
 
 /* ----- الرسم ----- */
+
+/* ----- استيراد وصفات ريز المعتمدة لمحاصيل سيمي (من Supabase ريز بجلسة ريز المحفوظة في نفس المتصفح) ----- */
+const RAYS_URL="https://tjfgoymcjwatlcwovlhf.supabase.co",RAYS_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRqZmdveW1jandhdGxjd292bGhmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MTgwNjksImV4cCI6MjEwOTk5NDA2OX0.89cqRUVgTJ2NB4frhmYIHiGZFI-Ypatp7jIpx4wmzJQ";
+async function raysToken(){
+  let key=null,sess=null;
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){try{let v=localStorage.getItem(k);if(v.startsWith("base64-"))v=atob(v.slice(7));let x=JSON.parse(v);if(x&&x.currentSession)x=x.currentSession;if(x&&x.access_token){key=k;sess=x;break}}catch{}}}
+  if(!sess)return null;
+  if(sess.expires_at&&sess.expires_at-60<Date.now()/1000){
+    const r=await fetch(RAYS_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:RAYS_KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:sess.refresh_token})});
+    if(!r.ok)return null;const n=await r.json();if(!n.expires_at)n.expires_at=Math.floor(Date.now()/1000)+(n.expires_in||3600);try{localStorage.setItem(key,JSON.stringify(n))}catch{}sess=n;
+  }
+  return sess.access_token;
+}
+async function importRays(btn){
+  const box=btn.closest(".card"),out=x=>{let m=box.querySelector("#m");if(!m){m=document.createElement("div");m.id="m";box.appendChild(m)}m.innerHTML=x};
+  btn.disabled=true;out(`<div class="msg ok">جاري الجلب من ريز…</div>`);
+  try{
+    const tok=await raysToken();
+    if(!tok){out(`<div class="msg bad">ما لقيت دخول ريز في هالمتصفح. افتح تطبيق ريز من <b>سفاري</b> وسجّل دخول، وبعدها افتح سيمي من نفس سفاري واضغط الزر مرة ثانية.</div>`);return}
+    const r=await fetch(RAYS_URL+"/rest/v1/recipes?select=*&order=method,name",{headers:{apikey:RAYS_KEY,Authorization:"Bearer "+tok}});
+    if(!r.ok){out(`<div class="msg bad">ريز رفض الطلب (${r.status}). لازم تكون داخل بحساب صالح في ريز.</div>`);return}
+    const rows=await r.json(),crops=Object.keys(plan().crops),pick=[];
+    for(const x of rows){
+      if(x.category!=="الدريب"||!x.method)continue;
+      const short=String(x.name||"").split(" · ")[0].replace(x.method,"").trim(),crop=canon(short);
+      if(!crops.includes(crop))continue;
+      const sec=Number(x.time_min_s);
+      pick.push({id:"rays-"+x.id,d:{cat:"drip",title:x.name,crop,brewer:x.method,grinder:/-bg$/.test(x.id)?"Forté":"EK43",dose:x.dose_g!=null?Number(x.dose_g):null,out:x.yield_g!=null?Number(x.yield_g):null,grind:String(x.grind_setting??""),time:sec?Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"):"",temp:x.water_temp_c!=null?Number(x.water_temp_c):null,character:x.profile||"",acid:x.acidity??null,sweet:x.sweetness??null,bitter:x.bitterness??null,body:x.body??null,steps:(x.steps||"").replace(/ · /g,"\n"),approved:x.status==="معتمدة",source:"rays",updatedAt:serverTimestamp()}});
+    }
+    if(!pick.length){out(`<div class="msg bad">ما لقيت في ريز وصفات لمحاصيل سيمي.</div>`);return}
+    for(let i=0;i<pick.length;i+=400){const w=writeBatch(db);pick.slice(i,i+400).forEach(p=>w.set(doc(db,"recipes",p.id),p.d));await w.commit()}
+    const by={};pick.forEach(p=>by[p.d.crop]=(by[p.d.crop]||0)+1);const miss=crops.filter(c=>!by[c]);
+    out(`<div class="msg ok">تم استيراد ${pick.length} وصفة ✓<br>${Object.entries(by).map(([c,n])=>`${esc(c)}: ${n}`).join(" · ")}${miss.length?`<br>ما لها وصفة في ريز: ${miss.map(esc).join("، ")}`:""}</div>`);
+  }catch(e){out(`<div class="msg bad">${e&&e.code==="permission-denied"?"قواعد Firebase ما تسمح بحفظ الوصفات.":"صار خطأ، حاول مرة ثانية."}</div>`)}
+  finally{btn.disabled=false}
+}
+const raysBtn=()=>S.admin?`<button type="button" class="btn esp" data-lab-import style="min-height:50px;font-size:16px">استيراد وصفات ريز المعتمدة لمحاصيل سيمي</button>`:"";
 function pickers(){
   const groups={};S.recipes.forEach(r=>{const g=t((CATS.find(c=>c.k===r.cat)||{n:"أخرى"}).n)+(r.brewer?" · "+r.brewer:"");(groups[g]??=[]).push(r)});
-  return`<div class="card"><label class="f" style="margin-top:0">الوصفة</label><select class="f" id="lRecipe">${Object.keys(groups).map(g=>`<optgroup label="${esc(g)}">${groups[g].map(r=>`<option value="${esc(r.id)}" ${r.id===L.rid?"selected":""}>${esc(r.title||r.crop||r.id)}${r.approved?"":" (غير معتمدة)"}</option>`).join("")}</optgroup>`).join("")}</select>
+  return`<div class="card"><label class="f" style="margin-top:0">الوصفة</label><select class="f" id="lRecipe">${Object.keys(groups).map(g=>`<optgroup label="${esc(g)}">${groups[g].map(r=>`<option value="${esc(r.id)}" ${r.id===L.rid?"selected":""}>${esc(r.title||r.crop||r.id)}${r.grinder?" · "+esc(r.grinder):""}${r.approved?"":" (غير معتمدة)"}</option>`).join("")}</optgroup>`).join("")}</select>
   <label class="f">الفرع</label><select class="f" id="lBranch">${S.branches.map(b=>`<option ${b.name===L.br?"selected":""}>${esc(b.name)}</option>`).join("")}</select>
-  <div class="hint" id="lState" style="margin-top:10px"></div></div>`;
+  <div class="hint" id="lState" style="margin-top:10px"></div>${S.recipes.some(r=>r.source==="rays")?"":raysBtn()}</div>`;
 }
 function draw(){
   const root=E("labRoot");if(!root)return;
   const a=document.activeElement;if(a&&root.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&L.sub!=="dev"){L.pend=true;return}
   L.pend=false;
-  if(!S.recipes.length||!S.branches.length){root.innerHTML=`<div class="card cream"><b style="font-size:17px">${!S.branches.length?"أضف الفروع أول":"أضف وصفة أول"}</b><p style="margin:6px 0 0">المختبر يقارن قراءات اليوم بالكوب المعتمد لكل وصفة في كل فرع، ${!S.branches.length?"فأضف الفروع من «المزيد ← الفروع».":"فأضف وصفة من تبويب «الوصفات» (زر +)."}</p></div>`;return}
+  if(!S.recipes.length||!S.branches.length){root.innerHTML=`<div class="card cream"><b style="font-size:17px">${!S.branches.length?"أضف الفروع أول":"أضف وصفة أول"}</b><p style="margin:6px 0 0">المختبر يقارن قراءات اليوم بالكوب المعتمد لكل وصفة في كل فرع، ${!S.branches.length?"فأضف الفروع من «المزيد ← الفروع».":"فأضف وصفة من تبويب «الوصفات» (زر +)، أو استوردها من ريز."}</p>${S.branches.length?raysBtn():""}</div>`;root.querySelector("[data-lab-import]")?.addEventListener("click",e=>importRays(e.currentTarget));return}
   const segs=[["today","اليوم"],["base","المعتمد"],["orb","الكرة"],["dev","الأجهزة"]];
   root.innerHTML=`<div class="lseg">${segs.map(([k,n])=>`<button type="button" data-lsub="${k}" class="${L.sub===k?"on":""}">${n}</button>`).join("")}</div>`+
     (L.sub==="dev"?devHTML():pickers()+(L.err?`<div class="msg bad">${L.err==="perm"?"قواعد Firebase ما تسمح للمختبر يقرأ أو يكتب للحين. صالح لازم يضيف قاعدة المختبر في Firebase.":"صار خطأ في تحميل المختبر."}</div>`:L.sub==="today"?todayHTML():L.sub==="base"?baseHTML():orbHTML()));
   root.querySelectorAll("[data-lsub]").forEach(b=>b.onclick=()=>{L.sub=b.dataset.lsub;setOrb(L.sub==="orb");draw();scrollTo(0,0)});
+  root.querySelector("[data-lab-import]")?.addEventListener("click",e=>importRays(e.currentTarget));
   const rs=E("lRecipe"),bs=E("lBranch");
   if(rs)rs.onchange=()=>{L.rid=rs.value;save();listen();draw()};
   if(bs)bs.onchange=()=>{L.br=bs.value;save();listen();draw()};
@@ -813,7 +851,7 @@ function baseHTML(){
 }
 function wireBase(){
   const rc=recipeById(L.rid);let m=L.base?L.base.metrics:{};const tl=L.base?L.base.tolerances||{}:{};
-  if(!L.base&&rc){m={};if(rc.dose!=null)m.dose=+rc.dose;if(rc.out!=null)m.water_in=+rc.out;if(rc.temp!=null)m.water_temp=+rc.temp;const g=nm(rc.grind);if(g!=null)m.grind=g}
+  if(!L.base&&rc){m={};if(rc.dose!=null)m.dose=+rc.dose;if(rc.out!=null)m.water_in=+rc.out;if(rc.temp!=null)m.water_temp=+rc.temp;const gs=String(rc.grind??"").trim();if(/^\d+(\.\d+)?$/.test(gs))m.grind=+gs;const tm=String(rc.time||"").match(/^(\d+):(\d{1,2})$/);if(tm)m.time=+tm[1]*60+ +tm[2]}
   ALL.forEach(x=>{E("b_"+x.k).value=m[x.k]!=null?m[x.k]:"";E("b_tol_"+x.k).value=tl[x.k]!=null?tl[x.k]:x.tol});
   E("lTaste").value=L.base?(L.base.taste_note||""):(rc&&rc.character?rc.character:"");
   wireEY("b_");
