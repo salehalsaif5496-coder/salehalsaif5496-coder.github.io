@@ -188,11 +188,11 @@ body.orbmode .lseg button.on{background:#f7ecde;color:#000}
 </script>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {initializeApp,deleteApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,updateDoc,addDoc,deleteDoc,collection,onSnapshot,query,where,limit,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-const fb=initializeApp({apiKey:"AIzaSyA6XRGkG6NZVR-54vUOWnGtCMV8XkR0gYw",authDomain:"semi-coffee.firebaseapp.com",projectId:"semi-coffee",storageBucket:"semi-coffee.firebasestorage.app",messagingSenderId:"139863445155",appId:"1:139863445155:web:c0d41f1d8d4d94f94f7916"});
+const FBCFG={apiKey:"AIzaSyA6XRGkG6NZVR-54vUOWnGtCMV8XkR0gYw",authDomain:"semi-coffee.firebaseapp.com",projectId:"semi-coffee",storageBucket:"semi-coffee.firebasestorage.app",messagingSenderId:"139863445155",appId:"1:139863445155:web:c0d41f1d8d4d94f94f7916"};const fb=initializeApp(FBCFG);
 const auth=getAuth(fb),db=getFirestore(fb);
 const DOMAIN="@semi-coffee.app",ADMIN="saleh"+DOMAIN;
 const toEmail=u=>u.trim().toLowerCase()+DOMAIN,uname=e=>String(e||"").replace(DOMAIN,"");
@@ -318,7 +318,7 @@ const unread=()=>{const seen=Number(ls.get("semi-seen")||0);return S.alerts.some
 
 /* ---------- التنقل ---------- */
 const go=(v,p={})=>{S.stack.push({v,p});render(1);scrollTo(0,0)};
-const back=()=>{S.stack.pop();render(1);scrollTo(0,0)};
+const back=()=>{S.newUserMsg="";S.stack.pop();render(1);scrollTo(0,0)};
 const tab=k=>{S.tab=k;S.stack=[];render(1);scrollTo(0,0)};
 
 let pend=false;
@@ -543,7 +543,14 @@ consume(){
   ${mine.length?`<h3 class="h">آخر التسجيلات</h3>${mine.map(c=>`<div class="row" style="justify-content:space-between"><div><b>${esc(c.crop)}</b><span>${esc(c.date)}</span></div><span class="pill lo" style="font-size:14px">${num(c.kg)} ${t("كجم")}</span></div>`).join("")}`:""}`;
 },
 users(){
-  return sub(t("المستخدمون"))+`<p class="note" style="margin-top:0">كل موظف يسجل حساب من التطبيق، وأنت تحدد دوره وفرعه هنا.</p>`+(S.users.length?S.users.map(u=>`<form class="card" data-form="user" data-id="${esc(u.id)}"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">${esc(u.name)}</b><span class="note" dir="ltr">${esc(uname(u.email))}</span></div>
+  return sub(t("المستخدمون"))+`<form class="card" data-form="newUser"><h4 style="color:var(--tx)">إضافة مستخدم</h4>
+  <label class="f" style="margin-top:0">الاسم</label><input class="f" name="name" required autocomplete="off">
+  <div class="grid2"><div><label class="f">اسم المستخدم</label><input class="f" name="user" required dir="ltr" autocapitalize="none" autocomplete="off" spellcheck="false" pattern="[A-Za-z0-9._]{3,20}" title="3 إلى 20 حرف إنجليزي أو رقم (مسموح . و _)" placeholder="ahmed"></div>
+  <div><label class="f">الرقم السري</label><input class="f" name="pw" required dir="ltr" minlength="6" autocomplete="new-password" placeholder="6 خانات أو أكثر"></div></div>
+  <div class="grid2"><div><label class="f">الدور</label><select class="f" name="role">${Object.entries(ROLES).filter(([k])=>k!=="pending").map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+  <div><label class="f">الفرع</label><select class="f" name="branch"><option value="">—</option>${S.branches.map(b=>`<option>${esc(b.name)}</option>`).join("")}</select></div></div>
+  <button class="btn">${t("إضافة")}</button><div id="m">${S.newUserMsg||""}</div></form>
+  <p class="note" style="margin-top:0">أو الموظف يسجل حساب من التطبيق بنفسه، وأنت تحدد دوره وفرعه تحت.</p>`+(S.users.length?S.users.map(u=>`<form class="card" data-form="user" data-id="${esc(u.id)}"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">${esc(u.name)}</b><span class="note" dir="ltr">${esc(uname(u.email))}</span></div>
   <div class="grid2"><div><label class="f">الدور</label><select class="f" name="role">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${u.role===k?"selected":""}>${v}</option>`).join("")}</select></div>
   <div><label class="f">الفرع</label><select class="f" name="branch"><option value="">—</option>${S.branches.map(b=>`<option ${u.branch===b.name?"selected":""}>${esc(b.name)}</option>`).join("")}</select></div></div>
   <button class="btn" style="min-height:48px">${t("حفظ")}</button></form>`).join(""):`<p class="empty">ما فيه حسابات للحين.</p>`);
@@ -596,6 +603,19 @@ async receive(f,b){b.disabled=true;const v=val(f);let code=v.code.trim().toUpper
 async consume(f,b){b.disabled=true;const v=val(f);
   try{await addDoc(collection(db,"consumption"),{branch:S.me.branch,crop:v.crop,kg:Number(v.kg),date:v.date,by:S.user.uid,at:serverTimestamp()});say(f,1,"تم الحفظ ✓");f.kg.value=""}
   catch{say(f,0,"ما انحفظ، حاول مرة ثانية.")}finally{b.disabled=false}},
+async newUser(f,b){const v=val(f);const em=toEmail(v.user);
+  if(em===ADMIN){say(f,0,"هذا اسم المستخدم حقك.");return}
+  b.disabled=true;let sec;
+  try{
+    sec=initializeApp(FBCFG,"add-"+Date.now());const sa=getAuth(sec);
+    const c=await createUserWithEmailAndPassword(sa,em,v.pw);
+    await setDoc(doc(getFirestore(sec),"users",c.user.uid),{name:v.name.trim(),email:em,role:"pending",branch:"",createdAt:serverTimestamp()});
+    await updateDoc(doc(db,"users",c.user.uid),{role:v.role,branch:v.branch});
+    await signOut(sa).catch(()=>{});
+    S.newUserMsg=`<div class="msg ok">تم إضافة ${esc(v.name.trim())} ✓<br>اسم المستخدم: <b dir="ltr">${esc(uname(em))}</b> · الرقم السري: <b dir="ltr">${esc(v.pw)}</b><br>أرسلها له، ويدخل فيها من التطبيق.</div>`;say(f,1,"");f.querySelector("#m").innerHTML=S.newUserMsg;
+    f.querySelectorAll("input").forEach(i=>i.value="");
+  }catch(e){say(f,0,e&&e.code&&e.code.startsWith("auth/")?esc(authErr(e.code)):e&&e.code==="permission-denied"?"الحساب انسوّى، بس قواعد Firebase منعت تحديد الدور. حدده من قائمة المستخدمين تحت.":"صار خطأ، حاول مرة ثانية.")}
+  finally{b.disabled=false;if(sec)deleteApp(sec).catch(()=>{})}},
 async user(f,b){b.disabled=true;const v=val(f);await updateDoc(doc(db,"users",f.dataset.id),{role:v.role,branch:v.branch}).catch(()=>{});b.textContent="تم ✓";setTimeout(()=>{b.textContent=t("حفظ");b.disabled=false},1500)},
 async count(f,b){b.disabled=true;const v=val(f);const br=S.admin?v.br:S.me.branch;const items={};
   f.querySelectorAll("[data-crop]").forEach(i=>{if(i.value!=="")items[i.dataset.crop]=Number(i.value)});
