@@ -137,9 +137,9 @@ nav.tabs button.labt svg{width:30px;height:30px}nav.tabs button.labt.on{backgrou
 .lab .grp h3{font-size:14px;margin:0 0 6px;color:var(--mut);font-weight:600}
 .lab .hint{font-size:13px;color:var(--mut);line-height:1.6}
 .lab textarea{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:70px;color:var(--tx);font-size:16px}
-.lab .vt{width:100%;border-collapse:collapse;font-size:13.5px}
-.lab .vt th{color:var(--mut);font-weight:600;font-size:12px;text-align:start;padding:6px 4px;border-bottom:1px solid var(--line)}
-.lab .vt td{padding:8px 4px;border-bottom:1px solid var(--line)}.lab .vt td.num{direction:ltr;text-align:center}
+.vt{width:100%;border-collapse:collapse;font-size:13.5px}
+.vt th{color:var(--mut);font-weight:600;font-size:12px;text-align:start;padding:6px 4px;border-bottom:1px solid var(--line)}
+.vt td{padding:8px 4px;border-bottom:1px solid var(--line)}.vt td.num{direction:ltr;text-align:center}
 .lch{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
 .c-ok{background:var(--ok);color:var(--esp)}.c-lo{background:#cfe3f5;color:var(--esp)}.c-hi{background:#5d1d12;color:#fff}
 .lsum{display:flex;gap:8px;margin:8px 0 10px}.lsum div{flex:1;text-align:center;border-radius:14px;padding:10px 4px;font-size:12px}.lsum b{display:block;font-size:22px}
@@ -723,7 +723,7 @@ function verdictHTML(r,title){
   return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h4 style="margin:0;color:var(--tx)">${esc(title)}</h4>${overall}</div>
   <div class="lsum"><div class="c-ok"><b>${cnt.ok}</b>مقارب</div><div class="c-lo"><b>${cnt.lo}</b>نازل</div><div class="c-hi"><b>${cnt.hi}</b>مرتفع</div></div>
   <div class="scroll"><table class="vt"><tr><th>المقياس</th><th style="text-align:center">المعتمد</th><th style="text-align:center">القراءة</th><th style="text-align:center">الفرق</th><th>الحالة</th></tr>
-  ${rows.map(x=>`<tr><td>${x.m.n}</td><td class="num">${fmt(x.b,x.m.st)}</td><td class="num">${fmt(x.v,x.m.st)}</td><td class="num">${x.c.d>0?"+":""}${fmt(x.c.d,x.m.st)}</td><td><span class="lch c-${x.c.s}">${LBL[x.c.s]}</span></td></tr>`).join("")}</table></div>
+  ${rows.map(x=>`<tr><td>${x.m.n}</td><td class="num">${fmt(x.b,x.m.st)}</td><td class="num">${fmt(x.v,x.m.st)}</td><td class="num"><bdi dir="ltr">${x.c.d>0?"+":""}${fmt(x.c.d,x.m.st)}</bdi></td><td><span class="lch c-${x.c.s}">${LBL[x.c.s]}</span></td></tr>`).join("")}</table></div>
   ${tips.length?`<h4 style="margin:14px 0 6px">وش يعني هذا؟</h4>${tips.map(x=>`<div class="ltip">${x}</div>`).join("")}`:""}
   ${r.note?`<div class="hint" style="margin-top:8px">📝 ${esc(r.note)}</div>`:""}</div>`;
 }
@@ -734,14 +734,14 @@ function spark(m){
   let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*0.15||1;lo-=pad;hi+=pad;
   const W=300,H=46,y=v=>H-(v-lo)/(hi-lo)*H,x=i=>8+i*(W-16)/(pts.length-1);
   const path=pts.map((r,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(r.metrics[m.k]).toFixed(1)).join(" ");
-  const dots=pts.map((r,i)=>{const c=classify(b,r.metrics[m.k],tol).s;return`<circle cx="${x(i).toFixed(1)}" cy="${y(r.metrics[m.k]).toFixed(1)}" r="3.5" fill="${c==="ok"?"#b5c26a":c==="lo"?"#cfe3f5":"#2a1710"}"/>`}).join("");
+  const dots=pts.map((r,i)=>{const c=classify(b,r.metrics[m.k],tol).s;return`<circle cx="${x(i).toFixed(1)}" cy="${y(r.metrics[m.k]).toFixed(1)}" r="3.5" fill="${c==="ok"?"#b5c26a":c==="lo"?"#cfe3f5":"#5d1d12"}" stroke="#f7ecde" stroke-width=".8"/>`}).join("");
   return`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${m.n}</span><span class="hint" style="direction:ltr">${fmt(b,m.st)} ± ${fmt(tol,m.st)}</span></div>
   <svg class="lsp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="transform:scaleX(-1)"><rect x="0" y="${y(b+tol).toFixed(1)}" width="${W}" height="${Math.max(1,y(b-tol)-y(b+tol)).toFixed(1)}" fill="rgba(181,194,106,.18)"/><line x1="0" x2="${W}" y1="${y(b).toFixed(1)}" y2="${y(b).toFixed(1)}" stroke="rgba(181,194,106,.6)" stroke-dasharray="4 4"/><path d="${path}" fill="none" stroke="#f7ecde" stroke-width="1.6"/>${dots}</svg></div>`;
 }
 function formHTML(prefix,withTol){
   return`<div class="m hint" style="margin-bottom:2px"><span></span><span style="text-align:center">${withTol?"المعتمد":"اليوم"}</span><span style="text-align:center">${withTol?"± السماحية":"المعتمد"}</span></div>`+G.map(g=>`<div class="grp"><h3>${g.t}</h3>${g.m.map(m=>`<div class="m${m.calc?" calc":""}"><div class="n">${m.n}${m.u?`<small>${m.u}</small>`:""}${m.calc?"<small>تنحسب تلقائيًا</small>":""}</div>
-    <input type="number" inputmode="decimal" step="${m.st}" id="${prefix}${m.k}"${m.calc?" readonly":""}>
-    ${withTol?`<input class="tol" type="number" inputmode="decimal" step="${m.st}" id="${prefix}tol_${m.k}" placeholder="±">`:`<span class="hint" id="${prefix}ref_${m.k}" style="text-align:center;direction:ltr"></span>`}</div>`).join("")}</div>`).join("");
+    <input type="text" inputmode="decimal" autocomplete="off" id="${prefix}${m.k}"${m.calc?" readonly":""}>
+    ${withTol?`<input class="tol" type="text" inputmode="decimal" autocomplete="off" id="${prefix}tol_${m.k}" placeholder="±">`:`<span class="hint" id="${prefix}ref_${m.k}" style="text-align:center;direction:ltr"></span>`}</div>`).join("")}</div>`).join("");
 }
 function readForm(prefix){const o={};ALL.forEach(m=>{const el=E(prefix+m.k);const v=el?nm(el.value):null;if(v!=null)o[m.k]=v});const e=ey(o);if(e!=null)o.ey=e;else delete o.ey;return o}
 function wireEY(prefix){["brew_tds","beverage","dose"].forEach(k=>{const el=E(prefix+k);if(el)el.addEventListener("input",()=>{const e=ey(readForm(prefix));E(prefix+"ey").value=e==null?"":e})})}
@@ -901,7 +901,7 @@ function orbStepRender(){
   const st=STEPS[L.orbStep];E("stTitle").textContent=st.t;E("stCount").textContent=(L.orbStep+1)+" من "+STEPS.length;
   E("stBar").innerHTML=STEPS.map((_,i)=>`<i class="${i<L.orbStep?"done":i===L.orbStep?"cur":""}"></i>`).join("");
   E("stFields").innerHTML=`<div class="m hint" style="margin-bottom:2px"><span></span><span style="text-align:center">اليوم</span><span style="text-align:center">المعتمد</span></div>`+st.k.map(k=>{const m=BY[k],b=L.base.metrics[k],rq=st.req.includes(k);
-    return`<div class="m${m.calc?" calc":""}"><div class="n">${m.n}${rq?` <span class="lreq">*</span>`:""}<small>${m.u||""}${m.calc?" · تنحسب تلقائيًا":(!rq?" · اختياري":"")}</small></div><input type="number" inputmode="decimal" step="${m.st}" id="o_${k}"${m.calc?" readonly":""} value="${L.orbVals[k]!=null?L.orbVals[k]:""}"><span class="hint" style="text-align:center;direction:ltr">${b!=null?fmt(b,m.st):"—"}</span></div>`}).join("");
+    return`<div class="m${m.calc?" calc":""}"><div class="n">${m.n}${rq?` <span class="lreq">*</span>`:""}<small>${m.u||""}${m.calc?" · تنحسب تلقائيًا":(!rq?" · اختياري":"")}</small></div><input type="text" inputmode="decimal" autocomplete="off" id="o_${k}"${m.calc?" readonly":""} value="${L.orbVals[k]!=null?L.orbVals[k]:""}"><span class="hint" style="text-align:center;direction:ltr">${b!=null?fmt(b,m.st):"—"}</span></div>`}).join("");
   E("stErr").textContent="";E("stBack").style.visibility=L.orbStep?"visible":"hidden";E("stNext").textContent=L.orbStep===STEPS.length-1?"قارن بالمعتمد":"التالي";
   st.k.forEach(k=>{if(BY[k].calc)return;E("o_"+k).addEventListener("input",function(){const v=nm(this.value);if(v==null)delete L.orbVals[k];else L.orbVals[k]=v;const e=ey(L.orbVals);if(e!=null)L.orbVals.ey=e;else delete L.orbVals.ey;if(E("o_ey"))E("o_ey").value=L.orbVals.ey!=null?L.orbVals.ey:"";orbUpdate()})});
 }
