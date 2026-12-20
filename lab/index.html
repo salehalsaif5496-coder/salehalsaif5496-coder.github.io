@@ -60,6 +60,21 @@ input[type=number]{direction:ltr;text-align:center}
 .center{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;color:var(--mut)}
 .hide{display:none!important}
 svg.sp{width:100%;height:46px;display:block}
+/* رادار الذائقة داخل الكرة */
+.rdwrap{background:#000;border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:12px 10px 14px;margin-bottom:12px}
+.rdhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.rdhead b{font-size:15px}
+.rdtag{font-size:11px;border-radius:20px;padding:2px 9px;white-space:nowrap}
+.rdtag.no{background:rgba(239,227,200,.12);color:#EFE3C8}.rdtag.ok{background:rgba(139,195,74,.18);color:var(--ok)}
+#rdSvg{width:100%;max-width:340px;display:block;margin:0 auto;direction:ltr;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#rdSvg.ed{cursor:grab}
+#rdSvg .hd{outline:none}#rdSvg .hd:focus .ring{stroke:#EFE3C8;stroke-width:2}
+.rdcards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rdcards div{background:#0B0B0B;border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px}
+.rdcards b{direction:ltr;color:#EFE3C8}
+.rdbtns{display:flex;gap:8px}.rdbtns .btn{flex:1}
+.rdbtns .btn:not(.ghost){background:#EFE3C8;color:#1A0089}
+body.orbmode .desc{display:none}
 .toast{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);background:var(--ok);color:#0D0240;font-weight:700;padding:10px 16px;border-radius:12px;z-index:9;font-size:14px}
 
 body.orbmode,html:has(body.orbmode){background:#000}
@@ -134,6 +149,13 @@ body.orbmode input,body.orbmode textarea,body.orbmode select{background:#111}
 
   <!-- الكرة -->
   <section id="t-orb" class="hide">
+    <div id="rdBox" class="rdwrap hide">
+      <div class="rdhead"><b id="rdTitle">بروفايل الذائقة</b><span id="rdTag" class="rdtag no">غير معتمد</span></div>
+      <svg id="rdSvg" viewBox="0 0 340 330" role="group"></svg>
+      <div class="rdcards" id="rdCards"></div>
+      <div class="hint" id="rdHint" style="margin-top:8px"></div>
+      <div class="rdbtns hide" id="rdBtns"><button class="btn" id="rdSave">اعتماد البروفايل</button><button class="btn ghost" id="rdReset">رجوع للوصف</button></div>
+    </div>
     <div id="orbNoBase" class="card hide"><b>اعتمد الوصفة أولًا.</b><div class="hint">الكرة تقارن بالمعتمد، فسجّل الكوب المعتمد من تبويب «المعتمد».</div></div>
     <div id="orbMain">
       <div class="orbwrap"><canvas id="orbCv"></canvas></div>
@@ -373,7 +395,8 @@ function fillBaseForm() {
 function renderAll() {
   var rc = recipeById(rid());
   orbReset();
-  $('bstate').innerHTML = base ? '✓ معتمد من ' + new Date(base.approved_at).toLocaleDateString('ar-SA-u-ca-gregory', {day:'numeric', month:'long', year:'numeric'}) + (base.taste_note ? '<br>الذائقة: ' + esc(base.taste_note) : '') : 'ما فيه معتمد لهالوصفة بهالفرع إلى الآن.' + (rc && rc.profile ? '<br>وصف الوصفة: ' + esc(rc.profile) : '');
+  $('bstate').innerHTML = base ? '✓ معتمد من ' + new Date(base.approved_at).toLocaleDateString('ar-SA-u-ca-gregory', {day:'numeric', month:'long', year:'numeric'}) + (base.taste_note ? '<span class="desc"><br>الذائقة: ' + esc(base.taste_note) + '</span>' : '') : 'ما فيه معتمد لهالوصفة بهالفرع إلى الآن.' + (rc && rc.profile ? '<span class="desc"><br>وصف الوصفة: ' + esc(rc.profile) + '</span>' : '');
+  radarLoad();
   fillBaseForm();
   $('noBase').classList.toggle('hide', !!base);
   $('todayWrap').classList.toggle('hide', !base);
@@ -412,9 +435,10 @@ async function init() {
   try {
     var ok = await api('/rest/v1/rpc/is_admin', {method:'POST', body:{}});
     if (ok !== true) throw new Error('no');
+    isFounder = ok === true;
   } catch (e) { $('gate').innerHTML = '🔒<br>هذا القسم خاص.<br><a class="back" href="/" style="margin-top:10px">ارجع للتطبيق</a>'; return; }
 
-  recipes = await api('/rest/v1/recipes?select=id,name,category,method,dose_g,yield_g,grind_setting,water_temp_c,profile,status&order=category,method,name');
+  recipes = await api('/rest/v1/recipes?select=id,name,product_id,category,method,dose_g,yield_g,grind_setting,water_temp_c,profile,status&order=category,method,name');
   var groups = {};
   recipes.forEach(function (r) { var g = (r.category || 'أخرى') + (r.method ? ' · ' + r.method : ''); (groups[g] = groups[g] || []).push(r); });
   $('recipe').innerHTML = Object.keys(groups).map(function (g) {
@@ -426,12 +450,20 @@ async function init() {
     $('branches').innerHTML = Object.keys(bset).map(function (b) { return '<option value="' + esc(b) + '">'; }).join('');
   } catch (e) {}
   try { var last = JSON.parse(localStorage.getItem('rays-lab-last') || 'null'); if (last && recipeById(last.r)) { $('recipe').value = last.r; $('branch').value = last.b; } } catch (e) {}
+  // جاي من زر "اختبر وصفتك في الكرة" في تبويب الوصفات: ?drink=espresso&crop=ID يختار نفس الوصفة
+  try {
+    var qp = new URLSearchParams(location.search), qc = qp.get('crop'), qd = qp.get('drink');
+    var DRINK = { espresso: 'الإسبريسو', drip: 'الدريب', batch: 'قهوة اليوم' };
+    if (qc) { var hit = recipes.filter(function (r) { return (r.product_id === qc || r.id === qc) && (!DRINK[qd] || r.category === DRINK[qd]); })[0]; if (hit) $('recipe').value = hit.id; }
+  } catch (e) {}
 
   $('baseForm').innerHTML = formHTML('b_', true);
   $('readForm').innerHTML = formHTML('r_', false);
   wireEY('b_'); wireEY('r_');
   renderDevices();
   orbWire();
+  try { products = await api('/rest/v1/products?select=id,name,name_en,tasting_notes,tasting_notes_en,description'); } catch (e) { products = []; }
+  radarWire();
   $('recipe').onchange = loadRecipe;
   $('branch').onchange = loadRecipe;
 
@@ -469,14 +501,20 @@ async function init() {
 }
 
 /* ===== الكرة: إدخال بالترتيب + مؤشر القرب ===== */
-var STEPS = [
- {t:'١ · مقياسات الأملاح', k:['water_tds','gh'], req:['water_tds','gh']},
- {t:'٢ · القلوية', k:['kh','water_ph'], req:['kh']},
- {t:'٣ · الأنف الإلكتروني (اختياري — لاحقًا)', k:['e_aroma'], req:[]},
- {t:'٤ · اللسان الإلكتروني (اختياري — لاحقًا)', k:['e_sour','e_bitter','e_astr','e_umami'], req:[]},
- {t:'٥ · الريفراكتوميتر', k:['brew_tds','beverage','ey','brew_ph'], req:['brew_tds','beverage']},
- {t:'٦ · وصفتي اليوم', k:['dose','water_in','grind','water_temp','time'], req:['dose','water_in','grind','water_temp','time']}
+/* أجهزة الكرة: false = الخطوة مخفية بالكامل (ما تنعرض، ما تنحسب في الشريط ولا في «x من y»،
+   وما تأثر على لون الكرة ولا نسبة المطابقة). رجّعها true وترجع الخطوة مثل ما كانت. */
+var ORB_DEVICES = { enose: false, etongue: false, refractometer: false };
+var ALL_STEPS = [
+ {t:'مقياسات الأملاح', k:['water_tds','gh'], req:['water_tds','gh']},
+ {t:'القلوية', k:['kh','water_ph'], req:['kh']},
+ {t:'الأنف الإلكتروني (اختياري — لاحقًا)', dev:'enose', k:['e_aroma'], req:[]},
+ {t:'اللسان الإلكتروني (اختياري — لاحقًا)', dev:'etongue', k:['e_sour','e_bitter','e_astr','e_umami'], req:[]},
+ {t:'الريفراكتوميتر', dev:'refractometer', k:['brew_tds','beverage','ey','brew_ph'], req:['brew_tds','beverage']},
+ {t:'وصفتي اليوم', k:['dose','water_in','grind','water_temp','time'], req:['dose','water_in','grind','water_temp','time']}
 ];
+var STEPS = ALL_STEPS.filter(function (st) { return !st.dev || ORB_DEVICES[st.dev] === true; });
+STEPS.forEach(function (st, i) { st.t = (i + 1).toLocaleString('ar-SA') + ' · ' + st.t; }); // الترقيم يمشي على الخطوات الظاهرة بس
+var ORB_HIDDEN = {}; ALL_STEPS.forEach(function (st) { if (STEPS.indexOf(st) < 0) st.k.forEach(function (k) { ORB_HIDDEN[k] = 1; }); });
 var FIX = {
  water_tds:{hi:'أملاح الماء أعلى من المعتمد: افحص الفلتر أو بدّل الخرطوشة.', lo:'أملاح الماء أقل من المعتمد: الفلتر يشيل زيادة، أو الماء مخلوط بماء RO.'},
  gh:{hi:'العسر أعلى: الماء بيسحب أكثر ويطلع الكوب أثقل. راجع الفلتر.', lo:'العسر أقل: الكوب بيطلع أخف وأقل حلاوة. راجع الفلتر.'},
@@ -499,6 +537,7 @@ var orbStep = 0, orbVals = {}, orbActive = false, orbState = {red:0, green:.25, 
 function orbScore(vals) {
   var zs = [];
   ALL.forEach(function (m) {
+    if (ORB_HIDDEN[m.k]) return; // مقياس جهاز مخفي: ما يدخل في لون الكرة ولا النسبة
     var b = base && base.metrics[m.k], v = vals[m.k];
     if (b == null || v == null) return;
     var tol = tolOf(m.k) || 1e-9, d = v - b;
@@ -648,6 +687,169 @@ function orbWire() {
   }
   requestAnimationFrame(draw);
 })();
+
+/* ===== رادار الذائقة (داخل الكرة) =====
+   6 محاور مع عقارب الساعة من فوق، كل محور 0–10.
+   المعتمد يُقرأ من sensory_profiles (crop_id + drink_type)، وإذا ما فيه يُشتق من وصف المنتج. */
+var isFounder = false, products = [];
+var RD_AX = [
+  {k:'aroma', ar:'الرائحة', en:'Aroma'}, {k:'body', ar:'القوام', en:'Body'}, {k:'sweetness', ar:'الحلاوة', en:'Sweetness'},
+  {k:'acidity', ar:'الحمضية', en:'Acidity'}, {k:'bitterness', ar:'المرارة', en:'Bitterness'}, {k:'dryness', ar:'النشفان', en:'Dryness'}];
+var RD_DRINK = {'الإسبريسو':'espresso', 'الدريب':'drip', 'قهوة اليوم':'batch'};
+var RD = {crop:null, drink:null, vals:null, desc:null, approved:null, dirty:false, focus:0};
+var RD_C = 170, RD_CY = 165, RD_R = 118, WC = '#EFE3C8', WC_DARK = '#C9AF7F';
+function rdEN() { try { return (window.__RAYS_LANG || localStorage.getItem('rays-lang')) === 'en'; } catch (e) { return false; } }
+function rdT(ar, en) { return rdEN() ? en : ar; }
+function productById(id) { for (var i = 0; i < products.length; i++) if (products[i].id === id) return products[i]; return null; }
+
+// القيم الأولية من الوصف: كل اللي ما ذُكر = 5
+function rdFromText(txt) {
+  var t = ' ' + String(txt || '').toLowerCase().replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ئ/g, 'ي').replace(/ء/g, '') + ' ';
+  var v = {aroma:5, body:5, sweetness:5, acidity:5, bitterness:5, dryness:5};
+  var has = function (re) { return re.test(t); };
+  var hi = '(اعلي|عالي|عاليه|قوي|قويه|ثقيل|ممتلي|ممتليء|واضح|واضحه|ابرز|بارز|كثير|high|strong|heavy|full|clear|bright|pronounced)';
+  var lo = '(خفيف|خفيفه|قليل|قليله|منخفض|ناعم|light|low|soft|mild)';
+  // الرائحة: زهري / عطري / فاكهي
+  if (has(/(زهر|ورد|ياسمين|عطر|كركديه|رائحه|floral|jasmine|rose|aroma|hibiscus)/)) v.aroma = 7;
+  if (has(/(فاكه|fruit)/)) v.aroma = Math.max(v.aroma, 6);
+  if (has(new RegExp('(رائحه|aroma)\\s*' + hi))) v.aroma = 8;
+  // القوام
+  if (has(/(قوام|body)/)) {
+    if (has(new RegExp('(قوام|body)\\s*' + hi)) || has(new RegExp(hi.replace('(', '(?:') + '\\s*(body)'))) v.body = 8;
+    else if (has(new RegExp('(قوام|body)\\s*' + lo)) || has(/(light|low)\s*body/)) v.body = 3;
+    else if (has(/(قوام|body)\s*(متوسط|medium)|medium\s*body/)) v.body = 5;
+    else v.body = 6;
+  }
+  // الحلاوة
+  if (has(/(حلاو|حلو|عسل|كراميل|سكر|شوكولات|توفي|sweet|honey|caramel|sugar|chocolate|toffee)/)) v.sweetness = 7;
+  if (has(new RegExp('(حلاوه|sweetness)\\s*' + hi)) || has(/clear\s*sweetness/)) v.sweetness = 8;
+  if (has(/(سموذ|smooth)/)) v.sweetness = Math.max(v.sweetness, 6);
+  // الحمضية: حمضية صريحة أو فواكه/حمضيات
+  if (has(/(حمض|حموض|ليمون|برتقال|تفاح|اناناس|توت|فراوله|كركديه|عنب|فاكه|acid|citrus|lemon|apple|pineapple|berry|fruit|hibiscus)/)) v.acidity = 7;
+  if (has(new RegExp('(حمضيه|حموضه|فاكهيه|acidity|fruit\\w*)\\s*' + hi))) v.acidity = 8;
+  if (has(new RegExp('(حمضيه|حموضه|acidity)\\s*' + lo))) v.acidity = 3;
+  // المرارة
+  if (has(/(مرار|مر |bitter)/)) v.bitterness = 7;
+  if (has(new RegExp('(مراره|bitterness)\\s*' + hi))) v.bitterness = 8;
+  if (has(new RegExp('(مراره|bitterness)\\s*' + lo))) v.bitterness = 3;
+  if (v.bitterness === 5 && has(/(داكن|dark)/)) v.bitterness = 6;
+  if (v.bitterness === 5 && has(/(سموذ|smooth)/)) v.bitterness = 4;
+  // النشفان
+  if (has(/(نشفان|نشف|جفاف|قابض|قبض|dry|astring)/)) v.dryness = 7;
+  if (has(new RegExp('(نشفان|dryness)\\s*' + hi))) v.dryness = 8;
+  if (has(new RegExp('(نشفان|dryness)\\s*' + lo))) v.dryness = 3;
+  return v;
+}
+
+function rdPt(i, val) { var a = -Math.PI / 2 + i * Math.PI / 3; return [RD_C + RD_R * (val / 10) * Math.cos(a), RD_CY + RD_R * (val / 10) * Math.sin(a)]; }
+function rdDraw() {
+  var g = '', i, r, en = rdEN();
+  g += '<rect x="0" y="0" width="340" height="330" fill="#000"/>';
+  for (r = 1; r <= 10; r++) {
+    g += '<polygon points="' + RD_AX.map(function (_, j) { return rdPt(j, r).map(function (n) { return n.toFixed(1); }).join(','); }).join(' ') + '" fill="none" stroke="rgba(239,231,211,' + (r % 5 ? .08 : .2) + ')" stroke-width="1"/>';
+  }
+  for (i = 0; i < 6; i++) {
+    var e = rdPt(i, 10), l = rdPt(i, 11.9);
+    g += '<line x1="' + RD_C + '" y1="' + RD_CY + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="rgba(239,231,211,.16)"/>';
+    var anc = Math.abs(l[0] - RD_C) < 4 ? 'middle' : (l[0] > RD_C ? 'start' : 'end');
+    g += '<text x="' + l[0].toFixed(1) + '" y="' + (l[1] + 5).toFixed(1) + '" text-anchor="' + anc + '" font-size="13" font-weight="600" fill="' + (RD.focus === i && RD.edit ? WC : 'rgba(239,231,211,.78)') + '" font-family="Plex,system-ui,sans-serif">' + esc(en ? RD_AX[i].en : RD_AX[i].ar) + '</text>';
+  }
+  var pts = RD_AX.map(function (a, j) { return rdPt(j, RD.vals[a.k]); });
+  g += '<polygon points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="' + WC + '" fill-opacity=".38" stroke="' + WC_DARK + '" stroke-width="2" stroke-linejoin="round"/>';
+  pts.forEach(function (p, j) {
+    var a = RD_AX[j];
+    g += '<g class="hd" data-i="' + j + '"' + (isFounder ? ' tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="10" aria-valuenow="' + RD.vals[a.k] + '" aria-label="' + esc(en ? a.en : a.ar) + '"' : '') + '>' +
+      '<circle class="ring" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (isFounder ? 9 : 5) + '" fill="#000" stroke="' + WC_DARK + '" stroke-width="1.5"/>' +
+      '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (isFounder ? 4.5 : 3) + '" fill="' + WC + '"/></g>';
+  });
+  $('rdSvg').innerHTML = g;
+  $('rdCards').innerHTML = RD_AX.map(function (a) { return '<div><span>' + esc(en ? a.en : a.ar) + '</span><b>' + RD.vals[a.k] + '/10</b></div>'; }).join('');
+  var appr = RD.approved && !RD.dirty && RD_AX.every(function (a) { return RD.approved[a.k] === RD.vals[a.k]; });
+  $('rdTag').textContent = appr ? rdT('معتمد', 'Approved') : rdT('غير معتمد', 'Not approved');
+  $('rdTag').className = 'rdtag ' + (appr ? 'ok' : 'no');
+  var fh = Array.prototype.filter.call($('rdSvg').querySelectorAll('.hd'), function (h) { return +h.getAttribute('data-i') === RD.focus; })[0];
+  if (RD.refocus && fh) { fh.focus({preventScroll:true}); RD.refocus = false; }
+  wireHandles();
+}
+function wireHandles() {
+  if (!isFounder) return;
+  Array.prototype.forEach.call($('rdSvg').querySelectorAll('.hd'), function (h) {
+    var i = +h.getAttribute('data-i');
+    h.onfocus = function () { RD.focus = i; };
+    h.onkeydown = function (e) {
+      var d = (e.key === 'ArrowUp' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowDown' || e.key === 'ArrowLeft') ? -1 : 0;
+      if (!d) return; e.preventDefault();
+      var k = RD_AX[i].k, nv = Math.max(0, Math.min(10, RD.vals[k] + d));
+      if (nv !== RD.vals[k]) { RD.vals[k] = nv; RD.dirty = true; }
+      RD.focus = i; RD.refocus = true; rdDraw();
+    };
+  });
+}
+// الضغط والسحب: أقرب محور للإصبع، والقيمة = إسقاط الإصبع على المحور مقرّبة لعدد صحيح
+function rdLocal(e) {
+  var svg = $('rdSvg'), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  var p = pt.matrixTransform(svg.getScreenCTM().inverse()); return [p.x - RD_C, p.y - RD_CY];
+}
+function rdApply(e, lockAxis) {
+  var d = rdLocal(e), best = lockAxis, bestDot = -Infinity;
+  if (best == null) for (var i = 0; i < 6; i++) { var a = -Math.PI / 2 + i * Math.PI / 3, dot = d[0] * Math.cos(a) + d[1] * Math.sin(a); if (dot > bestDot) { bestDot = dot; best = i; } }
+  var a2 = -Math.PI / 2 + best * Math.PI / 3, proj = d[0] * Math.cos(a2) + d[1] * Math.sin(a2);
+  var v = Math.max(0, Math.min(10, Math.round(proj / RD_R * 10))), k = RD_AX[best].k;
+  RD.focus = best;
+  if (RD.vals[k] !== v) { RD.vals[k] = v; RD.dirty = true; }
+  rdDraw();
+  return best;
+}
+function radarWire() {
+  var svg = $('rdSvg'), drag = null;
+  svg.classList.toggle('ed', isFounder);
+  if (isFounder) {
+    svg.addEventListener('pointerdown', function (e) {
+      if (!RD.vals) return; e.preventDefault();
+      try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+      drag = {id: e.pointerId, axis: null}; RD.edit = true;
+      drag.axis = rdApply(e, null); // المحور يتحدد عند الضغط ويثبت طول السحبة
+    });
+    svg.addEventListener('pointermove', function (e) { if (drag && e.pointerId === drag.id) { e.preventDefault(); rdApply(e, drag.axis); } });
+    var end = function (e) { if (drag && e.pointerId === drag.id) { drag = null; RD.edit = false; RD.refocus = true; rdDraw(); } };
+    svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  }
+  $('rdSave').onclick = async function () {
+    if (!isFounder || !RD.crop || !RD.drink) return;
+    var b = this; b.disabled = true;
+    var row = {crop_id: RD.crop, drink_type: RD.drink};
+    RD_AX.forEach(function (a) { row[a.k] = RD.vals[a.k]; });
+    try {
+      var r = await api('/rest/v1/sensory_profiles?on_conflict=crop_id,drink_type', {method:'POST', prefer:'resolution=merge-duplicates,return=representation', body:row});
+      RD.approved = {}; RD_AX.forEach(function (a) { RD.approved[a.k] = (r && r[0] ? +r[0][a.k] : RD.vals[a.k]); });
+      RD.dirty = false; rdDraw(); toast(rdT('اعتُمد البروفايل ✓', 'Profile approved ✓'));
+    } catch (e) { alert(rdT('ما انحفظ: ', 'Not saved: ') + e.message); }
+    b.disabled = false;
+  };
+  $('rdReset').onclick = function () { if (!RD.desc) return; RD.vals = JSON.parse(JSON.stringify(RD.desc)); RD.dirty = true; rdDraw(); };
+}
+var rdSeq = 0;
+async function radarLoad() {
+  var rc = recipeById(rid()), seq = ++rdSeq;
+  var drink = rc && RD_DRINK[rc.category], crop = rc && rc.product_id;
+  if (!drink || !crop) { $('rdBox').classList.add('hide'); return; }
+  var pr = productById(crop), en = rdEN();
+  var txt = [pr && (en && pr.tasting_notes_en ? pr.tasting_notes_en : pr.tasting_notes), rc.profile].filter(Boolean).join(' - ');
+  RD.crop = crop; RD.drink = drink; RD.desc = rdFromText(txt); RD.approved = null; RD.dirty = false; RD.focus = 0;
+  var rows = [];
+  try { rows = await api('/rest/v1/sensory_profiles?crop_id=eq.' + encodeURIComponent(crop) + '&drink_type=eq.' + drink + '&select=*'); } catch (e) { rows = []; }
+  if (seq !== rdSeq) return;
+  if (rows && rows[0]) { RD.approved = {}; RD_AX.forEach(function (a) { var x = Math.round(+rows[0][a.k]); RD.approved[a.k] = isFinite(x) ? Math.max(0, Math.min(10, x)) : 5; }); }
+  RD.vals = JSON.parse(JSON.stringify(RD.approved || RD.desc));
+  $('rdTitle').textContent = rdT('بروفايل الذائقة', 'Taste profile') + (pr ? ' · ' + (en && pr.name_en ? pr.name_en : pr.name) : '');
+  $('rdHint').textContent = isFounder ? rdT('اضغط في أي مكان واسحب: أقرب محور يتبع إصبعك (للخارج = أعلى لين 10). أو اختر نقطة وغيّرها بالأسهم.', 'Press anywhere and drag: the closest axis follows your finger (outward = higher, up to 10). Or focus a point and use the arrow keys.')
+    : (RD.approved ? '' : rdT('مأخوذ من وصف المحصول، ما انعتمد بعد.', 'Derived from the crop description, not approved yet.'));
+  $('rdHint').classList.toggle('hide', !$('rdHint').textContent);
+  $('rdBtns').classList.toggle('hide', !isFounder);
+  $('rdSave').textContent = rdT('اعتماد البروفايل', 'Approve profile'); $('rdReset').textContent = rdT('رجوع للوصف', 'Back to description');
+  $('rdBox').classList.remove('hide');
+  rdDraw();
+}
 
 function show(t) {
   ['today','base','dev','orb'].forEach(function (x) { $('t-' + x).classList.toggle('hide', x !== t); });
