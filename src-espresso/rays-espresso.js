@@ -63,7 +63,7 @@
   function usable(sc) { return sc && sc.dial_min != null && sc.dial_max != null && sc.step != null && Number(sc.dial_max) > Number(sc.dial_min) && Number(sc.step) > 0; }
   function stagesOf(r) {
     var st = Array.isArray(r.pressure_stages) ? r.pressure_stages : [];
-    return st.map(function (x) { return { bar: num(x && x.bar), from_second: num(x && x.from_second) }; })
+    return st.map(function (x) { return { bar: num(x && x.bar), from_second: num(x && x.from_second), ml: num(x && x.ml) }; })
       .filter(function (x) { return x.bar != null && x.from_second != null; })
       .sort(function (a, b) { return a.from_second - b.from_second; });
   }
@@ -118,10 +118,11 @@
   // segs: [{a, b, bar}] بعد التشريب؛ pre = ثواني التشريب؛ end = نهاية الشوت
   function chartSVG(pre, segs, end) {
     var W = 320, H = 170, l = 30, r = 12, t = 14, b = 30, pw = W - l - r, ph = H - t - b;
-    var ymax = 10; segs.forEach(function (s) { if (s.bar > ymax) ymax = Math.ceil(s.bar); });
+    var ymax = 10; // ثابت 0–10
     var X = function (s) { return l + pw * (s / end); }, Y = function (v) { return t + ph * (1 - v / ymax); };
     var g = '';
-    for (var y = 0; y <= ymax; y += 2) g += '<line x1="' + l + '" y1="' + Y(y).toFixed(1) + '" x2="' + (W - r) + '" y2="' + Y(y).toFixed(1) + '" stroke="' + LINE + '" stroke-width="1"/><text x="' + (l - 6) + '" y="' + (Y(y) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="' + MUT + '">' + y + '</text>';
+    g += '<line x1="' + l + '" y1="' + Y(0).toFixed(1) + '" x2="' + (W - r) + '" y2="' + Y(0).toFixed(1) + '" stroke="' + LINE + '" stroke-width="1"/><text x="' + (l - 6) + '" y="' + (Y(0) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="' + MUT + '">0</text>';
+    [3, 6, 9].forEach(function (y) { g += '<line x1="' + l + '" y1="' + Y(y).toFixed(1) + '" x2="' + (W - r) + '" y2="' + Y(y).toFixed(1) + '" stroke="' + LINE + '" stroke-width="1"/><text x="' + (l - 6) + '" y="' + (Y(y) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="' + MUT + '">' + y + '</text>'; });
     if (pre > 0) {
       g += '<rect x="' + X(0) + '" y="' + t + '" width="' + (X(pre) - X(0)).toFixed(1) + '" height="' + ph + '" fill="rgba(239,231,211,.07)"/>' +
         '<text x="' + ((X(0) + X(pre)) / 2).toFixed(1) + '" y="' + (t + 14) + '" text-anchor="middle" font-size="10.5" fill="' + MUT + '">' + esc(T('تشريب', 'Pre-inf.')) + '</text>';
@@ -154,9 +155,9 @@
         chartSVG(pre, [{ a: pre, b: end, bar: bar }], end);
     }
     var st = stagesOf(r), pre0 = st[0].from_second, end2 = shotEnd(r, st[st.length - 1].from_second);
-    var segs = st.map(function (s, i) { return { a: s.from_second, b: i < st.length - 1 ? st[i + 1].from_second : end2, bar: s.bar }; });
+    var segs = st.map(function (s, i) { return { a: s.from_second, b: i < st.length - 1 ? st[i + 1].from_second : end2, bar: s.bar, ml: s.ml }; });
     var cards = '<div class="re-card re-mut">0–' + fs(pre0) + esc(T('ث', 's')) + ' · ' + esc(T('تشريب', 'Pre-infusion')) + '</div>' +
-      segs.map(function (s) { return '<div class="re-card">' + fs(s.a) + '–' + fs(s.b) + esc(T('ث', 's')) + ' · ' + fs(s.bar) + esc(T(' بار', ' bar')) + '</div>'; }).join('');
+      segs.map(function (s) { return '<div class="re-card">' + fs(s.a) + '–' + fs(s.b) + esc(T('ث', 's')) + ' · ' + fs(s.bar) + esc(T(' بار', ' bar')) + (s.ml != null ? ' · ' + fs(s.ml) + esc(T(' مل', ' ml')) : '') + '</div>'; }).join('');
     return chartSVG(pre0, segs, end2) + '<div class="re-cards">' + cards + '</div>';
   }
   function viewHTML(r) {
@@ -170,8 +171,9 @@
     var opts = '<option value="">' + esc(T('— اختر الطاحونة —', '— Choose grinder —')) + '</option>' + scs.map(function (s) { return '<option value="' + esc(s.name) + '"' + (s.name === d.grinder ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('');
     var sc = scaleOf(d.grinder), rng = usable(sc) ? ' min="' + sc.dial_min + '" max="' + sc.dial_max + '" step="' + sc.step + '"' : '';
     var stages = (d.stages || []).map(function (s, i) {
-      return '<div class="re-row" data-i="' + i + '"><label>' + esc(T('البار', 'Bar')) + '<input class="re-in" data-k="bar" type="number" inputmode="decimal" step="0.1" min="0" max="12" value="' + (s.bar == null ? '' : s.bar) + '"></label>' +
+      return '<div class="re-row" data-i="' + i + '"><label>' + esc(T('البار', 'Bar')) + '<input class="re-in" data-k="bar" type="number" inputmode="decimal" step="0.5" min="3" max="9" value="' + (s.bar == null ? '' : s.bar) + '"></label>' +
         '<label>' + esc(T('من الثانية', 'From second')) + '<input class="re-in" data-k="from" type="number" inputmode="decimal" step="0.5" min="0.5" value="' + (s.from_second == null ? '' : s.from_second) + '"></label>' +
+        '<label>' + esc(T('المل', 'ml')) + '<input class="re-in" data-k="ml" type="number" inputmode="numeric" step="1" min="0" value="' + (s.ml == null ? '' : s.ml) + '"></label>' +
         '<button type="button" class="re-del" data-del="' + i + '" aria-label="' + esc(T('حذف', 'Delete')) + '">✕</button></div>';
     }).join('');
     return '<div class="re-form">' +
@@ -181,21 +183,21 @@
       '<div class="re-err" id="re-gerr"></div>' +
       '<div class="re-seg"><button type="button" data-pt="flat" class="' + (d.type === 'flat' ? 'on' : '') + '">' + esc(T('ثابت', 'Flat')) + '</button><button type="button" data-pt="stepped" class="' + (d.type === 'stepped' ? 'on' : '') + '">' + esc(T('متدرّج', 'Stepped')) + '</button></div>' +
       (d.type === 'flat' ? '<div class="re-2"><label>' + esc(T('مدة التشريب (ث)', 'Pre-infusion (s)')) + '<input id="re-pre" type="number" inputmode="decimal" min="0" step="0.5" value="' + (d.pre == null ? '' : d.pre) + '"></label>' +
-        '<label>' + esc(T('البار المستهدف', 'Target bar')) + '<input id="re-bar" type="number" inputmode="decimal" min="0" max="12" step="0.1" value="' + (d.bar == null ? '' : d.bar) + '"></label></div>' : '') +
+        '<label>' + esc(T('البار المستهدف', 'Target bar')) + '<input id="re-bar" type="number" inputmode="decimal" min="3" max="9" step="0.5" value="' + (d.bar == null ? '' : d.bar) + '"></label></div>' : '') +
       (d.type === 'stepped' ? '<div id="re-stages">' + stages + '</div><button type="button" class="re-add" id="re-add">' + esc(T('+ مرحلة', '+ Stage')) + '</button>' : '') +
       '<div class="re-err" id="re-perr"></div>' +
       '<div class="re-acts"><button type="button" class="re-save" id="re-save">' + esc(T('حفظ', 'Save')) + '</button><button type="button" class="re-cancel" id="re-cancel">' + esc(T('إلغاء', 'Cancel')) + '</button></div></div>';
   }
   function draftOf(r) {
     return { grinder: r.grinder || '', grind: num(r.grind_setting_num), type: r.pressure_profile_type || '', pre: num(r.preinfusion_seconds), bar: num(r.target_bar),
-      stages: stagesOf(r).map(function (s) { return { bar: s.bar, from_second: s.from_second }; }) };
+      stages: stagesOf(r).map(function (s) { return { bar: s.bar, from_second: s.from_second, ml: s.ml }; }) };
   }
   // يحوّل المسودة لشكل صف الوصفة عشان نرسمها مباشرة
   function draftRow(r, d) {
     var o = {}; for (var k in r) o[k] = r[k];
     o.grinder = d.grinder || null; o.grind_setting_num = d.gOk ? d.grind : (d.lastGood != null ? d.lastGood : null);
     o.pressure_profile_type = d.type || null; o.preinfusion_seconds = d.pre; o.target_bar = d.bar;
-    o.pressure_stages = d.type === 'stepped' ? (d.stages || []).filter(function (s) { return s.bar != null && s.from_second != null && s.bar >= 0 && s.bar <= 12 && s.from_second > 0; }) : null;
+    o.pressure_stages = d.type === 'stepped' ? (d.stages || []).filter(function (s) { return s.bar != null && s.from_second != null && s.bar >= 3 && s.bar <= 9 && s.from_second > 0; }) : null;
     return o;
   }
   function grindCheck(d) {
@@ -213,14 +215,15 @@
     if (d.type === 'flat') {
       if (d.pre == null || d.bar == null) return T('اكتب مدة التشريب والبار المستهدف', 'Enter pre-infusion and target bar');
       if (d.pre < 0) return T('مدة التشريب ما تكون بالسالب', 'Pre-infusion cannot be negative');
-      if (d.bar < 0 || d.bar > 12) return T('البار لازم بين 0 و 12', 'Bar must be 0–12');
+      if (d.bar < 3 || d.bar > 9) return T('البار لازم بين 3 و 9', 'Bar must be 3–9');
       return '';
     }
     if (!d.stages.length) return T('أضف مرحلة وحدة على الأقل', 'Add at least one stage');
     for (var i = 0; i < d.stages.length; i++) {
       var s = d.stages[i];
       if (s.bar == null || s.from_second == null) return T('كمّل البار والثانية لكل مرحلة', 'Fill bar and second for every stage');
-      if (s.bar < 0 || s.bar > 12) return T('البار لازم بين 0 و 12', 'Bar must be 0–12');
+      if (s.bar < 3 || s.bar > 9) return T('البار لازم بين 3 و 9', 'Bar must be 3–9');
+      if (s.ml != null && s.ml < 0) return T('المل ما يكون بالسالب', 'ml cannot be negative');
       if (s.from_second <= 0) return T('"من الثانية" لازم أكبر من صفر', '"From second" must be above 0');
       if (i && s.from_second === d.stages[i - 1].from_second) return T('فيه مرحلتين بنفس الثانية', 'Two stages share the same second');
     }
@@ -258,7 +261,7 @@
       gi.onchange = function () { var v = num(gi.value); if (v != null) { d.grind = fx(v); gi.value = d.grind; } check(); render(panel, r); };
       Array.prototype.forEach.call(box.querySelectorAll('[data-pt]'), function (b) { b.onclick = function () {
         d.type = b.getAttribute('data-pt');
-        if (d.type === 'stepped' && !d.stages.length) d.stages = [{ bar: null, from_second: null }];
+        if (d.type === 'stepped' && !d.stages.length) d.stages = [{ bar: null, from_second: null, ml: null }];
         paint();
       }; });
       var pre = box.querySelector('#re-pre'), bar = box.querySelector('#re-bar');
@@ -267,7 +270,7 @@
       Array.prototype.forEach.call(box.querySelectorAll('.re-row'), function (row) {
         var i = +row.getAttribute('data-i');
         Array.prototype.forEach.call(row.querySelectorAll('.re-in'), function (inp) {
-          var key = inp.getAttribute('data-k') === 'bar' ? 'bar' : 'from_second';
+          var dk = inp.getAttribute('data-k'), key = dk === 'bar' ? 'bar' : dk === 'ml' ? 'ml' : 'from_second';
           inp.oninput = function () { d.stages[i][key] = num(inp.value); check(); render(panel, r); };
           if (key === 'from_second') inp.onchange = function () { sortStages(); paint(); }; // ترتيب تلقائي حسب الثانية
         });
@@ -276,7 +279,7 @@
       var add = box.querySelector('#re-add');
       if (add) add.onclick = function () {
         var lastS = d.stages.length ? d.stages[d.stages.length - 1].from_second : null;
-        d.stages.push({ bar: null, from_second: lastS != null ? lastS + 6 : null }); paint();
+        d.stages.push({ bar: null, from_second: lastS != null ? lastS + 6 : null, ml: null }); paint();
         var ins = box.querySelectorAll('.re-row .re-in[data-k="bar"]'); if (ins.length) ins[ins.length - 1].focus();
       };
       box.querySelector('#re-cancel').onclick = function () { closeEdit(panel, r); };
@@ -296,7 +299,7 @@
     var body = { grinder: d.grinder || null, grind_setting_num: d.grinder && d.grind != null ? fx(d.grind) : null };
     if (body.grind_setting_num != null) body.grind_setting = f1(body.grind_setting_num);
     if (d.type === 'flat') { body.pressure_profile_type = 'flat'; body.preinfusion_seconds = d.pre; body.target_bar = d.bar; body.pressure_stages = null; }
-    else if (d.type === 'stepped') { body.pressure_profile_type = 'stepped'; body.pressure_stages = d.stages.map(function (s) { return { bar: s.bar, from_second: s.from_second }; }); body.preinfusion_seconds = d.stages[0].from_second; body.target_bar = null; }
+    else if (d.type === 'stepped') { body.pressure_profile_type = 'stepped'; body.pressure_stages = d.stages.map(function (s) { var o = { bar: s.bar, from_second: s.from_second }; if (s.ml != null) o.ml = Math.round(s.ml); return o; }); body.preinfusion_seconds = d.stages[0].from_second; body.target_bar = null; }
     else { body.pressure_profile_type = null; body.preinfusion_seconds = null; body.target_bar = null; body.pressure_stages = null; }
     btn.disabled = true; btn.textContent = T('يحفظ…', 'Saving…');
     api('/rest/v1/recipes?id=eq.' + encodeURIComponent(r.id), { method: 'PATCH', prefer: 'return=representation', body: body }).then(function (rows) {
