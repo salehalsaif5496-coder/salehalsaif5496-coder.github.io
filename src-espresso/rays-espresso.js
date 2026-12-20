@@ -46,7 +46,7 @@
     S.loading = true;
     try { var c = JSON.parse(localStorage.getItem('rays_tabs_allow_v1') || 'null'); if (c && c.uid === s.uid) S.canLab = !!c.lab; } catch (e) {}
     Promise.all([
-      api('/rest/v1/recipes?category=eq.' + encodeURIComponent(CAT) + '&select=id,name,product_id,grinder,grind_setting_num,pressure_profile_type,preinfusion_seconds,target_bar,pressure_stages,time_min_s,time_max_s&order=name'),
+      api('/rest/v1/recipes?category=eq.' + encodeURIComponent(CAT) + '&select=id,name,product_id,grinder,grind_setting_num,pressure_profile_type,preinfusion_seconds,target_bar,pressure_stages,time_min_s,time_max_s,yield_g&order=name'),
       api('/rest/v1/grinder_scales?select=name,dial_min,dial_max,step&order=name'),
       api('/rest/v1/rpc/has_perm', { method: 'POST', body: { p: 'recipes' } }).catch(function () { return false; }),
       api('/rest/v1/rpc/is_admin', { method: 'POST', body: {} }).catch(function () { return S.canLab; })
@@ -67,6 +67,13 @@
       .filter(function (x) { return x.bar != null && x.from_second != null; })
       .sort(function (a, b) { return a.from_second - b.from_second; });
   }
+  // مراحل بالمل (من مستشعر البارات في «المعتمد» بالمختبر): [{bar, from_ml, to_ml}]، آخر مرحلة لين نهاية الاستخلاص
+  function mlStages(r) {
+    var st = Array.isArray(r.pressure_stages) ? r.pressure_stages : [];
+    return st.map(function (x) { return { bar: num(x && x.bar), from_ml: num(x && x.from_ml), to_ml: num(x && x.to_ml) }; })
+      .filter(function (x) { return x.bar != null && x.from_ml != null; })
+      .sort(function (a, b) { return a.from_ml - b.from_ml; });
+  }
   function shotEnd(r, minEnd) {
     var t = num(r.time_max_s); if (t == null) t = num(r.time_min_s);
     if (t == null || t <= minEnd) t = minEnd + 6;
@@ -74,6 +81,7 @@
   }
   function hasGrind(r) { var sc = scaleOf(r.grinder); return !!(r.grinder && num(r.grind_setting_num) != null && usable(sc)); }
   function hasProfile(r) {
+    if (mlStages(r).length) return true;
     if (r.pressure_profile_type === 'flat') return num(r.preinfusion_seconds) != null && num(r.target_bar) != null;
     if (r.pressure_profile_type === 'stepped') return stagesOf(r).length > 0;
     return false;
@@ -116,7 +124,7 @@
 
   // ---------- رسم بروفايل الضغط ----------
   // segs: [{a, b, bar}] بعد التشريب؛ pre = ثواني التشريب؛ end = نهاية الشوت
-  function chartSVG(pre, segs, end) {
+  function chartSVG(pre, segs, end, xlab) {
     var W = 320, H = 170, l = 30, r = 12, t = 14, b = 30, pw = W - l - r, ph = H - t - b;
     var ymax = 10; // ثابت 0–10
     var X = function (s) { return l + pw * (s / end); }, Y = function (v) { return t + ph * (1 - v / ymax); };
@@ -136,7 +144,7 @@
       if (X(s) - last < 16) return; last = X(s);
       g += '<text x="' + X(s).toFixed(1) + '" y="' + (H - b + 15) + '" text-anchor="middle" font-size="10" fill="' + MUT + '">' + fs(s) + '</text>';
     });
-    g += '<text x="' + (W - r) + '" y="' + (H - 3) + '" text-anchor="end" font-size="10" fill="' + MUT + '">' + esc(T('ثانية', 'sec')) + '</text>' +
+    g += '<text x="' + (W - r) + '" y="' + (H - 3) + '" text-anchor="end" font-size="10" fill="' + MUT + '">' + esc(xlab || T('ثانية', 'sec')) + '</text>' +
       '<text x="' + 2 + '" y="' + (t - 3) + '" font-size="10" fill="' + MUT + '">' + esc(T('بار', 'bar')) + '</text>';
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:360px;display:block;margin:6px auto 0;direction:ltr" role="img">' + g + '</svg>';
   }
@@ -149,6 +157,14 @@
   }
   function profileHTML(r) {
     if (!hasProfile(r)) return NOT_SET();
+    var ms = mlStages(r);
+    if (ms.length) {
+      var last = ms[ms.length - 1], y = num(r.yield_g), endMl = Math.max(last.to_ml != null ? last.to_ml : 0, y != null && y > last.from_ml ? y : last.from_ml + 10);
+      var segsMl = ms.map(function (x, i) { var b = x.to_ml != null ? x.to_ml : (i < ms.length - 1 ? ms[i + 1].from_ml : endMl); return { a: x.from_ml, b: b, bar: x.bar, open: i === ms.length - 1 && x.to_ml == null }; });
+      return chartSVG(0, segsMl, endMl, T('مل', 'ml')) + '<div class="re-cards">' + segsMl.map(function (x) {
+        return '<div class="re-card">' + (x.open ? fs(x.a) + esc(T(' مل ← النهاية', ' ml → end')) : fs(x.a) + '–' + fs(x.b) + esc(T(' مل', ' ml'))) + ' · ' + fs(x.bar) + esc(T(' بار', ' bar')) + '</div>';
+      }).join('') + '</div>';
+    }
     if (r.pressure_profile_type === 'flat') {
       var pre = num(r.preinfusion_seconds), bar = num(r.target_bar), end = shotEnd(r, pre + 2);
       return '<div class="re-line">' + esc(T('تشريب ', 'Pre-infusion ')) + '<b>' + fs(pre) + esc(T(' ث', ' s')) + '</b> ' + (en() ? '→' : '←') + esc(T(' يرتقي إلى ', ' ramps to ')) + '<b>' + fs(bar) + esc(T(' بار', ' bar')) + '</b></div>' +
@@ -181,21 +197,22 @@
       '<div class="re-2"><label>' + esc(T('الطاحونة', 'Grinder')) + '<select id="re-grinder">' + opts + '</select></label>' +
       '<label>' + esc(T('رقم الطحنة', 'Grind setting')) + (usable(sc) ? ' <span class="re-hint">(' + sc.dial_min + '–' + sc.dial_max + ')</span>' : '') + '<input id="re-grind" type="number" inputmode="decimal"' + rng + ' value="' + (d.grind == null ? '' : d.grind) + '"' + (usable(sc) ? '' : ' disabled') + '></label></div>' +
       '<div class="re-err" id="re-gerr"></div>' +
-      '<div class="re-seg"><button type="button" data-pt="flat" class="' + (d.type === 'flat' ? 'on' : '') + '">' + esc(T('ثابت', 'Flat')) + '</button><button type="button" data-pt="stepped" class="' + (d.type === 'stepped' ? 'on' : '') + '">' + esc(T('متدرّج', 'Stepped')) + '</button></div>' +
+      (d.mlMode ? '<div class="re-none">' + esc(T('بروفايل الضغط معتمد بالمل من مستشعر البارات في المختبر، وينعدّل من هناك.', 'The pressure profile is approved in ml from the bar sensor in the lab, and is edited there.')) + '</div>' : '<div class="re-seg"><button type="button" data-pt="flat" class="' + (d.type === 'flat' ? 'on' : '') + '">' + esc(T('ثابت', 'Flat')) + '</button><button type="button" data-pt="stepped" class="' + (d.type === 'stepped' ? 'on' : '') + '">' + esc(T('متدرّج', 'Stepped')) + '</button></div>' +
       (d.type === 'flat' ? '<div class="re-2"><label>' + esc(T('مدة التشريب (ث)', 'Pre-infusion (s)')) + '<input id="re-pre" type="number" inputmode="decimal" min="0" step="0.5" value="' + (d.pre == null ? '' : d.pre) + '"></label>' +
         '<label>' + esc(T('البار المستهدف', 'Target bar')) + '<input id="re-bar" type="number" inputmode="decimal" min="3" max="9" step="0.5" value="' + (d.bar == null ? '' : d.bar) + '"></label></div>' : '') +
-      (d.type === 'stepped' ? '<div id="re-stages">' + stages + '</div><button type="button" class="re-add" id="re-add">' + esc(T('+ مرحلة', '+ Stage')) + '</button>' : '') +
+      (d.type === 'stepped' ? '<div id="re-stages">' + stages + '</div><button type="button" class="re-add" id="re-add">' + esc(T('+ مرحلة', '+ Stage')) + '</button>' : '')) +
       '<div class="re-err" id="re-perr"></div>' +
       '<div class="re-acts"><button type="button" class="re-save" id="re-save">' + esc(T('حفظ', 'Save')) + '</button><button type="button" class="re-cancel" id="re-cancel">' + esc(T('إلغاء', 'Cancel')) + '</button></div></div>';
   }
   function draftOf(r) {
     return { grinder: r.grinder || '', grind: num(r.grind_setting_num), type: r.pressure_profile_type || '', pre: num(r.preinfusion_seconds), bar: num(r.target_bar),
-      stages: stagesOf(r).map(function (s) { return { bar: s.bar, from_second: s.from_second, ml: s.ml }; }) };
+      stages: stagesOf(r).map(function (s) { return { bar: s.bar, from_second: s.from_second, ml: s.ml }; }), mlMode: mlStages(r).length > 0 };
   }
   // يحوّل المسودة لشكل صف الوصفة عشان نرسمها مباشرة
   function draftRow(r, d) {
     var o = {}; for (var k in r) o[k] = r[k];
     o.grinder = d.grinder || null; o.grind_setting_num = d.gOk ? d.grind : (d.lastGood != null ? d.lastGood : null);
+    if (d.mlMode) return o; // الضغط بالمل ما ينلمس من هنا
     o.pressure_profile_type = d.type || null; o.preinfusion_seconds = d.pre; o.target_bar = d.bar;
     o.pressure_stages = d.type === 'stepped' ? (d.stages || []).filter(function (s) { return s.bar != null && s.from_second != null && s.bar >= 3 && s.bar <= 9 && s.from_second > 0; }) : null;
     return o;
@@ -211,7 +228,7 @@
     return '';
   }
   function profCheck(d) {
-    if (!d.type) return '';
+    if (d.mlMode || !d.type) return '';
     if (d.type === 'flat') {
       if (d.pre == null || d.bar == null) return T('اكتب مدة التشريب والبار المستهدف', 'Enter pre-infusion and target bar');
       if (d.pre < 0) return T('مدة التشريب ما تكون بالسالب', 'Pre-infusion cannot be negative');
@@ -298,7 +315,8 @@
     sortStagesFinal(d);
     var body = { grinder: d.grinder || null, grind_setting_num: d.grinder && d.grind != null ? fx(d.grind) : null };
     if (body.grind_setting_num != null) body.grind_setting = f1(body.grind_setting_num);
-    if (d.type === 'flat') { body.pressure_profile_type = 'flat'; body.preinfusion_seconds = d.pre; body.target_bar = d.bar; body.pressure_stages = null; }
+    if (d.mlMode) { /* بروفايل الضغط بالمل ينعدّل من المختبر، فما نرسله */ }
+    else if (d.type === 'flat') { body.pressure_profile_type = 'flat'; body.preinfusion_seconds = d.pre; body.target_bar = d.bar; body.pressure_stages = null; }
     else if (d.type === 'stepped') { body.pressure_profile_type = 'stepped'; body.pressure_stages = d.stages.map(function (s) { var o = { bar: s.bar, from_second: s.from_second }; if (s.ml != null) o.ml = Math.round(s.ml); return o; }); body.preinfusion_seconds = d.stages[0].from_second; body.target_bar = null; }
     else { body.pressure_profile_type = null; body.preinfusion_seconds = null; body.target_bar = null; body.pressure_stages = null; }
     btn.disabled = true; btn.textContent = T('يحفظ…', 'Saving…');
